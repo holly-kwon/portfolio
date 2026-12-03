@@ -80,7 +80,10 @@ a{color:inherit}
 .hero .facts div{background:none;border-radius:0;border-left:1px solid rgba(255,255,255,.65)}
 .hero .facts div:first-child{border-left:0}
 @media (max-width:720px){.hero .facts div:nth-child(odd){border-left:0}.hero .facts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.65)}}
-@media (max-width:900px){.o3,.o5{display:none}.o1{right:-40px;bottom:auto;top:60px;--s:180px}.o2{left:auto;right:30%;--s:110px}.o4{right:auto;left:-60px;top:auto;bottom:40%;--s:140px}.hero .wrap{text-shadow:0 0 24px rgba(255,255,255,.9)}}
+/* 글자 뒤 원은 흐리게: 패널 뒤 원 투명도 낮추고 패널은 조금 더 하얗게 */
+.o2{opacity:.4}
+.hero .facts{background:rgba(255,255,255,.5)}
+@media (max-width:900px){.o3,.o4,.o5{display:none}.o1{right:-90px;bottom:auto;top:-30px;--s:190px;opacity:.85}.o2{left:auto;right:-28px;bottom:auto;top:clamp(500px,135vw,560px);--s:84px;opacity:.85}.hero .wrap{text-shadow:0 0 24px rgba(255,255,255,.9)}}
 @media (prefers-reduced-motion:no-preference){
   .orb{animation:drift 9s ease-in-out infinite}
   .o2{animation-duration:7s;animation-delay:-3s}.o3{animation-duration:11s;animation-delay:-6s}
@@ -100,8 +103,7 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .role{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;line-height:1.4}
 .role.lead{background:var(--blue-l);color:var(--blue-d)}
 .role.direct{background:#F3EEFF;color:#6E3FE0}
-.role.make{background:var(--gray);color:var(--sub)}
-.tint .role.make{background:#fff}
+.role.make{background:var(--blue);color:#fff;font-weight:700}
 
 /* leadership cases */
 .case{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;background:var(--gray);border-radius:32px;padding:clamp(20px,3vw,40px);margin-bottom:20px}
@@ -114,7 +116,6 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .case dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:20px 0 28px;font-size:15px}
 .case dt{font-weight:600}
 .case dd{color:var(--sub)}
-.case .role.make{background:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;font:600 16px var(--sans);padding:14px 24px;border-radius:14px;border:0;background:var(--blue-l);color:var(--blue-d);cursor:pointer;text-decoration:none;transition:background .15s, transform .15s}
 .btn:hover{background:#D6E9FF}
 .btn:active{transform:scale(.98)}
@@ -176,6 +177,21 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .aiflow strong{font-weight:600;font-size:17px}
 .aiflow p{color:var(--sub);font-size:16px}
 .aiflow .brands{margin-top:0;justify-content:flex-end}
+.ai-name{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.aicase{display:inline-flex;align-items:center;gap:6px;font:600 14px var(--sans);padding:8px 14px 8px 12px;border-radius:999px;border:0;background:var(--blue);color:#fff;cursor:pointer;box-shadow:0 8px 18px -8px rgba(49,130,246,.7);transition:background .2s,transform .2s}
+.aicase::before{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor}
+.aicase:hover{background:var(--blue-d);transform:translateY(-1px)}
+.aicase:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.aigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.aigrid figure{margin:0}
+.aigrid img,.aigrid video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--gray)}
+.aigrid video{background:#111}
+.aigrid figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--sub)}
+.aigrid figcaption b{display:block;color:var(--ink);font-weight:600}
+.aigrid figcaption small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.aigrid .wide{grid-column:1/-1}
+.aigrid .wide video{aspect-ratio:16/9}
+@media (max-width:760px){.aigrid{grid-template-columns:1fr 1fr;gap:12px}}
 @media (max-width:860px){.aiflow > li{grid-template-columns:1fr;gap:8px}.aiflow .brands{justify-content:flex-start;margin-top:4px}}
 .timeline{list-style:none}
 .timeline > li{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:24px 0;border-top:1px solid var(--gray2)}
@@ -201,9 +217,11 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 /* dialogs */
 dialog{border:0;padding:0;max-width:min(1080px,100vw - 24px);width:100%;max-height:calc(100svh - 24px);margin:auto;border-radius:28px;background:#fff;color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.2)}
 dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
-.dlg-inner{padding:clamp(24px,4vw,56px);overflow:auto}
-.dlg-close{position:sticky;top:0;float:right;margin:-8px -8px 0 0;width:40px;height:40px;border-radius:50%;border:0;background:var(--gray);color:var(--sub);font-size:22px;cursor:pointer;z-index:1}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+.dlg-inner{padding:clamp(24px,4vw,56px);padding-top:clamp(28px,4vw,56px);overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}
+.dlg-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(242,244,246,.92);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;z-index:2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .dlg-close:hover{background:var(--gray2)}
+.dlg-inner > #dlg-body > .role:first-child{margin-right:56px}
 .dlg-inner h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.04em;line-height:1.3;margin:14px 0 12px;max-width:22em}
 .dlg-inner > p{color:var(--sub);max-width:40em}
 .dlg-inner > p strong{color:var(--ink)}
@@ -317,6 +335,22 @@ dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
   </div>
 </section>
 
+<section class="block" id="ai" aria-labelledby="h-ai">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-ai">AI Workflow</h2>
+      <p>기획부터 제작까지, 단계마다 맞는 AI 툴을 골라 씁니다.</p>
+    </div>
+    <ol class="aiflow">
+      <li><strong>기획·보고 자동화</strong><p>자료 정리와 반복 문서를 자동화해 제작 전 준비 시간을 줄입니다</p><ul class="brands" aria-label="사용 툴"><li>클로드코드</li></ul></li>
+      <li><strong>레퍼런스·카피 리서치</strong><p>디자인 레퍼런스와 무드를 분석해 시안 방향을 잡고, 시안에 넣을 카피 베리에이션을 함께 뽑습니다</p><ul class="brands" aria-label="사용 툴"><li>제미나이</li><li>클로드</li><li>지피티</li></ul></li>
+      <li><div class="ai-name"><strong>이미지 생성·보정</strong><button type="button" class="aicase" data-case="aiimg">활용사례</button></div><p>촬영이나 스톡 대신 키비주얼과 배경을 만들고, 리터칭과 해상도를 보정합니다</p><ul class="brands" aria-label="사용 툴"><li>미드저니</li><li>제미나이</li><li>포토샵 AI</li></ul></li>
+      <li><strong>템플릿·베리에이션</strong><p>목업과 컴포넌트로 여러 매체 사이즈를 한 번에 만듭니다</p><ul class="brands" aria-label="사용 툴"><li>피그마</li></ul></li>
+      <li><div class="ai-name"><strong>영상 제작</strong><button type="button" class="aicase" data-case="aivid">활용사례</button></div><p>스틸 이미지로 SNS용 영상을 만듭니다</p><ul class="brands" aria-label="사용 툴"><li>힉스필드</li><li>미드저니</li></ul></li>
+    </ol>
+  </div>
+</section>
+
 <section class="block" id="work" aria-labelledby="h-work">
   <div class="wrap">
     <div class="head">
@@ -351,22 +385,6 @@ dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
   </div>
 </section>
 
-<section class="block" id="ai" aria-labelledby="h-ai">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="h-ai">AI Workflow</h2>
-      <p>기획부터 제작까지, 단계마다 맞는 AI 툴을 골라 씁니다.</p>
-    </div>
-    <ol class="aiflow">
-      <li><strong>기획·보고 자동화</strong><p>자료 정리와 반복 문서를 자동화해 제작 전 준비 시간을 줄입니다</p><ul class="brands" aria-label="사용 툴"><li>클로드코드</li></ul></li>
-      <li><strong>레퍼런스·카피 리서치</strong><p>디자인 레퍼런스와 무드를 분석해 시안 방향을 잡고, 시안에 넣을 카피 베리에이션을 함께 뽑습니다</p><ul class="brands" aria-label="사용 툴"><li>제미나이</li><li>클로드</li></ul></li>
-      <li><strong>이미지 생성·보정</strong><p>촬영이나 스톡 대신 키비주얼과 배경을 만들고, 리터칭과 해상도를 보정합니다</p><ul class="brands" aria-label="사용 툴"><li>미드저니</li><li>제미나이</li><li>포토샵 AI</li></ul></li>
-      <li><strong>템플릿·베리에이션</strong><p>목업과 컴포넌트로 여러 매체 사이즈를 한 번에 만듭니다</p><ul class="brands" aria-label="사용 툴"><li>피그마</li></ul></li>
-      <li><strong>숏폼 모션 제작</strong><p>스틸 이미지로 SNS 숏폼과 움직이는 배너를 만듭니다</p><ul class="brands" aria-label="사용 툴"><li>힉스필드</li><li>미드저니</li></ul></li>
-    </ol>
-  </div>
-</section>
-
 <section class="block" id="experience" aria-labelledby="h-exp">
   <div class="wrap">
     <div class="head"><h2 id="h-exp">Experience</h2></div>
@@ -395,8 +413,8 @@ dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
 </section>
 
 <dialog id="dlg" aria-labelledby="dlg-title">
+  <button class="dlg-close" aria-label="닫기" data-close>×</button>
   <div class="dlg-inner">
-    <button class="dlg-close" aria-label="닫기" data-close>×</button>
     <div id="dlg-body"></div>
   </div>
 </dialog>
@@ -406,41 +424,62 @@ dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
 // 작업 데이터. 이미지는 img/work/<dir> 폴더에 넣고 build_gallery.py를 실행하세요.
 // role: lead(총괄) / direct(디렉팅) / make(직접 제작) — 실제 역할에 맞게 수정 필요
 const WORK = [
-  {dir:"01-lguplus-iphone15", cat:"web",   feat:true, client:"LG유플러스", title:"iPhone 15 Pro 사전예약", role:"make", desc:"요금 혜택이 복잡해서 정보 순서부터 다시 잡았습니다. 보는 사람이 헤매지 않고 예약 버튼까지 가도록 흐름을 짰습니다."},
-  {dir:"02-lguplus-direct", cat:"web", client:"LG유플러스", title:"유플러스닷컴 다이렉트 요금제 프로모션", role:"make", desc:"요금제마다 타깃이 달라서, 2030을 겨냥한 쪽은 스티커처럼 발랄하게, 혜택 중심 쪽은 선물 상자 그래픽으로 풀었습니다."},
-  {dir:"03-woori-won", cat:"web",   client:"우리은행", title:"WON기업 이벤트 시리즈", role:"make", desc:"딱딱한 금융 서비스지만, 이벤트 페이지만큼은 가볍고 참여하고 싶게 보이도록 신경 썼습니다."},
-  {dir:"04-woori-newyear", cat:"web", client:"우리은행", title:"2023 소WON빌기 신년 이벤트", role:"make", desc:"계묘년 토끼와 한옥 지붕으로 신년 분위기를 만들고, 소원 남기기와 신년운세 참여를 한 페이지에 이어 붙였습니다."},
-  {dir:"06-lguplus-s23", cat:"web",   client:"LG유플러스", title:"Galaxy S23 사전예약", role:"make", desc:"혜택이 많아서 한 화면에 정리해 보여주고, 바로 예약으로 넘어가도록 만들었습니다."},
-    {dir:"08-kla-core", cat:"web",   client:"클라코리아", title:"클라 코어 캡슐세제", role:"make", desc:"세제를 고를 때 가장 많이 보는 친환경성과 세척력을 그림만 봐도 알 수 있게 정리했습니다."},
-  {dir:"07-sejong-wallabu", cat:"web",   client:"세종텔레콤 왈라뷰", title:"왈라뷰 스탬프 미션 이벤트", role:"make", desc:"미션을 하고, 스탬프를 모으는 이벤트입니다."},
-  {dir:"05-kwangdong-corn", cat:"web",   client:"광동제약", title:"옥수수수염차 SNS 참여형 캠페인", role:"make", desc:"제품 소개보다는, 이벤트에 참여하면서 브랜드를 자연스럽게 경험하도록 구성했습니다."},
+// 최신 작업이 위로 오도록 정렬
   {dir:"09-lx-hausys", cat:"sns",   feat:true, client:"LX하우시스", title:"인스타그램 디자인 표준", role:"make", desc:"폰트, 색, 배치 규칙을 먼저 정하고 그 규칙대로 피드 전체를 직접 디자인했습니다."},
+  {dir:"29-airquay-bi", cat:"brand", client:"에어키(AIRQUAY)", title:"BI 로고 리뉴얼", role:"make", desc:"'A'와 'IRQUAY'가 따로 읽히던 기존 로고를, 네트워크가 연결되며 퍼지는 형태의 심볼과 간결한 워드마크로 바꿨습니다. 컬러, 베리에이션, 서식류까지 가이드로 정리했습니다."},
   {dir:"10-koy-promo", cat:"sns",   client:"코이(Koy)", title:"시즌 프로모션", role:"make", desc:"프리미엄 스킨케어 브랜드라 계절감을 색과 레이아웃으로 차분하게 보여주려 했습니다."},
   {dir:"11-koy-feed", cat:"sns",   client:"코이(Koy)", title:"인스타그램 피드", role:"make", desc:"피드를 쭉 내려 보면 한 권의 룩북처럼 보이도록 톤을 맞췄습니다."},
-  {dir:"12-andar", cat:"sns",   client:"안다르", title:"라이프스타일 콘텐츠", role:"make", desc:"제품을 늘어놓기보다 안다르가 말하는 여유 있고 건강한 일상을 보여주는 데 집중했습니다."},
+  {dir:"08-kla-core", cat:"web",   client:"클라코리아", title:"클라 코어 캡슐세제", role:"make", desc:"세제를 고를 때 가장 많이 보는 친환경성과 세척력을 그림만 봐도 알 수 있게 정리했습니다."},
+  {dir:"01-lguplus-iphone15", cat:"web",   client:"LG유플러스", title:"iPhone 15 Pro 사전예약", role:"make", desc:"요금 혜택이 복잡해서 정보 순서부터 다시 잡았습니다. 보는 사람이 헤매지 않고 예약 버튼까지 가도록 흐름을 짰습니다."},
+  {dir:"06-lguplus-s23", cat:"web",   client:"LG유플러스", title:"Galaxy S23 사전예약", role:"make", desc:"혜택이 많아서 한 화면에 정리해 보여주고, 바로 예약으로 넘어가도록 만들었습니다."},
+  {dir:"04-woori-newyear", cat:"web", client:"우리은행", title:"2023 소WON빌기 신년 이벤트", role:"make", desc:"계묘년 토끼와 한옥 지붕으로 신년 분위기를 만들고, 소원 남기기와 신년운세 참여를 한 페이지에 이어 붙였습니다."},
+  {dir:"03-woori-won", cat:"web",   client:"우리은행", title:"WON기업 이벤트 시리즈", role:"make", desc:"딱딱한 금융 서비스지만, 이벤트 페이지만큼은 가볍고 참여하고 싶게 보이도록 신경 썼습니다."},
+  {dir:"07-sejong-wallabu", cat:"web",   client:"세종텔레콤 왈라뷰", title:"왈라뷰 스탬프 미션 이벤트", role:"make", desc:"미션을 하고, 스탬프를 모으는 이벤트입니다."},
+  {dir:"02-lguplus-direct", cat:"web", client:"LG유플러스", title:"유플러스닷컴 다이렉트 요금제 프로모션", role:"make", desc:"요금제마다 타깃이 달라서, 2030을 겨냥한 쪽은 스티커처럼 발랄하게, 혜택 중심 쪽은 선물 상자 그래픽으로 풀었습니다."},
+  {dir:"21-lguplus-pettoy", cat:"sns",   client:"LG유플러스", title:"펫토이 · 메디팡팡 서비스 콘텐츠", role:"make", desc:"처음 보는 서비스라도 무엇을 해 주는지 바로 알 수 있게 그림 위주로 풀었습니다."},
   {dir:"13-skmagic", cat:"sns",   client:"SK매직", title:"인스타그램 콘텐츠", role:"make", desc:"가전 기능을 설명하기보다 실제 생활 장면에 넣어서, 왜 필요한지 바로 와닿게 했습니다."},
   {dir:"14-frosch", cat:"sns",   client:"프로쉬", title:"인스타그램 커머스 콘텐츠", role:"make", desc:"친환경이라는 이미지와 잘 닦인다는 장점, 두 가지를 한 번에 보여줘야 했던 작업입니다."},
   {dir:"15-curble", cat:"sns",   client:"커블", title:"DA 콘텐츠", role:"make", desc:"정보만 전하던 배너를 이벤트 형식으로 바꿔서 눌러 보고 싶게 만들었습니다."},
   {dir:"16-sandbag", cat:"sns",   client:"샌드백", title:"DA 콘텐츠", role:"make", desc:"설명을 길게 붙이지 않고, 이미지만으로 믿음이 가도록 구성했습니다."},
+  {dir:"05-kwangdong-corn", cat:"web",   client:"광동제약", title:"옥수수수염차 SNS 참여형 캠페인", role:"make", desc:"제품 소개보다는, 이벤트에 참여하면서 브랜드를 자연스럽게 경험하도록 구성했습니다."},
+  {dir:"12-andar", cat:"sns",   client:"안다르", title:"라이프스타일 콘텐츠", role:"make", desc:"제품을 늘어놓기보다 안다르가 말하는 여유 있고 건강한 일상을 보여주는 데 집중했습니다."},
   {dir:"17-mogu", cat:"sns",   client:"모구모구", title:"캐릭터 기반 인스타그램", role:"make", desc:"캐릭터를 앞세워서 브랜드를 친구처럼 편하게 느끼도록 만들었습니다."},
-  {dir:"18-heungkuk-info", cat:"sns",   client:"흥국생명", title:"보험 정보 인포그래픽", role:"make", desc:"어려운 보험 정보를 평소 쓰는 말과 일러스트로 풀어서 쉽게 읽히게 했습니다."},
+  {dir:"23-mogu-ip", cat:"brand", client:"모구모구", title:"캐릭터 IP 굿즈 & 콘텐츠", role:"make", desc:"캐릭터에 팬이 생기도록 다이어리, 스티커 같은 일상 굿즈로 넓혀 갔습니다."},
   {dir:"19-hansot", cat:"sns",   client:"한솥도시락", title:"DA 시즌 콘텐츠", role:"make", desc:"스크롤하다가도 멈춰 보게, 메뉴가 가장 맛있어 보이는 순간을 한 컷에 담았습니다."},
-  {dir:"20-bbq", cat:"sns",   client:"BBQ", title:"신메뉴 런칭 콘텐츠", role:"make", desc:"먹고 싶게 만드는 것과 혜택을 알리는 것, 둘 다 한 화면에 담았습니다."},
-  {dir:"21-lguplus-pettoy", cat:"sns",   client:"LG유플러스", title:"펫토이 · 메디팡팡 서비스 콘텐츠", role:"make", desc:"처음 보는 서비스라도 무엇을 해 주는지 바로 알 수 있게 그림 위주로 풀었습니다."},
-  {dir:"22-game-banner", cat:"sns",   client:"게임 광고", title:"PC 온라인 배너", role:"make", desc:"게임마다 세계관과 분위기가 달라서, 배너도 각각의 느낌을 살려 만들었습니다."},
-  {dir:"23-mogu-ip", cat:"brand", feat:true, client:"모구모구", title:"캐릭터 IP 굿즈 & 콘텐츠", role:"make", desc:"캐릭터에 팬이 생기도록 다이어리, 스티커 같은 일상 굿즈로 넓혀 갔습니다."},
-  {dir:"24-dream-station", cat:"brand", client:"Dream Station", title:"음반 패키지 디자인", role:"make", desc:"재킷부터 북릿까지 한 가지 톤으로 맞춰, 앨범 전체가 하나로 보이게 했습니다."},
-  {dir:"25-mcst-info", cat:"brand", client:"문화체육관광부", title:"여행 테마 인포그래픽", role:"make", desc:"양이 많은 여행 정보를 지도, 동선, 시간 순서로 나눠 보기 쉽게 정리했습니다."},
-  {dir:"26-public-info", cat:"brand", client:"공공·기업 캠페인", title:"인포그래픽 & 비주얼", role:"make", desc:"복잡한 정보를 일정한 규칙의 그래픽으로 정리해 한눈에 들어오게 했습니다."},
-  {dir:"27-album-cover", cat:"brand", client:"봉만대 외", title:"앨범 커버 디자인", role:"make", desc:"아티스트마다 다른 음악 색깔을 커버 한 장에 담으려고 했습니다."},
+  {dir:"18-heungkuk-info", cat:"sns",   client:"흥국생명", title:"보험 정보 인포그래픽", role:"make", desc:"어려운 보험 정보를 평소 쓰는 말과 일러스트로 풀어서 쉽게 읽히게 했습니다."},
   {dir:"28-heungssa-tv", cat:"brand", client:"흥국생명", title:"흥싸TV 유튜브 채널", role:"make", desc:"딱딱한 보험 브랜드를 편하게 보는 브이로그 채널로 바꾸고, 썸네일과 채널 디자인을 맡았습니다."},
-  {dir:"29-airquay-bi", cat:"brand", feat:true, client:"에어키(AIRQUAY)", title:"BI 로고 리뉴얼", role:"make", desc:"'A'와 'IRQUAY'가 따로 읽히던 기존 로고를, 네트워크가 연결되며 퍼지는 형태의 심볼과 간결한 워드마크로 바꿨습니다. 컬러, 베리에이션, 서식류까지 가이드로 정리했습니다."},
+  {dir:"25-mcst-info", cat:"brand", client:"문화체육관광부", title:"여행 테마 인포그래픽", role:"make", desc:"양이 많은 여행 정보를 지도, 동선, 시간 순서로 나눠 보기 쉽게 정리했습니다."},
+  {dir:"20-bbq", cat:"sns",   client:"BBQ", title:"신메뉴 런칭 콘텐츠", role:"make", desc:"먹고 싶게 만드는 것과 혜택을 알리는 것, 둘 다 한 화면에 담았습니다."},
+  {dir:"22-game-banner", cat:"sns",   client:"게임 광고", title:"PC 온라인 배너", role:"make", desc:"게임마다 세계관과 분위기가 달라서, 배너도 각각의 느낌을 살려 만들었습니다."},
+  {dir:"24-dream-station", cat:"brand", client:"Dream Station", title:"음반 패키지 디자인", role:"make", desc:"재킷부터 북릿까지 한 가지 톤으로 맞춰, 앨범 전체가 하나로 보이게 했습니다."},
+  {dir:"27-album-cover", cat:"brand", client:"봉만대 외", title:"앨범 커버 디자인", role:"make", desc:"아티스트마다 다른 음악 색깔을 커버 한 장에 담으려고 했습니다."},
+  {dir:"26-public-info", cat:"brand", client:"공공·기업 캠페인", title:"인포그래픽 & 비주얼", role:"make", desc:"복잡한 정보를 일정한 규칙의 그래픽으로 정리해 한눈에 들어오게 했습니다."},
 ];
 // 갤러리: img/work/<폴더>/ 안 이미지를 파일명 순서대로. 목록은 build_gallery.py가 만든 gallery.js에서 읽습니다.
 const gallery = w => (window.GALLERY?.[w.dir] || []).map(f=>`img/work/${w.dir}/${f}`);
 const SNS = [["01-hyundaicard","현대카드","42.6만",6,"4/5"],["01-dive","현대카드 DIVE","9.5만",6,"4/5"],["02-ibk","IBK기업은행","26.1만",6,"4/5"],["03-hanwha","한화손보","3.4만",6,"4/5"],["04-nespresso","네스프레소","12.3만",6,"4/5"],["05-pascucci","파스쿠찌","15.6만",6,"4/5"],["06-goobne","굽네","36.8만",6,"4/5"],["07-xylitol","롯데 자일리톨","6만",6,"4/5"],["08-monggo","몽고간장","2.6만",6,"4/5"]];
+// AI 활용사례 (공채교육자료 0107에서 고름). [파일번호, 브랜드, 설명, 사용 툴, 가로형]
+const AI_IMG = [
+  ["01","IBK기업은행","받은 모델 컷의 의상과 소품을 바꾸고 크리스마스 배경을 합성","Gemini · Photoshop AI"],
+  ["02","파스쿠찌","상자 각도에 맞춰 케이크와 접시를 생성하고 배경 톤에 맞게 합성","Gemini · ChatGPT · Photoshop AI"],
+  ["03","람보르기니","차량 소스를 '얼어붙은 겨울 도로' 무드의 배경에 합성","AI 이미지 생성 · Photoshop AI"],
+  ["04","LG CNS","시안 무드에 맞는 3D 아이콘 오브젝트 생성","Adobe Firefly · Photoshop AI"],
+  ["05","롯데 자일리톨","운영 제안용 책 구도, 페이지 일러스트, 캐릭터 손을 생성해 합성","Gemini"],
+  ["06","파스쿠찌","시즌 음료 키비주얼","Gemini · Midjourney · Photoshop AI"],
+  ["07","몽고간장","연말 푸드 페스타 키비주얼","Gemini · Midjourney · Photoshop AI"],
+  ["08","로지텍","연말 결산 프로모션 키비주얼","Gemini · Midjourney · Photoshop AI"],
+  ["09","네스프레소","이달의 커피 이벤트 일러스트","Gemini · Midjourney · Photoshop AI"],
+];
+const AI_VID = [
+  ["01","현대카드","메탈 소스를 이미지로 다시 만들고 카드가 드러나는 영상으로 제작","Lumalabs · KREA AI · Photoshop AI"],
+  ["02","LG전자","1979년부터 2025년까지 에어컨 변천사를 한 공간에서 이어지는 영상으로 제작","Gemini · Midjourney"],
+  ["03","SSCL 포르쉐","포스터 한 장을 3D 모션 영상으로 변환","Immersity AI · Photoshop AI"],
+  ["04","LX지인","아이·반려 가구 시공 전후 사진으로 비포/애프터 영상 제작","Pika · After Effects"],
+  ["05","IBK기업은행","캐릭터 댄스 스틸을 스톱모션처럼 이어 댄스커버 영상 제작","Gemini · Grok"],
+  ["06","USMEF","이미지 생성부터 영상까지 AI 툴 12개로 만든 캠페인 영상","Flow · Higgsfield · Kling · Midjourney 외",1],
+];
 const CATS = [["all","전체"],["web","웹 · 프로모션"],["sns","SNS · 커머스"],["brand","브랜딩 · IP · 인포"]];
-const ROLE = {lead:"총괄",direct:"디렉팅",make:"직접 제작"};
+const ROLE = {lead:"총괄",direct:"디렉팅",make:"100% 직접 제작"};
 
 const grid = document.getElementById("grid"), filters = document.getElementById("filters");
 let current = "all";
@@ -515,6 +554,14 @@ const CASES = {
       <li><strong>다음 단계: AI 프로세스 고도화 1.0 (2026.03)</strong><span>브랜드가 바뀔 때마다 프롬프트를 처음부터 다시 쓰던 걸 그만두고, 브랜드가 아니라 '스타일' 기준으로 잘 된 결과를 모았습니다. 분위기, 기법, 질감별로 비주얼 키워드 20개를 정하고, 잘 나왔던 프롬프트와 Sref 코드, 설정값을 툴별로 묶어 두었습니다.</span></li>
       <li><strong>새 프로젝트는 0이 아니라 70에서 시작합니다</strong><span>일을 시작할 때 가장 비슷한 스타일 묶음부터 불러오는 게 기본입니다. 이걸 쓰기 전과 후의 첫 시안 시간, 다시 돌린 횟수를 재면서 계속 고쳐 나갔습니다.</span></li>
     </ul>`,
+  aiimg: `<span class="role lead">AI 활용사례 · 이미지</span>
+    <h2 id="dlg-title">이미지 생성·보정</h2>
+    <p>받은 소스를 그대로 쓰기 어려울 때, 필요한 부분만 AI로 만들고 합성과 톤 보정은 직접 마무리했습니다.</p>
+    <div class="aigrid">${AI_IMG.map(([n,brand,what,tools])=>`<figure><img src="img/ai-cases/img/${n}.jpg" alt="${brand} ${what}" loading="lazy"><figcaption><b>${brand}</b>${what}<small>${tools}</small></figcaption></figure>`).join("")}</div>`,
+  aivid: `<span class="role lead">AI 활용사례 · 영상</span>
+    <h2 id="dlg-title">영상 제작</h2>
+    <p>스틸 이미지 한 장이나 받은 사진 몇 장으로 SNS용 영상을 만들었습니다. 컷 편집과 텍스트 모션은 직접 붙였습니다.</p>
+    <div class="aigrid">${AI_VID.map(([n,brand,what,tools,wide])=>`<figure${wide?' class="wide"':""}><video src="img/ai-cases/video/${n}.mp4" poster="img/ai-cases/video/${n}.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="${brand} ${what}"></video><figcaption><b>${brand}</b>${what}<small>${tools}</small></figcaption></figure>`).join("")}</div>`,
   sns: `<span class="role direct">크리에이티브 디렉팅</span>
     <h2 id="dlg-title">다양한 브랜드의 SNS 비주얼</h2>
     <p>금융, 커피, F&amp;B까지 브랜드마다 분위기가 전혀 달랐습니다. 브랜드마다 맞는 비주얼 기준을 따로 세우고, 전체 제작을 디렉팅했습니다. 2026년 4월까지 실제로 올라간 브랜드별 피드를 모았습니다.</p>
@@ -522,6 +569,7 @@ const CASES = {
     <div class="feed" style="--ar:${ar}">${Array.from({length:n},(_,i)=>`<img src="img/sns/${dir}/0${i+1}.jpg" alt="${name} 인스타그램 피드 ${i+1}" loading="lazy" onerror="this.remove()">`).join("")}</div>`).join("")}`
 };
 function open(html){ body.innerHTML = html; dlg.showModal(); dlg.querySelector(".dlg-inner").scrollTop = 0; }
+dlg.addEventListener("close", ()=>{ body.innerHTML = ""; }); // 닫으면 영상 재생도 멈춥니다
 document.addEventListener("click", e=>{
   const c = e.target.closest("[data-case]"); if(c) return open(CASES[c.dataset.case]);
   const w = e.target.closest("[data-work]");
