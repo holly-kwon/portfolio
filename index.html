@@ -66,24 +66,27 @@ a{color:inherit}
 .hero{background:linear-gradient(180deg,rgba(255,255,255,0) 72%,#fff 100%),linear-gradient(155deg,#C9DBF7 0%,#DCE8F9 45%,#EEF4FB 100%)}
 .orbs{position:absolute;inset:0;pointer-events:none;--mx:0;--my:0}
 .orb{position:absolute;width:var(--s);aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 68% 26%,#8E86FF 0%,#5B5CF2 26%,#3A47D6 55%,#26369E 82%,#1F4A7A 100%);
+  --c1:#B4CCFF;--c2:#6E9BFF;--c3:#3D72FF;--c4:#2A5AF0;--c5:#2348D2;
+  background:radial-gradient(circle at 68% 26%,var(--c1) 0%,var(--c2) 26%,var(--c3) 55%,var(--c4) 82%,var(--c5) 100%);
   translate:calc(var(--mx)*var(--d)*1px) calc(var(--my)*var(--d)*1px);transition:translate .8s cubic-bezier(.2,.7,.2,1)}
 .orb.far{filter:blur(var(--bl,16px));opacity:.9}
-.o1{--s:clamp(240px,24vw,340px);--d:18;right:9%;bottom:clamp(120px,13vw,190px)}
-.o2{--s:clamp(140px,13vw,190px);--d:30;left:36%;bottom:clamp(70px,7vw,110px)}
-.o3{--s:clamp(110px,10vw,150px);--d:-26;right:37%;top:130px;--bl:14px}
-.o4{--s:clamp(140px,13vw,200px);--d:-40;right:-50px;top:70px;--bl:22px}
-.o5{--s:80px;--d:46;right:30%;top:380px;--bl:10px}
+/* 원마다 색을 살짝 다르게: 인디고 / 스카이 / 라벤더 / 코발트 / 바이올렛 */
+.o1{--s:clamp(280px,27vw,390px);--d:18;right:6%;bottom:clamp(40px,4vw,70px)}
+.o2{--s:clamp(200px,18vw,250px);--d:30;left:24%;bottom:clamp(20px,2vw,40px);--c1:#C2E6FF;--c2:#78C4FF;--c3:#40A0FF;--c4:#2384F5;--c5:#1A6CE0}
+.o3{--s:clamp(90px,8vw,120px);--d:-26;right:4%;top:110px;--bl:10px;--c1:#E2D8FF;--c2:#B7A2FF;--c3:#9177FF;--c4:#7457F5;--c5:#5E40E0}
+.o4{--s:clamp(130px,11vw,170px);--d:-40;right:27%;top:90px;--bl:14px;--c1:#B2DEFF;--c2:#5DB0FF;--c3:#3189FF;--c4:#1F6EF5;--c5:#1A58DC}
+.o5{--s:56px;--d:46;right:31%;top:clamp(380px,32vw,450px);--bl:4px;--c1:#EDD6FF;--c2:#C496FF;--c3:#9F6CFF;--c4:#804CF5;--c5:#6838E0}
 .facts{gap:0;border-radius:28px;background:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.75);
   backdrop-filter:blur(34px) saturate(160%);-webkit-backdrop-filter:blur(34px) saturate(160%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 30px 60px -30px rgba(38,54,158,.35)}
 .hero .facts div{background:none;border-radius:0;border-left:1px solid rgba(255,255,255,.65)}
 .hero .facts div:first-child{border-left:0}
 @media (max-width:720px){.hero .facts div:nth-child(odd){border-left:0}.hero .facts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.65)}}
-/* 글자 뒤 원은 흐리게: 패널 뒤 원 투명도 낮추고 패널은 조금 더 하얗게 */
-.o2{opacity:.4}
-.hero .facts{background:rgba(255,255,255,.5)}
-@media (max-width:900px){.o3,.o4,.o5{display:none}.o1{right:-90px;bottom:auto;top:-30px;--s:190px;opacity:.85}.o2{left:auto;right:-28px;bottom:auto;top:clamp(500px,135vw,560px);--s:84px;opacity:.85}.hero .wrap{text-shadow:0 0 24px rgba(255,255,255,.9)}}
+/* 원이 유리 패널 뒤로 크게 비치게. 글자는 패널의 흰 막으로 대비 확보 */
+.hero .facts{background:rgba(255,255,255,.42)}
+.hero .facts b,.hero .facts span{position:relative}
+.hero .facts span{color:#333D4B}
+@media (max-width:900px){.o3{display:none}.o4{right:-70px;left:auto;top:-30px;bottom:auto;--s:210px;--bl:14px}.o5{right:118px;left:auto;top:84px;bottom:auto;--s:44px;--bl:3px}.o1{right:-50px;top:auto;bottom:40px;--s:230px}.o2{left:-40px;right:auto;top:auto;bottom:140px;--s:170px}.hero .wrap{text-shadow:0 0 24px rgba(255,255,255,.9)}}
 @media (prefers-reduced-motion:no-preference){
   .orb{animation:drift 9s ease-in-out infinite}
   .o2{animation-duration:7s;animation-delay:-3s}.o3{animation-duration:11s;animation-delay:-6s}
