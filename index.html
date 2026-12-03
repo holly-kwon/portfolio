@@ -153,13 +153,14 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .work button:hover .meta h3{color:var(--blue-d)}
 /* 터치 기기: 마우스를 올릴 수 없으니 '크게 보기'를 항상 보여주고, 화면 가운데를 지나는 카드를 강조합니다 */
 @media (hover:none){
-  .thumb .go{opacity:1;left:12px;top:auto;bottom:12px;translate:0 0;display:flex;align-items:center;gap:6px;padding:8px 13px 8px 14px;font-size:13px;background:rgba(255,255,255,.94);box-shadow:0 6px 16px rgba(0,0,0,.16);transition:background .3s,color .3s,transform .3s}
+  .thumb .go{opacity:1;left:12px;top:12px;bottom:auto;translate:0 0;display:flex;align-items:center;gap:6px;padding:8px 13px 8px 14px;font-size:13px;background:#fff;color:var(--ink);box-shadow:0 6px 16px rgba(0,0,0,.16);transition:background .3s,color .3s,transform .3s}
   .thumb .go::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
   .work.inview .thumb{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(25,31,40,.45)}
   .work.inview .thumb img{transform:scale(1.05)}
-  .work.inview .go{background:var(--blue);color:#fff;transform:scale(1.06)}
+  .work.inview .go{background:#fff;color:var(--ink);transform:scale(1.06)}
   .work.inview .meta h3{color:var(--blue-d)}
   .work button:active .thumb{transform:scale(.98)}
+  .work button:hover .go,.work button:focus-visible .go{translate:0 0} /* 탭한 뒤 남는 hover 상태에서 버튼이 밀리지 않게 */
 }
 .meta h3{transition:color .2s}
 .feed-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:40px}
