@@ -46,7 +46,7 @@ a{color:inherit}
 /* hero */
 .hero{padding:clamp(140px,20vh,200px) 0 clamp(64px,9vw,120px)}
 .kicker{font-size:clamp(16px,1.5vw,19px);font-weight:600;color:var(--blue)}
-.hero h1{font-weight:700;font-size:clamp(40px,7vw,88px);line-height:1.15;letter-spacing:-.045em;margin-top:16px}
+.hero h1{font-weight:700;font-size:clamp(36px,5.2vw,70px);line-height:1.15;letter-spacing:-.045em;margin-top:16px}
 .hero .lead{margin-top:28px;font-size:clamp(17px,1.6vw,21px);line-height:1.6;color:var(--sub);max-width:34em}
 .cta{display:flex;align-items:center;gap:24px;margin-top:40px;flex-wrap:wrap}
 .link{font-weight:600;color:var(--blue);text-decoration:none}
@@ -104,7 +104,7 @@ section.block{padding:clamp(80px,11vw,140px) 0 0}
 section.block.tint{background:var(--gray);padding-bottom:clamp(80px,11vw,140px);margin-top:clamp(80px,11vw,140px)}
 section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .head{margin-bottom:clamp(32px,5vw,56px)}
-.head h2{font-weight:700;font-size:clamp(32px,4.6vw,56px);line-height:1.2;letter-spacing:-.02em}
+.head h2{font-weight:700;font-size:clamp(28px,3.4vw,44px);line-height:1.2;letter-spacing:-.02em}
 .head h2,.nav .brand,.contact h2{font-family:"General Sans",var(--sans)}
 .head h2{letter-spacing:-.03em}
 .head p{margin-top:14px;font-size:clamp(17px,1.5vw,19px);color:var(--sub);max-width:34em}
@@ -121,7 +121,7 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .case-media{border-radius:20px;overflow:hidden;background:#fff;aspect-ratio:16/10}
 .case-media img{width:100%;height:100%;object-fit:cover}
 .case > div:last-child{padding:8px 8px 8px 0}
-.case h3{font-size:clamp(23px,2.4vw,32px);line-height:1.35;letter-spacing:-.04em;margin:14px 0 12px}
+.case h3{font-size:clamp(20px,2.1vw,28px);line-height:1.35;letter-spacing:-.04em;margin:14px 0 12px}
 .case p{color:var(--sub);max-width:32em}
 .case dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:20px 0 28px;font-size:15px}
 .case dt{font-weight:600}
@@ -251,7 +251,7 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 
 /* contact */
 .contact{margin-top:clamp(80px,11vw,140px);background:var(--gray);padding:clamp(72px,10vw,120px) 0 40px}
-.contact h2{font-weight:700;font-size:clamp(36px,5vw,56px);letter-spacing:-.04em;line-height:1.2}
+.contact h2{font-weight:700;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.04em;line-height:1.2}
 .c-list{list-style:none;margin-top:28px;display:grid;gap:8px}
 .c-list a{font-size:clamp(20px,2.2vw,28px);font-weight:600;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
 .c-list a:hover{color:var(--blue)}
@@ -299,6 +299,18 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
 .spec td:first-child{font-weight:700;color:var(--blue)}
 .todo{margin-top:28px;padding:14px 16px;border-radius:14px;font-size:14px;color:var(--sub);background:#FFF8E6}
 @media (max-width:760px){.steps{grid-template-columns:1fr}.result{grid-template-columns:1fr 1fr}}
+@media (max-width:768px){
+body{font-size:15px}
+.hero .lead,.head p{font-size:15.5px}
+.case h3{font-size:20px}
+.case dl{font-size:14px}
+.case .btn{padding:12px 16px 12px 20px;font-size:15px;border-radius:14px}
+.principles p,.aiflow p{font-size:14.5px}
+.steps figcaption{font-size:14px}
+.steps strong{font-size:15.5px}
+.meta h3{font-size:16.5px}
+.meta small,.timeline span,.timeline time{font-size:14px}
+}
 </style>
 </head>
 <body>
