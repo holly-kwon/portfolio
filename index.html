@@ -176,6 +176,10 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .feed-head span{font-size:14px;color:var(--muted)}
 .feed{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .feed img{width:100%;aspect-ratio:var(--ar,1);object-fit:cover;object-position:center;border-radius:12px;background:var(--gray)}
+.pfeed{display:flex;gap:8px;margin-top:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.pfeed img,.pfeed video{flex:none;height:340px;width:auto;border-radius:12px;background:var(--gray);display:block}
+.pfeed video{background:#111}
+@media (max-width:720px){.pfeed img,.pfeed video{height:240px}}
 .gal{columns:2 320px;column-gap:16px;margin-top:28px}
 .gal img{width:100%;margin-bottom:16px;border-radius:16px;break-inside:avoid;background:var(--gray)}
 .meta{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-top:16px}
@@ -399,6 +403,19 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
         <button class="btn" data-case="sns">자세히 보기</button>
       </div>
     </article>
+    <article class="case work-lead">
+      <div class="case-media"><img src="img/proposal/thumb.jpg?v=4" alt="미국육류수출협회, 파스쿠찌, LG전자, 포르쉐, 람보르기니, 팜팔스, 파라다이스시티, 좋은느낌, 어메이즈핏 인스타그램 프로필" loading="lazy"></div>
+      <div>
+        <span class="role lead">제안 · 제작 디렉팅</span>
+        <h3>브랜드마다 다른 톤으로 제안 비주얼을 디렉팅하고 직접 만들었습니다</h3>
+        <p>2024년부터 2026년까지 60건이 넘는 제안에서 키비주얼, 콘텐츠 시안, 숏폼 영상을 맡았습니다.</p>
+        <dl>
+          <dt>범위</dt><dd>제안 키비주얼, 콘텐츠 시안, 숏폼 영상, 타이틀 디자인</dd>
+          <dt>브랜드</dt><dd>람보르기니 · 파라다이스시티 · 유한킴벌리 · 파스쿠찌 · 포르쉐 외</dd>
+        </dl>
+        <button class="btn" data-case="prop">자세히 보기</button>
+      </div>
+    </article>
     <div class="filters" role="group" aria-label="작업 분야 필터" id="filters"></div>
     <div class="grid" id="grid"></div>
   </div>
@@ -533,6 +550,21 @@ render();
 
 // dialog
 const dlg = document.getElementById("dlg"), body = document.getElementById("dlg-body");
+// 제안 작업(오래된 순). [폴더, 브랜드, 제안 내용, [파일, 가로/세로 비율](.mp4는 영상)]
+const PROP = [
+  ["usmef","미국육류수출협회","디지털 PR 운영 제안 · 2025.04",[["01.mp4",960/1200],["02.jpg",960/1200],["03.mp4",674/1200],["04.jpg",960/1200],["05.jpg",960/1200]]],
+  ["starfield","신세계 스타필드","디지털 마케팅 제안 · 2025.06",[["01.mp4",506/900],["02.jpg",960/1200],["03.jpg",960/1200],["04.jpg",960/1200],["05.jpg",1200/675]]],
+  ["pascucci","파스쿠찌","연간 SNS 운영 제안 · 2025.06",[["01.mp4",960/1200],["07.mp4",720/900],["02.jpg",1200/674],["03.mp4",674/1200],["04.jpg",960/1200],["06.jpg",960/1200]]],
+  ["standbyme","LG전자 스탠바이미2","이슈화 캠페인 제안 · 2025.06",[["01.jpg",960/1200],["02.jpg",960/1200],["03.jpg",960/1200],["04.jpg",960/1200],["05.mp4",900/675]]],
+  ["sscl","포르쉐 SSCL","연간 SNS 운영 제안 · 2025.10",[["01.mp4",902/1200],["02.jpg",1200/674],["03.jpg",960/1200],["04.jpg",960/1200],["05.jpg",960/1200]]],
+  ["lamborghini","람보르기니 서울","디지털 PR 운영 제안 · 2025.10",[["01.mp4",1200/674],["02.jpg",960/1200],["03.mp4",1200/674],["04.jpg",960/1200],["05.jpg",960/1200],["06.jpg",1200/499]]],
+  ["palmpals","팜팔스","팝업 캠페인 제안 · 2025.10",[["01.mp4",900/506],["02.jpg",960/1200],["03.jpg",1200/675],["04.jpg",960/1200],["05.jpg",675/1200],["06.jpg",1]]],
+  ["paradise","파라다이스시티","디지털 마케팅 제안 · 2025.10",[["01.mp4",674/1200],["02.jpg",960/1200],["03.mp4",674/1200],["04.jpg",960/1200],["05.jpg",960/1200],["06.jpg",960/1200]]],
+  ["yuhan","유한킴벌리 좋은느낌","연간 SNS 운영 제안 · 2025.11",[["01.mp4",720/900],["02.jpg",960/1200],["03.mp4",720/900],["04.jpg",960/1200],["05.jpg",960/1200],["06.jpg",770/1200]]],
+  ["mongo","몽고간장","연간 SNS 운영 제안 · 2025.11",[["06.jpg",1200/675],["02.jpg",960/1200],["03.jpg",960/1200],["04.jpg",1200/674],["05.jpg",960/1200]]],
+  ["xylitol","자일리톨","연간 SNS 운영 제안 · 2025.12",[["01.mp4",900/1200],["02.jpg",960/1200],["03.jpg",960/1200],["04.jpg",960/1200],["05.jpg",960/1200]]],
+  ["amazfit","어메이즈핏","브랜딩·IMC 통합 운영 제안 · 2026.01",[["01.mp4",1200/674],["02.jpg",1200/895],["03.mp4",674/1200],["04.jpg",960/1200],["05.jpg",1200/674],["06.jpg",1200/674]]],
+];
 const CASES = {
   ops: `<span class="role lead">총괄 · 설계</span>
     <h2 id="dlg-title">"바빠 보인다"를 숫자로 바꾼 팀 운영 시스템</h2>
@@ -593,7 +625,12 @@ const CASES = {
     <h2 id="dlg-title">다양한 브랜드의 SNS 비주얼</h2>
     <p>금융, 커피, F&amp;B까지 브랜드마다 분위기가 전혀 달랐습니다. 브랜드마다 맞는 비주얼 기준을 따로 세우고, 전체 제작을 디렉팅했습니다. 2026년 4월까지 실제로 올라간 브랜드별 피드를 모았습니다.</p>
     ${SNS.map(([dir,name,fol,n,ar])=>`<div class="feed-head"><h3>${name}</h3><span>팔로워 ${fol}</span></div>
-    <div class="feed" style="--ar:${ar}">${Array.from({length:n},(_,i)=>`<img src="img/sns/${dir}/0${i+1}.jpg" alt="${name} 인스타그램 피드 ${i+1}" loading="lazy" onerror="this.remove()">`).join("")}</div>`).join("")}`
+    <div class="feed" style="--ar:${ar}">${Array.from({length:n},(_,i)=>`<img src="img/sns/${dir}/0${i+1}.jpg" alt="${name} 인스타그램 피드 ${i+1}" loading="lazy" onerror="this.remove()">`).join("")}</div>`).join("")}`,
+  prop: `<span class="role lead">제안 · 제작 디렉팅</span>
+    <h2 id="dlg-title">브랜드별 제안 비주얼</h2>
+    <p>제안마다 브랜드 톤에 맞는 비주얼 방향을 잡고, 키비주얼과 콘텐츠 시안, 숏폼 영상을 팀과 함께 디렉팅하며 직접 만들었습니다. 옆으로 넘기면 더 볼 수 있습니다.</p>
+    ${PROP.map(([dir,name,what,files])=>`<div class="feed-head"><h3>${name}</h3><span>${what}</span></div>
+    <div class="pfeed">${files.map(([f,r])=>f.endsWith(".mp4")?`<video style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}" poster="img/proposal/${dir}/${f.replace(".mp4",".jpg")}" muted loop playsinline autoplay preload="metadata" aria-label="${name} 제안 영상"></video>`:`<img style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}" alt="${name} 제안 이미지" loading="lazy">`).join("")}</div>`).join("")}`
 };
 function open(html){ body.innerHTML = html; dlg.showModal(); dlg.querySelector(".dlg-inner").scrollTop = 0; }
 dlg.addEventListener("close", ()=>{ body.innerHTML = ""; }); // 닫으면 영상 재생도 멈춥니다
