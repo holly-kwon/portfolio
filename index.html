@@ -156,7 +156,8 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 /* 터치 기기: 마우스를 올릴 수 없으니 '크게 보기'를 항상 보여주고, 화면 가운데를 지나는 카드를 강조합니다 */
 @media (hover:none){
   .thumb .go{opacity:1;translate:-50% -50%;transition:transform .3s}
-  .thumb::after{opacity:1}
+  .thumb::after{opacity:.6}
+  .work.inview .thumb::after{opacity:0}
   .work.inview .thumb{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(25,31,40,.45)}
   .work.inview .thumb img{transform:scale(1.05)}
   .work.inview .go{background:#fff;color:var(--ink);transform:scale(1.06)}
