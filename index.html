@@ -406,7 +406,7 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
     <article class="case work-lead">
       <div class="case-media"><img src="img/proposal/thumb.jpg?v=4" alt="미국육류수출협회, 파스쿠찌, LG전자, 포르쉐, 람보르기니, 팜팔스, 파라다이스시티, 좋은느낌, 어메이즈핏 인스타그램 프로필" loading="lazy"></div>
       <div>
-        <span class="role lead">제안 · 제작 디렉팅</span>
+        <span class="role lead">총괄 · 제안 디렉팅</span>
         <h3>브랜드마다 다른 톤으로 제안 비주얼을 디렉팅하고 직접 만들었습니다</h3>
         <p>2024년부터 2026년까지 60건이 넘는 제안에서 브랜드별 비주얼 방향을 잡고, 키비주얼부터 숏폼 영상까지 제작을 이끌었습니다.</p>
         <dl>
@@ -626,9 +626,9 @@ const CASES = {
     <p>금융, 커피, F&amp;B까지 브랜드마다 분위기가 전혀 달랐습니다. 브랜드마다 맞는 비주얼 기준을 따로 세우고, 전체 제작을 디렉팅했습니다. 2026년 4월까지 실제로 올라간 브랜드별 피드를 모았습니다.</p>
     ${SNS.map(([dir,name,fol,n,ar])=>`<div class="feed-head"><h3>${name}</h3><span>팔로워 ${fol}</span></div>
     <div class="feed" style="--ar:${ar}">${Array.from({length:n},(_,i)=>`<img src="img/sns/${dir}/0${i+1}.jpg" alt="${name} 인스타그램 피드 ${i+1}" loading="lazy" onerror="this.remove()">`).join("")}</div>`).join("")}`,
-  prop: `<span class="role lead">제안 · 제작 디렉팅</span>
+  prop: `<span class="role lead">총괄 · 제안 디렉팅</span>
     <h2 id="dlg-title">브랜드별 제안 비주얼</h2>
-    <p>제안마다 브랜드 톤에 맞는 비주얼 방향을 잡고, 키비주얼과 콘텐츠 시안, 숏폼 영상을 팀과 함께 디렉팅하며 직접 만들었습니다. 옆으로 넘기면 더 볼 수 있습니다.</p>
+    <p>제안마다 브랜드 톤에 맞는 비주얼 방향을 잡고, 키비주얼부터 숏폼 영상까지 제작을 이끌었습니다. 옆으로 넘기면 더 볼 수 있습니다.</p>
     ${PROP.map(([dir,name,what,files])=>`<div class="feed-head"><h3>${name}</h3><span>${what}</span></div>
     <div class="pfeed">${files.map(([f,r])=>f.endsWith(".mp4")?`<video style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}" poster="img/proposal/${dir}/${f.replace(".mp4",".jpg")}" muted loop playsinline autoplay preload="metadata" aria-label="${name} 제안 영상"></video>`:`<img style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}" alt="${name} 제안 이미지" loading="lazy">`).join("")}</div>`).join("")}`
 };
