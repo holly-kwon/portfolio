@@ -192,9 +192,18 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .aiflow p{color:var(--sub);font-size:16px}
 .aiflow .brands{margin-top:0;justify-content:flex-end}
 .ai-name{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.aithumb{position:relative;display:block;width:100%;max-width:200px;aspect-ratio:4/3;padding:0;border:0;border-radius:14px;overflow:hidden;background:#111;cursor:pointer;box-shadow:0 10px 24px -14px rgba(25,31,40,.45);transition:transform .25s,box-shadow .25s}
+.aithumb img,.aithumb video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.aithumb::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0) 55%);pointer-events:none}
+.aithumb .aicase{position:absolute;left:10px;bottom:10px;z-index:1;padding:7px 12px 7px 11px;font-size:13px}
+.aithumb:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(25,31,40,.55)}
+.aithumb:hover img,.aithumb:hover video{transform:scale(1.05)}
+.aithumb:hover .aicase{background:var(--blue-d)}
+.aithumb:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (max-width:860px){.aithumb{max-width:320px;margin-top:2px}}
 .aicase{display:inline-flex;align-items:center;gap:6px;font:600 14px var(--sans);padding:8px 14px 8px 12px;border-radius:999px;border:0;background:var(--blue);color:#fff;cursor:pointer;box-shadow:0 8px 18px -8px rgba(49,130,246,.7);transition:background .2s,transform .2s}
 .aicase::before{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor}
-.aicase:hover{background:var(--blue-d);transform:translateY(-1px)}
+.aicase:hover{background:var(--blue-d)}
 .aicase:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .aigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
 .aigrid figure{margin:0}
@@ -205,6 +214,7 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .aigrid figcaption small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
 .aigrid .wide{grid-column:1/-1}
 .aigrid .wide video{aspect-ratio:16/9}
+.aigrid .wide img{aspect-ratio:12/5}
 @media (max-width:760px){.aigrid{grid-template-columns:1fr 1fr;gap:12px}}
 @media (max-width:860px){.aiflow > li{grid-template-columns:1fr;gap:8px}.aiflow .brands{justify-content:flex-start;margin-top:4px}}
 .timeline{list-style:none}
@@ -306,7 +316,7 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
     </div>
 
     <article class="case">
-      <div class="case-media"><img src="img/ops-thumb.jpg" alt="브랜드와 담당자별 업무 건수를 자동 집계한 운영 시트(이름 블러 처리)" loading="lazy"></div>
+      <div class="case-media"><img src="img/ops-thumb.jpg?v=2" alt="브랜드와 담당자별 업무 건수를 자동 집계한 운영 시트(이름 블러 처리)" loading="lazy"></div>
       <div>
         <span class="role lead">총괄 · 설계</span>
         <h3>"바빠 보인다"를 숫자로 바꾼 팀 운영 시스템</h3>
@@ -318,21 +328,6 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
         <button class="btn" data-case="ops">사례 자세히 보기</button>
       </div>
     </article>
-
-    <article class="case">
-      <div class="case-media"><img src="img/ai-guide.jpg" alt="AI 디자인 가이드 2.0 매뉴얼 표지와 화면" loading="lazy"></div>
-      <div>
-        <span class="role lead">총괄 · 제작</span>
-        <h3>디자이너가 '뽑기' 말고 디자인에 집중하도록 AI 작업 방식을 바꿨습니다</h3>
-        <p>AI도입 초반, AI로 만들어 달라는 요청이 늘면서, 원하는 결과가 나올 때까지 계속 다시 돌리느라 작업 시간이 2~3배로 늘었습니다. 툴 18종 사용법을 266페이지 가이드로 정리하고, 같은 프롬프트라면 누가 써도 비슷한 품질이 나오도록 스타일별 묶음을 만들었습니다.</p>
-        <dl>
-          <dt>문제</dt><dd>원하는 결과가 나올 때까지 다시 돌리느라 작업 시간이 2~3배로 늘었습니다</dd>
-          <dt>해결</dt><dd>가이드 2.0을 배포하고, 프롬프트와 Sref, 설정값을 묶어 결과물 품질을 맞췄습니다</dd>
-        </dl>
-        <button class="btn" data-case="ai">사례 자세히 보기</button>
-      </div>
-    </article>
-
     <article class="case">
       <div class="case-media"><img src="img/sns/thumb.jpg" alt="현대카드, DIVE, IBK기업은행, 한화손보, 네스프레소, 파스쿠찌, 굽네, 이로운연구소, 몽고간장 인스타그램 프로필" loading="lazy"></div>
       <div>
@@ -344,6 +339,19 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
           <dt>브랜드</dt><dd>현대카드 · IBK · 한화손보 · 네스프레소 · 파스쿠찌 · 굽네 외</dd>
         </dl>
         <button class="btn" data-case="sns">사례 자세히 보기</button>
+      </div>
+    </article>
+    <article class="case">
+      <div class="case-media"><img src="img/ai-guide.jpg?v=2" alt="AI 디자인 가이드 2.0 매뉴얼 표지와 화면" loading="lazy"></div>
+      <div>
+        <span class="role lead">총괄 · 제작</span>
+        <h3>디자이너가 '뽑기' 말고 디자인에 집중하도록 AI 작업 방식을 바꿨습니다</h3>
+        <p>AI도입 초반, AI로 만들어 달라는 요청이 늘면서, 원하는 결과가 나올 때까지 계속 다시 돌리느라 작업 시간이 2~3배로 늘었습니다. 툴 18종 사용법을 266페이지 가이드로 정리하고, 같은 프롬프트라면 누가 써도 비슷한 품질이 나오도록 스타일별 묶음을 만들었습니다.</p>
+        <dl>
+          <dt>문제</dt><dd>원하는 결과가 나올 때까지 다시 돌리느라 작업 시간이 2~3배로 늘었습니다</dd>
+          <dt>해결</dt><dd>가이드 2.0을 배포하고, 프롬프트와 Sref, 설정값을 묶어 결과물 품질을 맞췄습니다</dd>
+        </dl>
+        <button class="btn" data-case="ai">사례 자세히 보기</button>
       </div>
     </article>
   </div>
@@ -358,9 +366,9 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
     <ol class="aiflow">
       <li><strong>기획·보고 자동화</strong><p>자료 정리와 반복 문서를 자동화해 제작 전 준비 시간을 줄입니다</p><ul class="brands" aria-label="사용 툴"><li>클로드코드</li></ul></li>
       <li><strong>레퍼런스·카피 리서치</strong><p>디자인 레퍼런스와 무드를 분석해 시안 방향을 잡고, 시안에 넣을 카피 베리에이션을 함께 뽑습니다</p><ul class="brands" aria-label="사용 툴"><li>제미나이</li><li>클로드</li><li>지피티</li></ul></li>
-      <li><div class="ai-name"><strong>이미지 생성·보정</strong><button type="button" class="aicase" data-case="aiimg">활용사례</button></div><p>촬영이나 스톡 대신 키비주얼과 배경을 만들고, 리터칭과 해상도를 보정합니다</p><ul class="brands" aria-label="사용 툴"><li>미드저니</li><li>제미나이</li><li>포토샵 AI</li></ul></li>
+      <li><div class="ai-name"><strong>이미지 생성·보정</strong><button type="button" class="aithumb" data-case="aiimg" aria-label="이미지 생성·보정 활용사례 보기"><img src="img/ai-cases/thumb-img.jpg" alt="" loading="lazy"><span class="aicase">활용사례</span></button></div><p>촬영이나 스톡 대신 키비주얼과 배경을 만들고, 리터칭과 해상도를 보정합니다</p><ul class="brands" aria-label="사용 툴"><li>미드저니</li><li>제미나이</li><li>포토샵 AI</li></ul></li>
       <li><strong>템플릿·베리에이션</strong><p>목업과 컴포넌트로 여러 매체 사이즈를 한 번에 만듭니다</p><ul class="brands" aria-label="사용 툴"><li>피그마</li></ul></li>
-      <li><div class="ai-name"><strong>영상 제작</strong><button type="button" class="aicase" data-case="aivid">활용사례</button></div><p>스틸 이미지로 SNS용 영상을 만듭니다</p><ul class="brands" aria-label="사용 툴"><li>힉스필드</li><li>미드저니</li></ul></li>
+      <li><div class="ai-name"><strong>영상 제작</strong><button type="button" class="aithumb" data-case="aivid" aria-label="영상 제작 활용사례 보기"><video src="img/ai-cases/video/01.mp4" poster="img/ai-cases/video/01.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="aicase">활용사례</span></button></div><p>스틸 이미지로 SNS용 영상을 만듭니다</p><ul class="brands" aria-label="사용 툴"><li>힉스필드</li><li>미드저니</li></ul></li>
     </ol>
   </div>
 </section>
@@ -476,13 +484,14 @@ const SNS = [["01-hyundaicard","현대카드","42.6만",6,"4/5"],["01-dive","현
 const AI_IMG = [
   ["01","IBK기업은행","받은 모델 컷의 의상과 소품을 바꾸고 크리스마스 배경을 합성","Gemini · Photoshop AI"],
   ["02","파스쿠찌","상자 각도에 맞춰 케이크와 접시를 생성하고 배경 톤에 맞게 합성","Gemini · ChatGPT · Photoshop AI"],
-  ["03","람보르기니","차량 소스를 '얼어붙은 겨울 도로' 무드의 배경에 합성","AI 이미지 생성 · Photoshop AI"],
+  ["03","람보르기니","제공받은 차량 이미지의 화질을 높이고, 미래도시 배경을 생성해 질주하는 키비주얼로 합성","ChatGPT · Adobe Firefly · Photoshop AI"],
   ["04","LG CNS","시안 무드에 맞는 3D 아이콘 오브젝트 생성","Adobe Firefly · Photoshop AI"],
   ["05","롯데 자일리톨","운영 제안용 책 구도, 페이지 일러스트, 캐릭터 손을 생성해 합성","Gemini"],
   ["06","파스쿠찌","시즌 음료 키비주얼","Gemini · Midjourney · Photoshop AI"],
   ["07","몽고간장","연말 푸드 페스타 키비주얼","Gemini · Midjourney · Photoshop AI"],
   ["08","로지텍","연말 결산 프로모션 키비주얼","Gemini · Midjourney · Photoshop AI"],
   ["09","네스프레소","이달의 커피 이벤트 일러스트","Gemini · Midjourney · Photoshop AI"],
+  ["10","몽고간장","밤의 타임스퀘어를 생성하고 간장 타워와 간판, 전광판을 합성","ChatGPT · Adobe Firefly · Photoshop AI",1],
 ];
 const AI_VID = [
   ["01","현대카드","메탈 소스를 이미지로 다시 만들고 카드가 드러나는 영상으로 제작","Lumalabs · KREA AI · Photoshop AI"],
@@ -491,6 +500,8 @@ const AI_VID = [
   ["04","LX지인","아이·반려 가구 시공 전후 사진으로 비포/애프터 영상 제작","Pika · After Effects"],
   ["05","IBK기업은행","캐릭터 댄스 스틸을 스톱모션처럼 이어 댄스커버 영상 제작","Gemini · Grok"],
   ["06","USMEF","이미지 생성부터 영상까지 AI 툴 12개로 만든 캠페인 영상","Flow · Higgsfield · Kling · Midjourney 외",1],
+  ["07","공차","제안용 이미지의 배경을 캠핑장으로 바꾸고 병을 지운 뒤 영상으로 제작","Photoshop AI · After Effects"],
+  ["08","IBK기업은행","과녁과 물총을 생성해 게임처럼 움직이는 물총쏘기 대회 영상 제작","Midjourney · After Effects"],
 ];
 const CATS = [["all","전체"],["web","웹 · 프로모션"],["sns","SNS · 커머스"],["brand","브랜딩 · IP · 인포"]];
 const ROLE = {lead:"총괄",direct:"디렉팅",make:"100% 직접 제작"};
@@ -529,9 +540,9 @@ const CASES = {
     <h2 id="dlg-title">"바빠 보인다"를 숫자로 바꾼 팀 운영 시스템</h2>
     <p>4개 디지털 본부와 IMC, 영상팀에서 20개 가까운 브랜드 요청이 모두 저희 팀으로 들어왔습니다. 파트끼리 서로 무슨 일을 하는지 몰라 일정이 겹치거나 빠지는 일이 계속 생겼고, 누가 일이 많은지는 "바빠 보인다"는 느낌으로만 알 수 있었습니다. 그래서 요청을 받는 순간부터 인력을 판단하는 데까지 한 번에 이어지는 시트를 만들었습니다.</p>
     <div class="steps">
-      <figure><img src="img/ops-sheet1.jpg?v=2" alt="본부별 납기 관리 시트"><figcaption><span class="prob">파트끼리 진행 상황을 몰랐습니다</span><strong>1. 일정 관리 시트</strong><span class="sol">본부별 탭에 전달일과 시간, 브랜드, 채널, 담당자, 콘텐츠 종류(단장, 슬라이드, 모션), 진행 상태, 발행일, 수정 기록, 파일 링크까지 적습니다. 모두 같은 시트를 보니 일정이 겹치거나 빠지는 걸 미리 알 수 있었습니다.</span></figcaption></figure>
-      <figure><img src="img/ops-sheet2.jpg?v=2" alt="브랜드와 담당자 매트릭스 건수 집계"><figcaption><span class="prob">누가 바쁜지 느낌으로만 알았습니다</span><strong>2. 건수 자동 집계</strong><span class="sol">합계 탭에서 브랜드별, 담당자별 건수가 자동으로 집계됩니다. 2025년 11월에는 20개 브랜드에서 265건(이미지 212건, 영상 47건)이 들어온 게 바로 보였습니다.</span></figcaption></figure>
-      <figure><img src="img/ops-sheet3.jpg?v=2" alt="S/M/L/XL 등급별 업무량 산출표"><figcaption><span class="prob">외주나 인력 판단을 경험에만 의존했습니다</span><strong>3. 업무량 정량화</strong><span class="sol">같은 1건이라도 난이도가 달라서 건수만으로는 부족했습니다. 그래서 점수제를 만들고, 한 사람의 한 달 적정량 40점과 비교해 가동률을 계산했습니다.</span></figcaption></figure>
+      <figure><img src="img/ops-sheet1.jpg?v=3" alt="본부별 납기 관리 시트"><figcaption><span class="prob">파트끼리 진행 상황을 몰랐습니다</span><strong>1. 일정 관리 시트</strong><span class="sol">본부별 탭에 전달일과 시간, 브랜드, 채널, 담당자, 콘텐츠 종류(단장, 슬라이드, 모션), 진행 상태, 발행일, 수정 기록, 파일 링크까지 적습니다. 모두 같은 시트를 보니 일정이 겹치거나 빠지는 걸 미리 알 수 있었습니다.</span></figcaption></figure>
+      <figure><img src="img/ops-sheet2.jpg?v=3" alt="브랜드와 담당자 매트릭스 건수 집계"><figcaption><span class="prob">누가 바쁜지 느낌으로만 알았습니다</span><strong>2. 건수 자동 집계</strong><span class="sol">합계 탭에서 브랜드별, 담당자별 건수가 자동으로 집계됩니다. 2025년 11월에는 20개 브랜드에서 265건(이미지 212건, 영상 47건)이 들어온 게 바로 보였습니다.</span></figcaption></figure>
+      <figure><img src="img/ops-sheet3.jpg?v=4" alt="S/M/L/XL 등급별 업무량 산출표"><figcaption><span class="prob">외주나 인력 판단을 경험에만 의존했습니다</span><strong>3. 업무량 정량화</strong><span class="sol">같은 1건이라도 난이도가 달라서 건수만으로는 부족했습니다. 그래서 점수제를 만들고, 한 사람의 한 달 적정량 40점과 비교해 가동률을 계산했습니다.</span></figcaption></figure>
     </div>
     <h3 class="sub">점수 기준</h3>
     <table class="spec">
@@ -576,7 +587,7 @@ const CASES = {
   aiimg: `<span class="role direct">디렉팅 · AI 활용사례</span>
     <h2 id="dlg-title">이미지 생성·보정</h2>
     <p>받은 소스를 그대로 쓰기 어려울 때, 어떤 부분을 AI로 만들고 어떻게 합성할지 방향을 잡아 팀 디자이너들의 작업을 디렉팅했습니다. 툴 선택부터 합성, 톤 보정까지 브랜드 무드에 맞는지 최종 결과물을 확인했습니다.</p>
-    <div class="aigrid">${AI_IMG.map(([n,brand,what,tools])=>`<figure><img src="img/ai-cases/img/${n}.jpg" alt="${brand} ${what}" loading="lazy"><figcaption><b>${brand}</b>${what}<small>${tools}</small></figcaption></figure>`).join("")}</div>`,
+    <div class="aigrid">${AI_IMG.map(([n,brand,what,tools,wide])=>`<figure${wide?' class="wide"':""}><img src="img/ai-cases/img/${n}.jpg?v=2" alt="${brand} ${what}" loading="lazy"><figcaption><b>${brand}</b>${what}<small>${tools}</small></figcaption></figure>`).join("")}</div>`,
   aivid: `<span class="role direct">디렉팅 · AI 활용사례</span>
     <h2 id="dlg-title">영상 제작</h2>
     <p>스틸 이미지 한 장이나 받은 사진 몇 장으로 SNS용 영상을 만드는 작업을 디렉팅했습니다. 어떤 툴로 움직임을 만들지, 컷 편집과 텍스트 모션을 어떻게 붙일지 연출 방향을 잡고 팀 영상 디자이너들과 완성했습니다.</p>
@@ -606,6 +617,7 @@ const syncNav = ()=>nav.classList.toggle("solid", scrollY > 24);
 addEventListener("scroll", syncNav, {passive:true});
 // 구체가 마우스를 따라 살짝 움직입니다
 const orbs = document.querySelector(".orbs");
+if(matchMedia("(prefers-reduced-motion:reduce)").matches) document.querySelectorAll(".aithumb video").forEach(v=>{v.removeAttribute("autoplay");v.pause()});
 if(orbs && matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)").matches){
   hero.addEventListener("pointermove", e=>{ const r = hero.getBoundingClientRect();
     orbs.style.setProperty("--mx", ((e.clientX-r.left)/r.width-.5).toFixed(3));
