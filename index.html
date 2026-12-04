@@ -37,7 +37,9 @@ a{color:inherit}
 .nav ul{display:flex;gap:28px;list-style:none}
 .nav ul a{text-decoration:none;font-size:14px;color:var(--sub)}
 .nav ul a:hover{color:var(--ink)}
-@media (max-width:720px){.nav ul{gap:16px}.nav ul li:nth-child(3){display:none}}
+.brand,.nav ul a{white-space:nowrap}
+@media (max-width:720px){.nav ul{gap:16px}}
+@media (max-width:520px){.nav .brand{display:none}.nav ul{width:100%;justify-content:space-between;gap:8px}.nav ul a{font-size:14px}}
 
 /* hero */
 .hero{padding:clamp(140px,20vh,200px) 0 clamp(64px,9vw,120px)}
@@ -99,7 +101,7 @@ section.block{padding:clamp(80px,11vw,140px) 0 0}
 section.block.tint{background:var(--gray);padding-bottom:clamp(80px,11vw,140px);margin-top:clamp(80px,11vw,140px)}
 section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .head{margin-bottom:clamp(32px,5vw,56px)}
-.head h2{font-weight:700;font-size:clamp(32px,4.6vw,56px);line-height:1.2;letter-spacing:-.04em}
+.head h2{font-weight:700;font-size:clamp(32px,4.6vw,56px);line-height:1.2;letter-spacing:-.02em}
 .head p{margin-top:14px;font-size:clamp(17px,1.5vw,19px);color:var(--sub);max-width:34em}
 
 /* role tags */
@@ -206,6 +208,7 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .aicase:hover{background:var(--blue-d)}
 .aicase:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .aigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.work-lead{margin-bottom:clamp(48px,6vw,72px)}
 .aigrid figure{margin:0}
 .aigrid img,.aigrid video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--gray)}
 .aigrid video{background:#111}
@@ -283,9 +286,9 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
   <div class="wrap">
     <a class="brand" href="#top">Kwon Ha Young</a>
     <ul>
-      <li><a href="#leadership">Cases</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#how">How I work</a></li>
+      <li><a href="#leadership">Lead</a></li>
+      <li><a href="#ai">AI Workflow</a></li>
+      <li><a href="#work">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -311,7 +314,7 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
 <section class="block" id="leadership" aria-labelledby="h-lead">
   <div class="wrap">
     <div class="head">
-      <h2 id="h-lead">Cases</h2>
+      <h2 id="h-lead">Lead</h2>
       <p>직접 맡아서 만들고 바꾼 일들입니다. 무엇이 문제였고, 어떻게 풀었고, 결과가 어땠는지 적었습니다.</p>
     </div>
 
@@ -326,19 +329,6 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
           <dt>결과</dt><dd>파트별 가동률(이미지 1.53, 영상 0.85)을 계산해 외주를 요청하는 근거로 썼습니다</dd>
         </dl>
         <button class="btn" data-case="ops">사례 자세히 보기</button>
-      </div>
-    </article>
-    <article class="case">
-      <div class="case-media"><img src="img/sns/thumb.jpg" alt="현대카드, DIVE, IBK기업은행, 한화손보, 네스프레소, 파스쿠찌, 굽네, 이로운연구소, 몽고간장 인스타그램 프로필" loading="lazy"></div>
-      <div>
-        <span class="role direct">크리에이티브 디렉팅</span>
-        <h3>팔로워 42만 계정을 포함해 다양한 브랜드의 SNS 비주얼을 디렉팅했습니다</h3>
-        <p>현대카드, IBK기업은행부터 네스프레소, 굽네까지 업종도 분위기도 전혀 다른 브랜드들이었습니다. 브랜드마다 맞는 비주얼 기준을 세우고, 제안 단계부터 실제 운영까지 맡았습니다.</p>
-        <dl>
-          <dt>범위</dt><dd>제안 전략, 비주얼 기준 수립, 제작 디렉팅</dd>
-          <dt>브랜드</dt><dd>현대카드 · IBK · 한화손보 · 네스프레소 · 파스쿠찌 · 굽네 외</dd>
-        </dl>
-        <button class="btn" data-case="sns">사례 자세히 보기</button>
       </div>
     </article>
     <article class="case">
@@ -376,9 +366,22 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
 <section class="block" id="work" aria-labelledby="h-work">
   <div class="wrap">
     <div class="head">
-      <h2 id="h-work">Work</h2>
-      <p>웹 프로모션, SNS, 브랜드 IP까지 직접 만든 작업물들만 넣었습니다.</p>
+      <h2 id="h-work">Projects</h2>
+      <p>여러 브랜드의 SNS를 디렉팅하고, 웹 프로모션부터 브랜드 IP까지 직접 만든 작업물을 모았습니다.</p>
     </div>
+    <article class="case work-lead">
+      <div class="case-media"><img src="img/sns/thumb.jpg" alt="현대카드, DIVE, IBK기업은행, 한화손보, 네스프레소, 파스쿠찌, 굽네, 이로운연구소, 몽고간장 인스타그램 프로필" loading="lazy"></div>
+      <div>
+        <span class="role direct">크리에이티브 디렉팅</span>
+        <h3>팔로워 42만 계정을 포함해 다양한 브랜드의 SNS 비주얼을 디렉팅했습니다</h3>
+        <p>현대카드, IBK기업은행부터 네스프레소, 굽네까지 업종도 분위기도 전혀 다른 브랜드들이었습니다. 브랜드마다 맞는 비주얼 기준을 세우고, 제안 단계부터 실제 운영까지 맡았습니다.</p>
+        <dl>
+          <dt>범위</dt><dd>제안 전략, 비주얼 기준 수립, 제작 디렉팅</dd>
+          <dt>브랜드</dt><dd>현대카드 · IBK · 한화손보 · 네스프레소 · 파스쿠찌 · 굽네 외</dd>
+        </dl>
+        <button class="btn" data-case="sns">사례 자세히 보기</button>
+      </div>
+    </article>
     <div class="filters" role="group" aria-label="작업 분야 필터" id="filters"></div>
     <div class="grid" id="grid"></div>
   </div>
