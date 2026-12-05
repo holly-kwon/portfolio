@@ -384,12 +384,29 @@ body{font-size:15px}
   .hero .facts div{padding:16px 18px 15px}
   .hero .facts b{font-size:28px}
   .hero .facts span{margin-top:4px;font-size:13.5px}
+  /* 모눈 크기 64→48px */
+  .gridbg::before,.gridbg::after{background-size:48px 48px;background-position:calc(50% - 24px) 0}
   /* 하단 Thank you 영역 간격 */
   .contact footer{margin-top:48px}
 }
 @keyframes gridBreathe{0%,100%{opacity:.5}50%{opacity:1}}
 .gridbg.auto::after{opacity:.8;animation:gridBreathe 4.5s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.gridbg.auto::after{animation:none}}
+/* 터치 인터랙션 (원복: 이 블록과 아래 "터치 인터랙션" 스크립트 삭제) */
+@property --gx{syntax:"<length>";inherits:true;initial-value:-999px}
+@property --gy{syntax:"<length>";inherits:true;initial-value:-999px}
+.gridbg.auto.back{transition:--gx .8s cubic-bezier(.2,.7,.2,1),--gy .8s cubic-bezier(.2,.7,.2,1)}
+.gridbg.auto.touching::after{opacity:1;animation:none}
+.minidock .sn,.minidock .sz{display:none}
+.minidock.sel #dk,.minidock.sel .ypos{display:none}
+.minidock.sel .sn{display:flex}.minidock.sel .sz{display:inline}
+.minidock .sz{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (hover:none){
+  .hero .facts div::after{transform:scale(1.06);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .hero .facts div.picked::before,.hero .facts div.picked::after{opacity:1}
+  .hero .facts div.picked::after{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.gridbg.auto.back{transition:none}.hero .facts div::after{transform:none}}
 /* Contact도 히어로와 같은 그리드 캔버스 톤 (원복: section의 grid-mode 클래스 삭제) */
 .contact.grid-mode{position:relative;overflow-x:clip;background:
   linear-gradient(180deg,#fff 0%,rgba(255,255,255,.6) 25%,rgba(255,255,255,0) 60%),
@@ -573,7 +590,7 @@ body{font-size:15px}
 </section>
 </main>
 
-<div class="minibar minidock" aria-hidden="true"><span class="mt" id="dk">Lead</span><span class="sep"></span><span>Y <b class="vy">0</b></span><span class="sep"></span><span class="dots"><i style="background:#191F28"></i><i style="background:#3182F6"></i><i style="background:#F5F7FA"></i><i style="background:#FFFFFF"></i></span></div>
+<div class="minibar minidock" aria-hidden="true"><span class="mt" id="dk">Lead</span><span class="mt sn"></span><span class="sep"></span><span class="ypos">Y <b class="vy">0</b></span><span class="sz"></span><span class="sep"></span><span class="dots"><i style="background:#191F28"></i><i style="background:#3182F6"></i><i style="background:#F5F7FA"></i><i style="background:#FFFFFF"></i></span></div>
 <section class="contact grid-mode" id="contact" aria-labelledby="h-contact">
   <div class="gridbg" aria-hidden="true"></div>
   <div class="wrap">
@@ -814,6 +831,13 @@ if(gridbg && !matchMedia("(pointer:fine)").matches){
   const place = ()=>{ if(!t) return; const h = hero.getBoundingClientRect(), c = t.getBoundingClientRect();
     gridbg.style.setProperty("--gx", (h.width*.8)+"px"); gridbg.style.setProperty("--gy", (c.top-h.top+c.height*.45)+"px"); };
   place(); gridbg.classList.add("auto"); addEventListener("resize", place); addEventListener("load", place);
+  // 터치 인터랙션 1: 손가락을 따라오는 스포트라이트, 떼면 제자리로
+  const follow = e=>{ const p = e.touches[0]; if(!p) return; const h = hero.getBoundingClientRect();
+    gridbg.style.setProperty("--gx", (p.clientX-h.left)+"px"); gridbg.style.setProperty("--gy", (p.clientY-h.top)+"px"); };
+  hero.addEventListener("touchstart", e=>{ gridbg.classList.remove("back"); gridbg.classList.add("touching"); follow(e); }, {passive:true});
+  hero.addEventListener("touchmove", follow, {passive:true});
+  const release = ()=>{ gridbg.classList.remove("touching"); gridbg.classList.add("back"); place(); };
+  hero.addEventListener("touchend", release, {passive:true}); hero.addEventListener("touchcancel", release, {passive:true});
 }
 // 미니바·하단 캡슐: 스크롤 위치(Y)
 const vys = document.querySelectorAll(".vy"); let ty=0;
@@ -826,8 +850,19 @@ if(dock){
   const dk = document.getElementById("dk"); let tk=0;
   const upd = ()=>{ tk=0; const mid = innerHeight*.5; let name="";
     for(const [e,n] of secs){ if(e.getBoundingClientRect().top <= (n ? mid : innerHeight*.85)) name=n; }
-    if(name) dk.textContent=name; dock.classList.toggle("show", !!name); };
+    if(name) dk.textContent=name; dock.classList.toggle("show", !!name || dock.classList.contains("sel")); };
   addEventListener("scroll", ()=>{ if(!tk) tk=requestAnimationFrame(upd); }, {passive:true}); addEventListener("resize", upd); upd();
+  // 터치 인터랙션 2·3: 수치 카드 선택 시 하단 캡슐이 선택 정보(이름·크기)로 바뀜, 첫 진입 때 15년 카드 자동 선택
+  if(!matchMedia("(pointer:fine)").matches){
+    const cells = document.querySelectorAll(".hero .facts div"), sn = dock.querySelector(".sn"), sz = dock.querySelector(".sz"); let pt=0;
+    const pick = (c, ms)=>{ cells.forEach(x=>x.classList.toggle("picked", x===c)); const r = c.getBoundingClientRect();
+      sn.textContent = c.querySelector("b").textContent; sz.textContent = Math.round(r.width)+" × "+Math.round(r.height);
+      dock.classList.add("sel","show"); clearTimeout(pt);
+      pt = setTimeout(()=>{ c.classList.remove("picked"); dock.classList.remove("sel"); upd(); }, ms); };
+    cells.forEach(c=>c.addEventListener("click", ()=>pick(c, 1800)));
+    if(cells[0] && !sessionStorage.getItem("introPick")){ sessionStorage.setItem("introPick","1");
+      setTimeout(()=>{ if(scrollY < 40) pick(cells[0], 2200); }, 900); }
+  }
 }
 // 인스펙터: 커서 좌표와 뷰포트 크기
 const insp = document.querySelector(".inspector");
