@@ -371,7 +371,23 @@ body{font-size:15px}
 @media (max-width:1023px){.minidock{display:inline-flex}}
 @media (prefers-reduced-motion:reduce){.minidock{transition:opacity .2s}}
 @media (max-width:720px){.m-br{display:inline}}
-@media (hover:none){.hero .facts div:first-child::before,.hero .facts div:first-child::after{opacity:1}}
+/* 터치 기기: 선택 프레임은 탭하는 동안만 잠깐 표시 */
+@media (hover:none){.hero .facts div{-webkit-tap-highlight-color:transparent}.hero .facts div:active::before,.hero .facts div:active::after{opacity:1;transition-duration:.08s}}
+/* 모바일 히어로: 첫 화면(100svh) 안에 제목~수치 카드까지 (원복: 이 블록 삭제) */
+@media (max-width:768px){
+  .hero{padding:calc(57px + 58px) 0 21px}
+  .hero .minibar{display:none}
+  .hero h1{font-size:clamp(30px,8.6vw,36px);margin-top:10px}
+  .hero .lead{margin-top:16px;line-height:1.55}
+  .hero .cta{margin-top:18px}
+  .hero .facts{margin-top:clamp(24px,4.5svh,44px)}
+  .hero .facts div{padding:16px 18px 15px}
+  .hero .facts b{font-size:28px}
+  .hero .facts span{margin-top:4px;font-size:13.5px}
+  /* 하단 Thank you 영역 간격 */
+  .contact{margin-top:56px;padding-top:40px}
+  .contact footer{margin-top:48px}
+}
 @keyframes gridBreathe{0%,100%{opacity:.5}50%{opacity:1}}
 .gridbg.auto::after{opacity:.8;animation:gridBreathe 4.5s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.gridbg.auto::after{animation:none}}
@@ -791,6 +807,8 @@ if(gridbg && matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preferenc
     gridbg.style.setProperty("--gx", (e.clientX-r.left)+"px"); gridbg.style.setProperty("--gy", (e.clientY-r.top)+"px"); gridbg.classList.add("on"); });
   hero.addEventListener("pointerleave", ()=>gridbg.classList.remove("on"));
 }
+// iOS에서 :active(탭 시 선택 프레임)가 동작하도록
+document.addEventListener("touchstart", ()=>{}, {passive:true});
 // 터치 환경: 스포트라이트를 제목 오른쪽 빈 공간에 고정
 if(gridbg && !matchMedia("(pointer:fine)").matches){
   const t = hero.querySelector("h1");
