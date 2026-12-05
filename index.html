@@ -347,7 +347,7 @@ body{font-size:15px}
   linear-gradient(#3182F6,#3182F6) 0 100%/7px 7px no-repeat,linear-gradient(#3182F6,#3182F6) 100% 100%/7px 7px no-repeat}
 @media (hover:hover){.hero .facts div:hover::before,.hero .facts div:hover::after{opacity:1}}
 @media (max-width:720px){.hero.grid-mode{background:linear-gradient(180deg,rgba(255,255,255,0) 75%,#fff 100%),radial-gradient(70% 30% at 50% 82%,rgba(196,214,255,.5),transparent 72%),linear-gradient(180deg,#F8FAFD 0%,#FFFFFF 100%)}}
-/* ── 모바일·태블릿 보강 (원복: 이 블록과 .minibar 마크업, .m-br, 아래 "터치 환경"·"미니바" 스크립트 삭제) ── */
+/* ── 모바일·태블릿 보강 (원복: 이 블록과 .minibar 마크업, .m-br, .minidock 마크업, 아래 "터치 환경"·"미니바"·"하단 캡슐" 스크립트 삭제) ── */
 .m-br{display:none}
 .minibar{display:none}
 @media (max-width:1023px){
@@ -357,10 +357,19 @@ body{font-size:15px}
   .minibar .mt{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
   .minibar .mt::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
   .minibar b{font-weight:600;color:var(--ink)}
+  .minibar .vy{display:inline-block;min-width:5.2ch}
   .minibar .sep{width:1px;height:12px;background:rgba(25,31,40,.1)}
   .minibar .dots{display:flex;gap:4px}
   .minibar .dots i{width:11px;height:11px;border-radius:3px;border:1px solid rgba(25,31,40,.1)}
+  /* 하단 캡슐: 히어로를 벗어나면 나타나 현재 섹션 이름을 보여 주고, Contact에서는 숨김 */
+  .minidock{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;margin:0;white-space:nowrap;
+    background:rgba(255,255,255,.82);box-shadow:0 10px 30px -10px rgba(38,54,158,.3);
+    opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .3s,transform .3s cubic-bezier(.2,.7,.2,1)}
+  .minidock.show{opacity:1;transform:translate(-50%,0)}
 }
+.minidock{display:none}
+@media (max-width:1023px){.minidock{display:inline-flex}}
+@media (prefers-reduced-motion:reduce){.minidock{transition:opacity .2s}}
 @media (max-width:720px){.m-br{display:inline}}
 @media (hover:none){.hero .facts div:first-child::before,.hero .facts div:first-child::after{opacity:1}}
 @keyframes gridBreathe{0%,100%{opacity:.5}50%{opacity:1}}
@@ -429,7 +438,7 @@ body{font-size:15px}
       <section><h4>Layers</h4>
         <ul><li><a href="#top" aria-current="true">Hero</a></li><li><a href="#leadership">Lead</a></li><li><a href="#ai">AI Workflow</a></li><li><a href="#work">Projects</a></li></ul></section>
     </aside>
-    <div class="minibar" aria-hidden="true"><span class="mt">Inspector</span><span class="sep"></span><span>W <b id="mw">0</b></span><span>H <b id="mh">0</b></span><span class="sep"></span><span class="dots"><i style="background:#191F28"></i><i style="background:#3182F6"></i><i style="background:#F5F7FA"></i><i style="background:#FFFFFF"></i></span></div>
+    <div class="minibar" aria-hidden="true"><span class="mt">Inspector</span><span class="sep"></span><span>Y <b class="vy">0</b></span><span class="sep"></span><span class="dots"><i style="background:#191F28"></i><i style="background:#3182F6"></i><i style="background:#F5F7FA"></i><i style="background:#FFFFFF"></i></span></div>
     <p class="kicker">크리에이티브 디자이너 · 디자인 리드 권하영</p>
     <h1>직접 만들고,<br>더 잘 만드는 방식도<br>함께 만듭니다.</h1>
     <p class="lead">금융·통신·F&amp;B 브랜드의 마케팅 비주얼을 <br class="m-br">15년간 만들어 왔습니다.<br>11명 팀을 이끄는 동안에도 실무를 놓지 않았고, AI와 운영 시스템으로 팀의 속도와 완성도를 함께 높였습니다.</p>
@@ -549,6 +558,7 @@ body{font-size:15px}
 </section>
 </main>
 
+<div class="minibar minidock" aria-hidden="true"><span class="mt" id="dk">Lead</span><span class="sep"></span><span>Y <b class="vy">0</b></span><span class="sep"></span><span class="dots"><i style="background:#191F28"></i><i style="background:#3182F6"></i><i style="background:#F5F7FA"></i><i style="background:#FFFFFF"></i></span></div>
 <section class="contact grid-mode" id="contact" aria-labelledby="h-contact">
   <div class="gridbg" aria-hidden="true"></div>
   <div class="wrap">
@@ -788,9 +798,20 @@ if(gridbg && !matchMedia("(pointer:fine)").matches){
     gridbg.style.setProperty("--gx", (h.width*.8)+"px"); gridbg.style.setProperty("--gy", (c.top-h.top+c.height*.45)+"px"); };
   place(); gridbg.classList.add("auto"); addEventListener("resize", place); addEventListener("load", place);
 }
-// 미니바: 뷰포트 크기
-const mw = document.getElementById("mw");
-if(mw){ const ms=()=>{ mw.textContent=innerWidth; document.getElementById("mh").textContent=innerHeight; }; addEventListener("resize", ms); ms(); }
+// 미니바·하단 캡슐: 스크롤 위치(Y)
+const vys = document.querySelectorAll(".vy"); let ty=0;
+const ys=()=>{ ty=0; const v=Math.round(scrollY).toLocaleString("en-US"); vys.forEach(e=>e.textContent=v); };
+if(vys.length){ addEventListener("scroll", ()=>{ if(!ty) ty=requestAnimationFrame(ys); }, {passive:true}); ys(); }
+// 하단 캡슐: 현재 섹션 이름 (히어로·Contact에서는 숨김)
+const dock = document.querySelector(".minidock");
+if(dock){
+  const secs = [["leadership","Lead"],["ai","AI Workflow"],["work","Projects"],["experience","Experience"],["contact",""]].map(([id,n])=>[document.getElementById(id),n]).filter(([e])=>e);
+  const dk = document.getElementById("dk"); let tk=0;
+  const upd = ()=>{ tk=0; const mid = innerHeight*.5; let name="";
+    for(const [e,n] of secs){ if(e.getBoundingClientRect().top <= (n ? mid : innerHeight*.85)) name=n; }
+    if(name) dk.textContent=name; dock.classList.toggle("show", !!name); };
+  addEventListener("scroll", ()=>{ if(!tk) tk=requestAnimationFrame(upd); }, {passive:true}); addEventListener("resize", upd); upd();
+}
 // 인스펙터: 커서 좌표와 뷰포트 크기
 const insp = document.querySelector(".inspector");
 if(insp){
