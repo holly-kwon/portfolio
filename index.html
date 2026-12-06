@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>권하영 · Creative Designer &amp; Design Lead</title>
 <meta name="description" content="브랜드 비주얼을 직접 만들고, 더 잘 만드는 방식도 함께 설계하는 크리에이티브 디자이너 권하영의 포트폴리오">
-<link rel="icon" href="img/favicon.svg?v=9" type="image/svg+xml">
-<link rel="icon" href="img/favicon-32.png?v=9" type="image/png" sizes="32x32">
-<link rel="alternate icon" href="favicon.ico?v=9" sizes="32x32">
-<link rel="icon" href="img/icon-192.png?v=9" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=9" sizes="180x180">
-<link rel="manifest" href="manifest.webmanifest?v=9">
+<link rel="icon" href="img/favicon.svg?v=10" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png?v=10" type="image/png" sizes="32x32">
+<link rel="alternate icon" href="favicon.ico?v=10" sizes="32x32">
+<link rel="icon" href="img/icon-192.png?v=10" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=10" sizes="180x180">
+<link rel="manifest" href="manifest.webmanifest?v=10">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://holly-kwon.github.io/portfolio/">
 <meta property="og:title" content="권하영 · Creative Designer &amp; Design Lead">
 <meta property="og:description" content="직접 만들고, 더 잘 만드는 방식도 함께 만듭니다. 15년 차 크리에이티브 디자이너 권하영의 포트폴리오">
-<meta property="og:image" content="https://holly-kwon.github.io/portfolio/img/og.jpg?v=10">
+<meta property="og:image" content="https://holly-kwon.github.io/portfolio/img/og.jpg?v=12">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://holly-kwon.github.io/portfolio/img/og.jpg?v=10">
+<meta name="twitter:image" content="https://holly-kwon.github.io/portfolio/img/og.jpg?v=12">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@600,700&display=swap">
 <style>
@@ -637,6 +637,72 @@ body{font-size:15px}
 .contact.ps .c-list a.c-mail{border-radius:4px}
 .contact.ps footer{padding-top:16px;border-top:1px solid #E5E8EB;font-size:13px;color:#4E5968}
 
+/* 태블릿(769~1023px)도 PC와 같은 Profile·Tools·Layers 패널 (PC 규칙 복사본, 원복: 이 블록과 아래 태블릿 보정 삭제) */
+@media (min-width:769px) and (max-width:1023px){
+.inspector{display:block;position:absolute;top:0;right:var(--gutter);width:248px;z-index:2;
+  font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;
+  background:rgba(255,255,255,.55);border:1px solid rgba(25,31,40,.08);border-radius:6px;
+  backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+  box-shadow:inset 0 .5px 0 rgba(255,255,255,.8),0 18px 40px -24px rgba(38,54,158,.35)}
+.inspector .ib{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid rgba(25,31,40,.06);font-weight:600;color:var(--ink)}
+.inspector .ib i{width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.inspector section{padding:11px 14px;border-bottom:1px solid rgba(25,31,40,.06)}
+.inspector section:last-child{border-bottom:0}
+.inspector h4{margin:0 0 8px;font-size:11px;font-weight:600;color:var(--muted)}
+.inspector .xy{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.inspector .xy div{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border-radius:6px;background:rgba(25,31,40,.04)}
+.inspector .xy span{color:var(--muted)}
+.inspector .xy b{font-weight:600;color:var(--ink)}
+.inspector .sw{display:flex;gap:8px}
+.inspector .sw div{flex:1;text-align:center;font-size:10px;color:var(--muted)}
+.inspector .sw i{display:block;height:22px;border-radius:6px;margin-bottom:4px;border:1px solid rgba(25,31,40,.08)}
+.inspector ul{list-style:none;margin:0;padding:0}
+.inspector li a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none}
+.inspector li a::before{content:"";width:9px;height:9px;border:1px solid var(--muted);border-radius:2px}
+.inspector li a:hover,.inspector li a:focus-visible{background:var(--blue-l);color:var(--blue-d)}
+.inspector li a[aria-current]{background:var(--blue-l);color:var(--blue-d)}
+.inspector li a[aria-current]::before,.inspector li a:hover::before{border-color:var(--blue)}
+/* 인스펙터 → 포토샵 패널 */
+.hero.ps .inspector{width:236px;border-radius:6px;background:rgba(250,251,252,.94);border-color:#E5E8EB;
+  backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 30px -18px rgba(25,31,40,.35);overflow:hidden}
+.hero.ps .inspector .ib{display:none}
+.hero.ps .inspector section{padding:0 0 10px;border-bottom:1px solid #E5E8EB}
+.hero.ps .inspector section:last-child{padding-bottom:6px}
+.hero.ps .inspector h4{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px;height:26px;padding:0 10px;
+  background:#F2F4F6;border-bottom:1px solid #E5E8EB;font-size:11px;font-weight:600;color:#333D4B}
+.hero.ps .inspector h4::after{content:"";width:12px;height:8px;background:
+  linear-gradient(#B0B8C1,#B0B8C1) 0 0/100% 1.5px no-repeat,linear-gradient(#B0B8C1,#B0B8C1) 0 50%/100% 1.5px no-repeat,linear-gradient(#B0B8C1,#B0B8C1) 0 100%/100% 1.5px no-repeat}
+.hero.ps .inspector .xy{padding:0 10px;gap:4px 14px}
+.hero.ps .inspector .xy div{padding:2px 0;background:none;justify-content:flex-start;gap:8px}
+.hero.ps .inspector .xy span{min-width:22px;white-space:nowrap}
+.hero.ps .inspector .xy span::after{content:" :"}
+.hero.ps .inspector .sw{padding:0 10px;gap:6px}
+.hero.ps .inspector .sw i{height:20px;border-radius:2px}
+.hero.ps .inspector .sw div{color:#4E5968}
+.hero.ps .inspector .lopt{display:flex;justify-content:space-between;padding:0 10px 8px;font-size:11px;color:#6B7684}
+.hero.ps .inspector .lopt b{font-weight:600;color:#333D4B}
+.hero.ps .inspector ul{border-top:1px solid #E5E8EB}
+.hero.ps .inspector li a,.hero.ps .inspector li.bg{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;border-radius:0;border-bottom:1px solid #EEF0F3;color:#333D4B}
+.hero.ps .inspector li.bg{color:#6B7684;font-style:italic}
+.hero.ps .inspector li a::before{content:"";flex:none;width:14px;height:14px;border:0;border-radius:0;background:currentColor;opacity:.55;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z'/%3E%3Ccircle cx='8' cy='8' r='2'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z'/%3E%3Ccircle cx='8' cy='8' r='2'/%3E%3C/svg%3E") center/contain no-repeat}
+.hero.ps .inspector li i{flex:none;display:block;width:15px;height:15px}
+.hero.ps .inspector li.bg::before{content:"";width:14px}
+.hero.ps .inspector li.bg em{margin-left:auto;display:block;width:13px;height:13px;opacity:.7}
+.hero.ps .inspector li.bg em svg{display:block;width:100%;height:100%}
+.hero.ps .inspector li a:hover,.hero.ps .inspector li a:focus-visible{background:#F2F4F6;color:#191F28}
+.hero.ps .inspector li a[aria-current]{background:var(--blue-l);color:var(--blue-d)}
+.hero.ps .inspector li a[aria-current]::before{opacity:.8}
+.hero.ps .inspector .xy{gap:4px 6px}
+.hero.ps .inspector .sw div{text-align:left}
+.hero.ps .inspector li.bg::before{width:37px;flex:none}
+.hero.ps .inspector section:last-child{padding-bottom:0}
+.hero.ps .inspector li.bg{border-bottom:0}
+.hero.ps .inspector{display:flex;flex-direction:column}
+.hero.ps .inspector section:last-child{flex:1}
+.hero.ps .inspector li a,.hero.ps .inspector li.bg{height:28px}
+}
 /* 툴바 삭제, 정보창 평면화 (원복: 이 블록 삭제 후 index.before-ps4.html의 .tools 마크업 복원) */
 .hero.ps .tools{display:none!important}
 .hero.ps .inspector{box-shadow:none;background:#F7F8FA}
@@ -709,13 +775,73 @@ body{font-size:15px}
 .dlg-bar .dlg-close:hover{background:#E5E8EB;color:#191F28}
 .dlg-bar .dlg-close:focus-visible{outline-offset:-3px}
 .dlg-inner > #dlg-body > .role:first-child{margin-right:0}
+/* 아이패드·구형 사파리 대비 (원복: 아래 4줄과 open()·close 대체 스크립트 삭제) */
+dialog:not([open]){display:none}
+.dlg-inner{flex:1 1 auto}
+dialog.fb[open]{position:fixed;inset:0;z-index:1000;height:fit-content}
+.dlg-fb-bg{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.45)}
+/* ── 툴 아이콘 세트: PC 패널 Profile·Tools, 상태바 스와치, 모바일·태블릿 문서 탭·세로 툴바·상태바 상시 표시, 팝업 포커스, 터치 화살표 (원복: 이 블록 삭제 후 rv/index.before-tools.html 기준 마크업 복원) ── */
+.hero.ps .inspector .pf{margin:0;padding:0 10px;display:grid;gap:6px}
+.hero.ps .inspector .pf div{display:grid;grid-template-columns:28px 1fr;gap:8px;font-size:11.5px;line-height:16px}
+.hero.ps .inspector .pf dt{color:#4E5968}
+.hero.ps .inspector .pf dd{margin:0;color:#191F28;font-weight:600}
+.hero.ps .inspector .tl{display:flex;gap:6px;margin:0;padding:0 10px;border:0;list-style:none}
+.hero.ps .inspector .tl li{flex:1;min-width:0;text-align:center;font-size:11px;line-height:14px;color:#4E5968;white-space:nowrap}
+.hero.ps .inspector .tl svg{display:block;width:24px;height:24px;margin:0 auto 4px}
+.psstat .dots{display:flex;gap:4px;margin-left:auto}
+.psstat .dots i{width:12px;height:12px;border-radius:2px;border:1px solid rgba(25,31,40,.12)}
+.mtools{display:none}
+@media (max-width:1023px){
+  .hero.ps{--tab:28px}
+  .hero.ps .doctab{display:flex;align-items:flex-end;position:absolute;left:0;right:0;top:var(--navh,56px);height:var(--tab);padding-left:14px;z-index:3;
+    background:#EBEDF0;border-bottom:1px solid #E5E8EB;user-select:none}
+  .hero.ps .doctab span{display:flex;align-items:center;gap:12px;height:22px;padding:0 9px 0 11px;font-size:11px;color:#333D4B;
+    background:#F8FAFD;border:1px solid #E5E8EB;border-bottom:0;border-radius:4px 4px 0 0;margin-bottom:-1px;white-space:nowrap}
+  .hero.ps .doctab span i{font-style:normal;color:#8B95A1;font-size:12px;line-height:1}
+  .hero.ps .minibar{display:none}
+  .hero.ps .wrap{position:relative}
+  .hero.ps .rul-t{top:84px}
+  .hero.ps{padding-top:calc(clamp(140px,20vh,200px) + 28px)}
+  .mtools{display:flex;flex-direction:column;gap:6px;position:absolute;top:0;right:8px;z-index:3;margin:0;padding:5px;list-style:none;
+    background:rgba(250,251,252,.94);border:1px solid #E5E8EB;border-radius:6px}
+  .mtools{justify-content:space-between;box-sizing:border-box}
+  .mtools svg{display:block;width:22px;height:22px}
+  body{padding-bottom:34px}
+}
+@media (max-width:768px){.hero.ps{padding-top:calc(57px + 58px + 28px)}}
+.dlg-inner:focus{outline:none}
+.dlg-close:focus:not(:focus-visible){outline:none}
+@media (hover:none){
+  .pnav{display:grid;place-items:center;position:absolute;top:50%;z-index:2;width:34px;height:34px;margin-top:-20px;padding:0;border:0;border-radius:50%;
+    background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.12);transition:opacity .2s;-webkit-tap-highlight-color:transparent}
+  .pnav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .pnav.prev{left:8px}.pnav.next{right:8px}
+  .pnav:disabled{opacity:0;pointer-events:none}
+}
+.case-media.logos{align-self:center}
+/* 모바일·태블릿: 세로 툴바는 원래 크기(22px)로 제목 첫 줄 글자 윗선부터 아래로, 태블릿은 Profile 패널을 제목 옆에 표시 (원복: 이 블록과 "세로 툴바" 스크립트의 위치 계산 삭제) */
+@media (max-width:1023px){ .hero.ps .mtools{justify-content:flex-start;gap:6px;padding:5px} }
+@media (max-width:768px){ .hero.ps .mtools{right:var(--gutter)} }
+@media (min-width:769px) and (max-width:1023px){
+  .hero.ps .mtools{display:none}
+  .hero.ps .kicker,.hero.ps h1,.hero.ps .lead{max-width:calc(100% - 236px - 28px)}
+}
+/* Layers 맨 아래 줄 좌정렬 (원복: 이 줄 삭제) */
+.hero.ps .inspector li.bg::before{display:none}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="c-gem"><path d="M12 2.4C13 7.4 16.6 11 21.6 12 16.6 13 13 16.6 12 21.6 11 16.6 7.4 13 2.4 12 7.4 11 11 7.4 12 2.4z"/></clipPath><filter id="f-gem" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.7"/></filter></defs>
+<symbol id="t-ps" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#001E36"/><text x="12" y="16.3" text-anchor="middle" font-family="General Sans,Pretendard,-apple-system,sans-serif" font-size="11" font-weight="600" fill="#31A8FF">Ps</text></symbol>
+<symbol id="t-ai" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#330000"/><text x="12" y="16.3" text-anchor="middle" font-family="General Sans,Pretendard,-apple-system,sans-serif" font-size="11" font-weight="600" fill="#FF9A00">Ai</text></symbol>
+<symbol id="t-ae" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#00005B"/><text x="12" y="16.3" text-anchor="middle" font-family="General Sans,Pretendard,-apple-system,sans-serif" font-size="11" font-weight="600" fill="#9999FF">Ae</text></symbol>
+<symbol id="t-fg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#1E1E1E"/><g transform="translate(6.9 4.4) scale(.2667)"><path fill="#F24E1E" d="M19 0H9.5a9.5 9.5 0 000 19H19z"/><path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 010 19H19z"/><path fill="#A259FF" d="M19 19H9.5a9.5 9.5 0 000 19H19z"/><circle fill="#1ABCFE" cx="28.5" cy="28.5" r="9.5"/><path fill="#0ACF83" d="M19 38H9.5a9.5 9.5 0 109.5 9.5z"/></g></symbol>
+<symbol id="t-gm" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#1E1E1E"/><g clip-path="url(#c-gem)"><rect x="2" y="2" width="20" height="20" fill="#3B82F6"/><g filter="url(#f-gem)"><circle cx="6" cy="8.5" r="4.6" fill="#F0473A"/><circle cx="7.5" cy="17" r="4.6" fill="#FFC21A"/><circle cx="16.5" cy="17.2" r="4.6" fill="#2BB35A"/><circle cx="15.5" cy="6.5" r="4.6" fill="#3B82F6"/></g></g></symbol>
+</svg>
 
 <nav class="nav psbar" id="nav" aria-label="주요 메뉴">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Kwon Ha Young"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4.4" fill="#001E36"/><text x="12" y="16.2" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="600" fill="#31A8FF" letter-spacing="-.2">Hy</text></svg><span>Kwon Ha Young</span></a>
+    <a class="brand" href="#top" aria-label="Kwon Ha Young"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#001E36"/><path fill="#31A8FF" d="M11.6 19h5.2v10.6h8.6V19h5.2v26h-5.2V34.4h-8.6V45h-5.2z M34 26h5.8l5.9 19h-5.8z M45.8 26h5.8l-8.4 27h-5.8z"/></svg><!-- 파비콘과 같은 도형 (원복: rv/index.before-fav.html의 text 버전) --><span>Kwon Ha Young</span></a>
     <ul>
       <li><a href="#leadership">Lead</a></li>
       <li><a href="#ai">AI Workflow</a></li>
@@ -734,17 +860,17 @@ body{font-size:15px}
   </div>
   <div class="orbs" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb far o3"></i><i class="orb far o4"></i><i class="orb far o5"></i></div>
   <div class="wrap">
-    <aside class="inspector" aria-label="Info, Swatches, Layers">
+    <aside class="inspector" aria-label="Profile, Tools, Layers">
       <div class="ib"><i></i>Inspector</div>
-      <section aria-hidden="true"><h4>Info</h4>
-        <div class="xy"><div><span>X</span><b id="ix">0</b></div><div><span>Y</span><b id="iy">0</b></div><div><span>W</span><b id="iw">0</b></div><div><span>H</span><b id="ih">0</b></div></div></section>
-      <section aria-hidden="true"><h4>Swatches</h4>
-        <div class="sw"><div><i style="background:#191F28"></i>191F28</div><div><i style="background:#3182F6"></i>3182F6</div><div><i style="background:#F5F7FA"></i>F5F7FA</div><div><i style="background:#FFFFFF"></i>FFFFFF</div></div></section>
+      <section><h4>Profile</h4>
+        <dl class="pf"><div><dt>경력</dt><dd>15년차</dd></div><div><dt>직무</dt><dd>브랜드 콘텐츠 · 디자인 리드</dd></div><div><dt>주력</dt><dd>브랜드 비주얼 · 콘텐츠 · AI</dd></div></dl></section>
+      <section><h4>Tools</h4>
+        <ul class="tl"><li title="Photoshop"><svg role="img" aria-label="Photoshop"><use href="#t-ps"/></svg></li><li title="Illustrator"><svg role="img" aria-label="Illustrator"><use href="#t-ai"/></svg></li><li title="After Effects"><svg role="img" aria-label="After Effects"><use href="#t-ae"/></svg></li><li title="Figma"><svg role="img" aria-label="Figma"><use href="#t-fg"/></svg></li><li title="Gemini"><svg role="img" aria-label="Gemini"><use href="#t-gm"/></svg></li></ul></section>
       <section><h4>Layers</h4>
         <div class="lopt" aria-hidden="true"><span>Normal</span><span>Opacity: <b>100%</b></span></div>
-        <ul><li><a href="#top" aria-current="true"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M1.8 4.2v8.3h12.4V5.6H8L6.6 3.8H2.2z"/></svg></i>Hero</a></li><li><a href="#leadership"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M1.8 4.2v8.3h12.4V5.6H8L6.6 3.8H2.2z"/></svg></i>Lead</a></li><li><a href="#ai"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M1.8 4.2v8.3h12.4V5.6H8L6.6 3.8H2.2z"/></svg></i>AI Workflow</a></li><li><a href="#work"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M1.8 4.2v8.3h12.4V5.6H8L6.6 3.8H2.2z"/></svg></i>Projects</a></li><li class="bg" aria-hidden="true">Background<em><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3.5" y="7" width="9" height="7" rx="1.2"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></em></li></ul></section>
+        <ul><li><a href="#top" aria-current="true"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M1.8 4.2v8.3h12.4V5.6H8L6.6 3.8H2.2z"/></svg></i>Hero</a></li><li><a href="#leadership"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M1.8 4.2v8.3h12.4V5.6H8L6.6 3.8H2.2z"/></svg></i>Lead</a></li><li><a href="#ai"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M1.8 4.2v8.3h12.4V5.6H8L6.6 3.8H2.2z"/></svg></i>AI Workflow</a></li><li><a href="#work"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M1.8 4.2v8.3h12.4V5.6H8L6.6 3.8H2.2z"/></svg></i>Projects</a></li><li class="bg" aria-hidden="true">15 Years · 100% Hands-on<em><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3.5" y="7" width="9" height="7" rx="1.2"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></em></li></ul></section>
     </aside>
-    <div class="minibar" aria-hidden="true"><span class="mt">Info</span><span class="sep"></span><span class="xpos">X <b class="vx">0</b></span><span>Y <b class="vy">0</b></span><span class="sep"></span><span class="dots"><i style="background:#191F28"></i><i style="background:#3182F6"></i><i style="background:#F5F7FA"></i><i style="background:#FFFFFF"></i></span></div>
+    <ul class="mtools" aria-label="사용 툴"><li><svg role="img" aria-label="Photoshop"><use href="#t-ps"/></svg></li><li><svg role="img" aria-label="Illustrator"><use href="#t-ai"/></svg></li><li><svg role="img" aria-label="After Effects"><use href="#t-ae"/></svg></li><li><svg role="img" aria-label="Figma"><use href="#t-fg"/></svg></li><li><svg role="img" aria-label="Gemini"><use href="#t-gm"/></svg></li></ul>
     <p class="kicker">크리에이티브 디자이너 · 디자인 리드 권하영</p>
     <h1>직접 만들고,<br>더 잘 만드는 방식도<br>함께 만듭니다.</h1>
     <p class="lead">금융·통신·F&amp;B 브랜드의 마케팅 비주얼을 <br class="m-br">15년간 만들어 왔습니다.<br>11명 팀을 이끄는 동안에도 실무를 놓지 않았고, AI와 운영 시스템으로 팀의 속도와 완성도를 함께 높였습니다.</p>
@@ -818,7 +944,7 @@ body{font-size:15px}
       <p>여러 브랜드의 SNS를 디렉팅하고, 웹 프로모션부터 브랜드 IP까지 직접 만든 작업물을 모았습니다.</p>
     </div>
     <article class="case work-lead">
-      <div class="case-media logos"><picture><source media="(max-width:860px)" srcset="img/sns/thumb-m.jpg?v=2"><img src="img/sns/thumb.jpg?v=2" alt="현대카드, DIVE, IBK기업은행, 한화손보, 네스프레소, 파스쿠찌, 굽네, 이로운연구소, 몽고간장 인스타그램 프로필" loading="lazy"></picture></div>
+      <div class="case-media logos"><picture><source media="(max-width:860px)" srcset="img/sns/thumb-m.jpg?v=2"><img src="img/sns/thumb.jpg?v=3" alt="현대카드, DIVE, IBK기업은행, 한화손보, 네스프레소, 파스쿠찌, 굽네, 이로운연구소, 몽고간장 인스타그램 프로필" loading="lazy"></picture></div>
       <div>
         <span class="role lead">총괄 · 제작 운영</span>
         <h3>팔로워 42만 규모의 대형 계정을 포함해 다양한 브랜드의 SNS 비주얼을 디렉팅했습니다</h3>
@@ -831,7 +957,7 @@ body{font-size:15px}
       </div>
     </article>
     <article class="case work-lead">
-      <div class="case-media logos"><picture><source media="(max-width:860px)" srcset="img/proposal/thumb-m.jpg?v=2"><img src="img/proposal/thumb.jpg?v=7" alt="미국육류수출협회, OK저축은행, LG전자, 포르쉐, 람보르기니, 팜팔스, 파라다이스시티, 좋은느낌, 어메이즈핏 인스타그램 프로필" loading="lazy"></picture></div>
+      <div class="case-media logos"><picture><source media="(max-width:860px)" srcset="img/proposal/thumb-m.jpg?v=2"><img src="img/proposal/thumb.jpg?v=8" alt="미국육류수출협회, OK저축은행, LG전자, 포르쉐, 람보르기니, 팜팔스, 파라다이스시티, 좋은느낌, 어메이즈핏 인스타그램 프로필" loading="lazy"></picture></div>
       <div>
         <span class="role lead">총괄 · 제안 비주얼</span>
         <h3>브랜드 톤과 제안 컨셉에 맞춰 비주얼을 디렉팅하고 직접 만들었습니다</h3>
@@ -864,7 +990,7 @@ body{font-size:15px}
 </section>
 </main>
 
-<div class="psstat" aria-hidden="true"><span>100%</span><span class="dim"></span><span class="lay">Layer: <b>Hero</b></span><span class="yy">Y <b>0</b> px</span></div>
+<div class="psstat" aria-hidden="true"><span>100%</span><span class="dim"></span><span class="lay">Layer: <b>Hero</b></span><span class="yy">Y <b>0</b> px</span><span class="dots"><i style="background:#191F28"></i><i style="background:#3182F6"></i><i style="background:#F5F7FA"></i><i style="background:#FFFFFF"></i></span></div>
 <div class="minibar minidock" aria-hidden="true"><span class="mt" id="dk">Lead</span><span class="mt sn"></span><span class="sep"></span><span class="ypos">Y <b class="vy">0</b></span><span class="sz"></span><span class="sep"></span><span class="dots"><i style="background:#191F28"></i><i style="background:#3182F6"></i><i style="background:#F5F7FA"></i><i style="background:#FFFFFF"></i></span></div>
 <section class="contact grid-mode ps" id="contact" aria-labelledby="h-contact">
   <div class="gridbg" aria-hidden="true"></div>
@@ -881,7 +1007,7 @@ body{font-size:15px}
 
 <dialog id="dlg" aria-labelledby="dlg-title">
   <div class="dlg-bar"><span class="dlg-file" id="dlg-file">untitled.psd @ 100% (RGB/8)</span><button class="dlg-close" aria-label="닫기" data-close><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
-  <div class="dlg-inner">
+  <div class="dlg-inner" tabindex="-1" autofocus>
     <div id="dlg-body"></div>
   </div>
 </dialog>
@@ -1066,7 +1192,7 @@ const CASES = {
     ${PROP.map(([dir,name,what,files])=>`<div class="feed-head"><h3>${name}</h3><span>${what}</span></div>
     <div class="pwrap"><button type="button" class="pnav prev" aria-label="${name} 이전 컷" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pnav next" aria-label="${name} 다음 컷"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="pfeed">${files.map(([f,r])=>f.endsWith(".mp4")?`<video style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}?v=2" poster="img/proposal/${dir}/${f.replace(".mp4",".jpg")}?v=2" muted loop playsinline autoplay preload="metadata" aria-label="${name} 제안 영상"></video>`:`<img style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}?v=2" alt="${name} 제안 이미지" loading="lazy" draggable="false">`).join("")}</div></div>`).join("")}`
 };
-function open(html){ body.innerHTML = html; const ft=body.querySelector("h2"), fl=document.getElementById("dlg-file"); if(fl) fl.textContent=(ft?ft.textContent.trim().replace(/["'“”‘’,.!?:]/g,"").replace(/\s+/g,"_"):"untitled")+".psd @ 100% (RGB/8)"; dlg.showModal(); dlg.querySelector(".dlg-inner").scrollTop = 0; setupPfeeds(body); }
+function open(html){ body.innerHTML = html; const ft=body.querySelector("h2"), fl=document.getElementById("dlg-file"); if(fl) fl.textContent=(ft?ft.textContent.trim().replace(/["'“”‘’,.!?:]/g,"").replace(/\s+/g,"_"):"untitled")+".psd @ 100% (RGB/8)"; showDlg(); const di=dlg.querySelector(".dlg-inner"); di.scrollTop = 0; try{ di.focus({preventScroll:true}); }catch(e){} setupPfeeds(body); }
 // 제안 피드 슬라이드: 화살표(보이는 폭의 80%씩), 끝에서 흐리게, 마우스 드래그
 function setupPfeeds(root){
   const smooth = matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth";
@@ -1087,6 +1213,11 @@ function setupPfeeds(root){
     f.addEventListener("click", e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } }, true);
   });
 }
+// showModal이 없는 구형 사파리(iPadOS 15.3 이하)에서는 open 속성과 배경 레이어로 대신 띄웁니다
+function showDlg(){ if(typeof dlg.showModal==="function"){ try{ dlg.showModal(); return; }catch(e){} }
+  dlg.classList.add("fb"); dlg.setAttribute("open",""); if(!document.querySelector(".dlg-fb-bg")){ const bg=document.createElement("div"); bg.className="dlg-fb-bg"; bg.setAttribute("data-close",""); document.body.appendChild(bg); } document.documentElement.style.overflow="hidden"; }
+if(typeof dlg.showModal!=="function"){ dlg.close = ()=>{ dlg.removeAttribute("open"); dlg.classList.remove("fb"); const bg=document.querySelector(".dlg-fb-bg"); if(bg) bg.remove(); document.documentElement.style.overflow=""; dlg.dispatchEvent(new Event("close")); };
+  addEventListener("keydown", e=>{ if(e.key==="Escape" && dlg.hasAttribute("open")) dlg.close(); }); }
 dlg.addEventListener("close", ()=>{ body.innerHTML = ""; }); // 닫으면 영상 재생도 멈춥니다
 document.addEventListener("click", e=>{
   const c = e.target.closest("[data-case]"); if(c) return open(CASES[c.dataset.case]);
@@ -1143,7 +1274,7 @@ const dock = document.querySelector(".minidock");
 if(dock){
   const secs = [["leadership","Lead"],["ai","AI Workflow"],["work","Projects"],["experience","Experience"],["contact",""]].map(([id,n])=>[document.getElementById(id),n]).filter(([e])=>e);
   const dk = document.getElementById("dk"); let tk=0;
-  const upd = ()=>{ tk=0; const mid = innerHeight*.5; let name="";
+  const upd = ()=>{ tk=0; const mid = innerHeight*.5; let name="Hero";
     for(const [e,n] of secs){ if(e.getBoundingClientRect().top <= (n ? mid : innerHeight*.85)) name=n; }
     if(name) dk.textContent=name; dock.classList.toggle("show", !!name || dock.classList.contains("sel")); };
   addEventListener("scroll", ()=>{ if(!tk) tk=requestAnimationFrame(upd); }, {passive:true}); addEventListener("resize", upd); upd();
@@ -1163,8 +1294,8 @@ if(dock){
 const insp = document.querySelector(".inspector");
 if(insp){
   const $=id=>document.getElementById(id); let raf=0, mx=0, my=0;
-  const size=()=>{ $("iw").textContent=innerWidth; $("ih").textContent=innerHeight; };
-  addEventListener("pointermove", e=>{ mx=e.clientX; my=e.clientY; if(!raf) raf=requestAnimationFrame(()=>{ const o=window.psOrigin?psOrigin():{x:0,y:0}; $("ix").textContent=Math.round(mx-o.x); $("iy").textContent=Math.round(my-o.y); raf=0; }); }, {passive:true});
+  const size=()=>{ if(!$("iw")) return; $("iw").textContent=innerWidth; $("ih").textContent=innerHeight; };
+  addEventListener("pointermove", e=>{ mx=e.clientX; my=e.clientY; if(!raf) raf=requestAnimationFrame(()=>{ if(!$("ix")){ raf=0; return; } const o=window.psOrigin?psOrigin():{x:0,y:0}; $("ix").textContent=Math.round(mx-o.x); $("iy").textContent=Math.round(my-o.y); raf=0; }); }, {passive:true});
   addEventListener("resize", size); size();
 }
 // 포토샵 프레임: 눈금자 숫자, 커서 표시선, 도구 선택
@@ -1221,7 +1352,7 @@ if(psHero){
 // 패널 높이: 소제목 위끝 ~ 리드 마지막 줄 아래끝
 {
   const pn=document.querySelector(".hero.ps .inspector"), ld=document.querySelector(".hero .lead"), kc=document.querySelector(".hero .kicker");
-  const fit=()=>{ if(!pn||!ld||!kc) return; pn.style.top=""; pn.style.height=""; if(innerWidth<1024) return;
+  const fit=()=>{ if(!pn||!ld||!kc) return; pn.style.top=""; pn.style.height=""; if(innerWidth<769) return;
     const lh=parseFloat(getComputedStyle(ld).lineHeight), fs=parseFloat(getComputedStyle(ld).fontSize);
     const klh=parseFloat(getComputedStyle(kc).lineHeight)||kc.offsetHeight, kfs=parseFloat(getComputedStyle(kc).fontSize);
     const top=kc.offsetTop + (klh-kfs)/2, bottom=ld.offsetTop + ld.offsetHeight - (lh-fs)/2;
@@ -1237,6 +1368,14 @@ if(psHero){
     addEventListener("pointermove", e=>setx(e.clientX), {passive:true});
     addEventListener("touchstart", e=>setx(e.touches[0].clientX), {passive:true});
     addEventListener("touchmove", e=>setx(e.touches[0].clientX), {passive:true}); }
+}
+// 모바일·태블릿 세로 툴바와 태블릿 Profile 패널: 위끝을 제목 첫 줄 글자 윗선에 맞춤 (원복: 이 블록 삭제)
+{
+  const mt=document.querySelector(".mtools"), kc=document.querySelector(".hero .kicker"), h1=document.querySelector(".hero h1");
+  if(mt && kc && h1){ const fit=()=>{ if(getComputedStyle(mt).display==="none") return;
+      const c=getComputedStyle(h1), pad=(parseFloat(c.lineHeight)-parseFloat(c.fontSize))/2||0, top=Math.round(h1.offsetTop+pad)+"px";
+      mt.style.top=top; mt.style.height=""; mt.style.removeProperty("--ts"); };
+    addEventListener("resize", fit); addEventListener("load", fit); document.fonts && document.fonts.ready.then(fit); fit(); }
 }
 addEventListener("resize", syncNav); syncNav();
 </script>
