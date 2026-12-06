@@ -144,6 +144,7 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .case .btn:active{transform:scale(.98)}
 /* 로고 썸네일: 모바일은 4×2 가로형 이미지 (원복: picture의 source와 .logos 삭제) */
 .case-media picture{display:contents}
+.case-media.logos{background:none;border-radius:0} /* 원복: 이 규칙 삭제 + img/sns·proposal thumb 백업본 복구 */
 @media (max-width:860px){.case-media.logos{aspect-ratio:2/1}}
 @media (max-width:860px){.case{grid-template-columns:1fr}.case:nth-of-type(even) .case-media{order:0}.case > div:last-child{padding:4px}}
 
@@ -699,6 +700,15 @@ body{font-size:15px}
   .hero.ps .minibar .vx::before{content:":\00a0";font-weight:400;color:#6B7684}
   .hero.ps .minibar .vx::after{content:"\00a0px";font-weight:400;color:#6B7684}
 }
+
+/* 팝업 상단 PS 창 제목 바 + 닫기 버튼 (원복: 이 블록과 .dlg-bar 마크업 삭제, 예전 × 버튼 마크업 복원, open()의 파일 이름 줄 삭제) */
+.dlg-bar{flex:none;display:flex;align-items:center;justify-content:space-between;height:44px;padding-left:16px;background:#F2F4F6;border-bottom:1px solid #E5E8EB;user-select:none}
+.dlg-file{min-width:0;padding:12px 12px 12px 0;line-height:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:#333D4B;letter-spacing:-.01em}
+.dlg-bar .dlg-close{position:static;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#4E5968;transition:background .15s,color .15s}
+.dlg-bar .dlg-close svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.dlg-bar .dlg-close:hover{background:#E5E8EB;color:#191F28}
+.dlg-bar .dlg-close:focus-visible{outline-offset:-3px}
+.dlg-inner > #dlg-body > .role:first-child{margin-right:0}
 </style>
 </head>
 <body>
@@ -761,7 +771,7 @@ body{font-size:15px}
       <div>
         <span class="role lead">총괄 · 설계</span>
         <h3>'바빠 보인다'를 숫자로 바꾼 팀 운영 시스템</h3>
-        <p>일정 관리 시트, 브랜드별·담당자별 자동 집계, 업무 난이도 점수제를 직접 만들었습니다. 한 달 265건이 누구에게 얼마나 몰리는지 숫자로 볼 수 있게 됐습니다.</p>
+        <p>일정 관리 시트, 브랜드별·담당자별 자동 집계, 업무 난이도 점수제를 직접 만들었습니다. 월 최대 265건이 누구에게 얼마나 몰리는지 숫자로 볼 수 있게 됐습니다.</p>
         <dl>
           <dt>문제</dt><dd>일정이 겹치거나 빠지는 일이 잦았고, 누가 바쁜지는 감으로만 알았습니다</dd>
           <dt>결과</dt><dd>파트별 가동률(이미지 1.53, 영상 0.85)을 계산해 외주를 요청하는 근거로 썼습니다</dd>
@@ -777,7 +787,7 @@ body{font-size:15px}
         <p>AI 도입 초반, 툴별 활용 기준이 없어 팀원마다 결과물 편차가 컸습니다. 툴 18종의 사용 기준을 266페이지 가이드로 정리해 배포했고, 잘 나온 결과를 스타일별로 묶는 다음 단계까지 설계했습니다.</p>
         <dl>
           <dt>문제</dt><dd>결과가 나올 때까지 반복 생성하느라 작업 시간이 2~3배로 늘었습니다</dd>
-          <dt>해결</dt><dd>가이드 2.0을 배포해 툴 사용법과 기준을 팀 전체에 맞췄습니다</dd>
+          <dt>결과</dt><dd>가이드 2.0을 배포해 툴 사용법과 기준을 팀 전체에 맞췄습니다</dd>
         </dl>
         <button class="btn" data-case="ai">자세히 보기</button>
       </div>
@@ -795,7 +805,7 @@ body{font-size:15px}
       <li><strong>팀 운영·보고 자동화</strong><p>일정·업무 현황 정리와 팀 운영 보고서 작성을 자동화해 관리에 드는 반복 시간을 줄입니다</p><ul class="brands" aria-label="사용 툴"><li><img src="img/tools/claude.svg" alt="" width="14" height="14">Claude Code</li></ul></li>
       <li><strong>레퍼런스·방향성 리서치</strong><p>업종별 트렌드와 레퍼런스를 분석해 브랜드 무드와 시안 방향을 빠르게 잡습니다</p><ul class="brands" aria-label="사용 툴"><li><img src="img/tools/googlegemini.svg" alt="" width="14" height="14">Gemini</li><li><img src="img/tools/claude.svg" alt="" width="14" height="14">Claude</li><li><img src="img/tools/openai.svg" alt="" width="14" height="14">ChatGPT</li></ul></li>
       <li><div class="ai-name"><strong>이미지 생성·보정</strong><button type="button" class="aithumb" data-case="aiimg" aria-label="이미지 생성·보정 활용사례 보기"><img src="img/ai-cases/thumb-img.jpg" alt="" loading="lazy"><span class="aicase">활용사례</span></button></div><p>촬영이나 스톡 대신 키비주얼과 배경을 만들고, 리터칭과 해상도를 보정합니다</p><ul class="brands" aria-label="사용 툴"><li><span class="ini" aria-hidden="true">M</span>Midjourney</li><li><img src="img/tools/googlegemini.svg" alt="" width="14" height="14">Gemini</li><li><img src="img/tools/adobephotoshop.svg" alt="" width="14" height="14">Photoshop AI</li></ul></li>
-      <li><strong>초안·베리에이션</strong><p>피그마 AI로 초안·목업을 만들고, 클로드 코드로 매체별 사이즈를 베리에이션합니다</p><ul class="brands" aria-label="사용 툴"><li><img src="img/tools/figma.svg" alt="" width="14" height="14">Figma</li><li><img src="img/tools/claude.svg" alt="" width="14" height="14">Claude Code</li></ul></li>
+      <li><strong>초안·베리에이션</strong><p>피그마 AI로 초안·목업을 만들고, 클로드 코드로 매체별 사이즈 베리에이션을 만듭니다</p><ul class="brands" aria-label="사용 툴"><li><img src="img/tools/figma.svg" alt="" width="14" height="14">Figma</li><li><img src="img/tools/claude.svg" alt="" width="14" height="14">Claude Code</li></ul></li>
       <li><div class="ai-name"><strong>영상 제작</strong><button type="button" class="aithumb" data-case="aivid" aria-label="영상 제작 활용사례 보기"><video src="img/ai-cases/video/01.mp4" poster="img/ai-cases/video/01.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="aicase">활용사례</span></button></div><p>스틸 이미지에 움직임을 더해 SNS용 영상을 만듭니다</p><ul class="brands" aria-label="사용 툴"><li><span class="ini" aria-hidden="true">H</span>Higgsfield</li><li><span class="ini" aria-hidden="true">M</span>Midjourney</li></ul></li>
     </ol>
   </div>
@@ -808,7 +818,7 @@ body{font-size:15px}
       <p>여러 브랜드의 SNS를 디렉팅하고, 웹 프로모션부터 브랜드 IP까지 직접 만든 작업물을 모았습니다.</p>
     </div>
     <article class="case work-lead">
-      <div class="case-media logos"><picture><source media="(max-width:860px)" srcset="img/sns/thumb-m.jpg?v=1"><img src="img/sns/thumb.jpg" alt="현대카드, DIVE, IBK기업은행, 한화손보, 네스프레소, 파스쿠찌, 굽네, 이로운연구소, 몽고간장 인스타그램 프로필" loading="lazy"></picture></div>
+      <div class="case-media logos"><picture><source media="(max-width:860px)" srcset="img/sns/thumb-m.jpg?v=2"><img src="img/sns/thumb.jpg?v=2" alt="현대카드, DIVE, IBK기업은행, 한화손보, 네스프레소, 파스쿠찌, 굽네, 이로운연구소, 몽고간장 인스타그램 프로필" loading="lazy"></picture></div>
       <div>
         <span class="role lead">총괄 · 제작 운영</span>
         <h3>팔로워 42만 규모의 대형 계정을 포함해 다양한 브랜드의 SNS 비주얼을 디렉팅했습니다</h3>
@@ -821,7 +831,7 @@ body{font-size:15px}
       </div>
     </article>
     <article class="case work-lead">
-      <div class="case-media logos"><picture><source media="(max-width:860px)" srcset="img/proposal/thumb-m.jpg?v=1"><img src="img/proposal/thumb.jpg?v=6" alt="미국육류수출협회, OK저축은행, LG전자, 포르쉐, 람보르기니, 팜팔스, 파라다이스시티, 좋은느낌, 어메이즈핏 인스타그램 프로필" loading="lazy"></picture></div>
+      <div class="case-media logos"><picture><source media="(max-width:860px)" srcset="img/proposal/thumb-m.jpg?v=2"><img src="img/proposal/thumb.jpg?v=7" alt="미국육류수출협회, OK저축은행, LG전자, 포르쉐, 람보르기니, 팜팔스, 파라다이스시티, 좋은느낌, 어메이즈핏 인스타그램 프로필" loading="lazy"></picture></div>
       <div>
         <span class="role lead">총괄 · 제안 비주얼</span>
         <h3>브랜드 톤과 제안 컨셉에 맞춰 비주얼을 디렉팅하고 직접 만들었습니다</h3>
@@ -870,7 +880,7 @@ body{font-size:15px}
 </section>
 
 <dialog id="dlg" aria-labelledby="dlg-title">
-  <button class="dlg-close" aria-label="닫기" data-close>×</button>
+  <div class="dlg-bar"><span class="dlg-file" id="dlg-file">untitled.psd @ 100% (RGB/8)</span><button class="dlg-close" aria-label="닫기" data-close><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
   <div class="dlg-inner">
     <div id="dlg-body"></div>
   </div>
@@ -893,7 +903,7 @@ const WORK = [
   {dir:"03-woori-won", cat:"web",   client:"우리은행", title:"WON기업 이벤트 시리즈", role:"make", desc:"딱딱한 금융 서비스지만, 이벤트 페이지만큼은 가볍고 참여하고 싶게 보이도록 신경 썼습니다."},
   {dir:"04-woori-newyear", cat:"web", client:"우리은행", title:"2023 소WON빌기 신년 이벤트", role:"make", desc:"계묘년 토끼와 한옥 지붕으로 신년 분위기를 만들고, 소원 남기기와 신년운세 참여를 한 페이지에 이어 붙였습니다. 아기상어 적금, 크리스마스, LCK 제휴 같은 다른 이벤트 배너도 함께 담았습니다."},
   {dir:"21-lguplus-pettoy", cat:"sns",   client:"LG유플러스", title:"펫토이 · 메디팡팡 서비스 콘텐츠", role:"make", desc:"처음 보는 서비스라도 무엇을 해 주는지 바로 알 수 있게 그림 위주로 풀었습니다."},
-  {dir:"16-sandbag", cat:"sns",   client:"샌드백", title:"DA 콘텐츠", role:"make", desc:"고양이모래라는 평범한 제품을 게임 레벨, 맛집 간판 같은 유머 컨셉으로 풀어, 스크롤하다 멈춰 보게 만들었습니다."},
+  {dir:"16-sandbag", cat:"sns",   client:"샌드백", title:"DA 콘텐츠", role:"make", desc:"고양이 모래라는 평범한 제품을 게임 레벨, 맛집 간판 같은 유머 컨셉으로 풀어, 스크롤하다 멈춰 보게 만들었습니다."},
   {dir:"15-curble", cat:"sns",   client:"커블", title:"DA 콘텐츠", role:"make", desc:"신문 1면, 수능, 공룡 게임 같은 패러디로 할인 소식을 재미있게 풀었습니다."},
   {dir:"18-heungkuk-info", cat:"sns",   client:"흥국생명", title:"생활 정보 SNS 콘텐츠", role:"make", desc:"보험 이야기만 하기보다 휴게소, 청약, 청년정책처럼 생활에 바로 쓰는 정보를 일러스트로 풀어, 브랜드 계정을 찾아오게 만들었습니다."},
   {dir:"06-lguplus-s23", cat:"web",   client:"LG유플러스", title:"Galaxy S23 · 키즈폰 프로모션", role:"make", desc:"혜택이 많아서 한 화면에 정리해 보여주고, 바로 예약으로 넘어가도록 만들었습니다. 신학기 키즈폰 프로모션도 같은 흐름으로 구성했습니다."},
@@ -901,10 +911,10 @@ const WORK = [
   {dir:"02-lguplus-direct", cat:"web", client:"LG유플러스", title:"유플러스닷컴 다이렉트 요금제 프로모션", role:"make", desc:"요금제마다 타깃이 달라서, 2030을 겨냥한 쪽은 스티커처럼 발랄하게, 혜택 중심 쪽은 선물 상자 그래픽으로 풀었습니다."},
   {dir:"12-andar", cat:"sns",   client:"안다르", title:"라이프스타일 콘텐츠", role:"make", desc:"제품을 늘어놓기보다 안다르가 말하는 여유 있고 건강한 일상을 보여주는 데 집중했습니다."},
   {dir:"19-hansot", cat:"sns",   client:"한솥도시락", title:"DA 시즌 콘텐츠", role:"make", desc:"신메뉴 출시, 블랙한솥데이 할인, 삼양 불닭 콜라보까지 메시지에 따라 톤을 달리했습니다. 같은 할인 이벤트도 화려한 골드 버전과 정갈한 한상 버전으로 나눠 풀었습니다."},
-  {dir:"20-bbq", cat:"sns",   client:"BBQ", title:"신메뉴 런칭 콘텐츠", role:"make", desc:"먹고 싶게 만드는 것과 혜택을 알리는 것, 둘 다 한 화면에 담았습니다."},
+  {dir:"20-bbq", cat:"sns",   client:"BBQ", title:"신메뉴 출시 콘텐츠", role:"make", desc:"먹고 싶게 만드는 것과 혜택을 알리는 것, 둘 다 한 화면에 담았습니다."},
   {dir:"27-album-cover", cat:"brand", client:"봉만대 외", title:"앨범 커버 디자인", role:"make", desc:"아티스트마다 다른 음악 색깔을 커버 한 장에 담았습니다."},
   {dir:"24-dream-station", cat:"brand", client:"Dream Station", title:"음반 패키지 디자인", role:"make", desc:"재킷부터 북릿까지 한 가지 톤으로 맞춰, 앨범 전체가 하나로 보이게 했습니다."},
-  {dir:"23-mogu-ip", cat:"brand", client:"모구모구", title:"캐릭터 IP 굿즈 & 콘텐츠", role:"make", desc:"캐릭터 9종 병뚜껑을 만들었고 캐릭터에 팬이 생기도록 다이어리, 스티커 같은 일상 굿즈를 제작했습니다."},
+  {dir:"23-mogu-ip", cat:"brand", client:"모구모구", title:"캐릭터 IP 굿즈 & 콘텐츠", role:"make", desc:"캐릭터 9종 병뚜껑을 만들고, 팬이 생기도록 다이어리와 스티커 같은 일상 굿즈를 제작했습니다."},
 // ── 보관: 화면에서 뺀 작업. 복원하려면 줄 앞의 "// "를 지우고 원하는 위치로 옮기세요 ──
 // {dir:"07-sejong-wallabu", cat:"web",   client:"세종텔레콤 왈라뷰", title:"왈라뷰 스탬프 미션 이벤트", role:"make", desc:"미션을 하고 스탬프를 모으는 이벤트와 함께, 향수·쿠션·선케어 같은 커머스 할인 배너까지 제작했습니다."},
 // {dir:"05-kwangdong-corn", cat:"web",   client:"광동제약", title:"옥수수수염차 SNS 참여형 캠페인", role:"make", desc:"제품 소개보다는, 이벤트에 참여하면서 브랜드를 자연스럽게 경험하도록 구성했습니다."},
@@ -930,12 +940,12 @@ const AI_IMG = [
   ["10","몽고간장","밤의 타임스퀘어를 생성하고 간장 타워와 간판, 전광판을 합성","ChatGPT · Adobe Firefly · Photoshop AI",1],
 ];
 const AI_VID = [
-  ["01","현대카드","메탈 소스를 이미지로 다시 만들고 카드가 드러나는 영상으로 제작","Lumalabs · KREA AI · Photoshop AI"],
+  ["01","현대카드","메탈 소스를 이미지로 다시 만들고 카드가 드러나는 영상으로 제작","Luma AI · KREA AI · Photoshop AI"],
   ["02","LG전자","1979년부터 2025년까지 에어컨 변천사를 한 공간에서 이어지는 영상으로 제작","Gemini · Midjourney"],
-  ["03","SSCL 포르쉐","포스터 한 장을 3D 모션 영상으로 변환","Immersity AI · Photoshop AI"],
+  ["03","포르쉐 SSCL","포스터 한 장을 3D 모션 영상으로 변환","Immersity AI · Photoshop AI"],
   ["04","LX지인","아이·반려 가구 시공 전후 사진으로 비포/애프터 영상 제작","Pika · After Effects"],
   ["05","IBK기업은행","캐릭터 댄스 스틸을 스톱모션처럼 이어 댄스커버 영상 제작","Gemini · Grok"],
-  ["06","USMEF","이미지 생성부터 영상까지 AI 툴 12개로 만든 캠페인 영상","Flow · Higgsfield · Kling · Midjourney 외",1],
+  ["06","미국육류수출협회","이미지 생성부터 영상까지 AI 툴 12개로 만든 캠페인 영상","Flow · Higgsfield · Kling · Midjourney 외",1],
   ["07","공차","제안용 이미지의 배경을 캠핑장으로 바꾸고 병을 지운 뒤 영상으로 제작","Photoshop AI · After Effects"],
   ["08","IBK기업은행","과녁과 물총을 생성해 게임처럼 움직이는 물총쏘기 대회 영상 제작","Midjourney · After Effects"],
 ];
@@ -982,7 +992,7 @@ const PROP = [
   ["okbank","OK저축은행","연간 SNS 운영 제안 · 2024.11",[["02.jpg",960/1200],["06.mp4",960/1200],["07.mp4",960/1200],["03.jpg",960/1200],["08.jpg",960/1200]]],
   ["amazfit","어메이즈핏","브랜딩·IMC 통합 운영 제안 · 2026.01",[["01.mp4",1200/674],["05.jpg",1200/674],["06.jpg",960/1200],["02.jpg",1200/895],["03.mp4",674/1200],["04.jpg",960/1200]]],
   ["starfield","신세계 스타필드","디지털 캠페인 제안 · 2025.06",[["01.mp4",506/900],["02.jpg",960/1200],["03.jpg",960/1200],["04.jpg",960/1200],["05.jpg",1200/675]]],
-  ["xylitol","자일리톨","연간 SNS 운영 제안 · 2025.12",[["01.mp4",900/1200],["02.jpg",960/1200],["03.jpg",960/1200],["04.jpg",960/1200],["05.jpg",960/1200]]],
+  ["xylitol","롯데 자일리톨","연간 SNS 운영 제안 · 2025.12",[["01.mp4",900/1200],["02.jpg",960/1200],["03.jpg",960/1200],["04.jpg",960/1200],["05.jpg",960/1200]]],
   ["sscl","포르쉐 SSCL","연간 SNS 운영 제안 · 2025.10",[["01.mp4",902/1200],["02.jpg",1200/674],["03.jpg",960/1200],["04.jpg",960/1200],["05.jpg",960/1200]]],
   ["standbyme","LG전자 스탠바이미2","이슈화 캠페인 제안 · 2025.06",[["01.jpg",960/1200],["02.jpg",960/1200],["03.jpg",960/1200],["04.jpg",960/1200]]],
   ["usmef","미국육류수출협회","디지털 PR 운영 제안 · 2025.04",[["01.mp4",960/1200],["02.jpg",960/1200],["03.mp4",674/1200],["04.jpg",960/1200],["05.jpg",960/1200]]],
@@ -991,8 +1001,8 @@ const PROP = [
 ];
 const CASES = {
   ops: `<span class="role lead">총괄 · 설계</span>
-    <h2 id="dlg-title">"바빠 보인다"를 숫자로 바꾼 팀 운영 시스템</h2>
-    <p>4개 디지털 본부와 IMC, 영상팀에서 20개 브랜드 요청이 모두 저희 팀으로 들어왔습니다. 파트끼리 서로 무슨 일을 하는지 몰라 일정이 겹치거나 빠지는 일이 계속 생겼고, 누가 일이 많은지는 "바빠 보인다"는 느낌으로만 알 수 있었습니다. 그래서 요청을 받는 순간부터 인력을 판단하는 데까지 한 번에 이어지는 시트를 만들었습니다.</p>
+    <h2 id="dlg-title">'바빠 보인다'를 숫자로 바꾼 팀 운영 시스템</h2>
+    <p>4개 디지털 본부와 IMC, 영상팀에서 20개 브랜드 요청이 모두 저희 팀으로 들어왔습니다. 파트끼리 서로 무슨 일을 하는지 몰라 일정이 겹치거나 빠지는 일이 계속 생겼고, 누가 일이 많은지는 '바빠 보인다'는 느낌으로만 알 수 있었습니다. 그래서 요청을 받는 순간부터 인력을 판단하는 데까지 한 번에 이어지는 시트를 만들었습니다.</p>
     <div class="steps">
       <figure><img src="img/ops-sheet1.jpg?v=3" alt="본부별 납기 관리 시트"><figcaption><span class="prob">파트끼리 진행 상황을 몰랐습니다</span><strong>1. 일정 관리 시트</strong><span class="sol">본부별 탭에 전달일과 시간, 브랜드, 채널, 담당자, 콘텐츠 종류(단장, 슬라이드, 모션), 진행 상태, 발행일, 수정 기록, 파일 링크까지 적습니다. 모두 같은 시트를 보니 일정이 겹치거나 빠지는 걸 미리 알 수 있었습니다.</span></figcaption></figure>
       <figure><img src="img/ops-sheet2.jpg?v=3" alt="브랜드와 담당자 매트릭스 건수 집계"><figcaption><span class="prob">누가 바쁜지 느낌으로만 알았습니다</span><strong>2. 건수 자동 집계</strong><span class="sol">합계 탭에서 브랜드별, 담당자별 건수가 자동으로 집계됩니다. 2025년 11월에는 20개 브랜드에서 이미지와 영상을 합쳐 265건이 들어온 게 바로 보였습니다.</span></figcaption></figure>
@@ -1013,7 +1023,7 @@ const CASES = {
       <li><strong>감이 아니라 숫자로 인력을 판단하게 됐습니다</strong><span>2025년 12월에 계산해 보니 이미지파트 평균 가동률은 1.53(적정량 1.0 기준)이었고, 7명 중 6명이 적정량을 넘겼습니다(가장 높은 사람은 1.96). 영상파트는 0.85였습니다. 이 숫자를 근거로 이미지파트에는 바로 외주를 붙여 달라고 요청했습니다. 영상파트는 대형 브랜드가 들어오면 1.20까지 찰 것으로 보여, 새로 수주하면 외주를 쓰기로 계획했습니다.</span></li>
     </ul>
     <div class="result">
-      <div><b>265건</b><span>월 최대 처리 건수 (2025년 11월)</span></div>
+      <div><b>265건</b><span>월 최대 제작 건수 (2025년 11월)</span></div>
       <div><b>20개</b><span>동시 운영 브랜드</span></div>
       <div><b>1.53</b><span>이미지파트 평균 가동률</span></div>
       <div><b>0.85</b><span>영상파트 평균 가동률</span></div>
@@ -1034,7 +1044,7 @@ const CASES = {
     </ul>
     <div class="dlg-img"><img src="img/ai/slide-156.jpg" alt="ImageFX에서 시드 번호를 고정해 같은 분위기의 이미지를 반복 생성하는 방법"></div>
     <ul class="bullets">
-      <li><strong>다음 단계: AI 프로세스 고도화 1.0 (2026.03, 설계 단계)</strong><span>브랜드가 바뀔 때마다 프롬프트를 처음부터 다시 쓰는 문제를 풀기 위해, 브랜드가 아니라 '스타일' 기준으로 잘 된 결과를 모으는 구조를 설계했습니다. 분위기, 기법, 질감별로 비주얼 키워드 20개를 정하고, 잘 나왔던 프롬프트와 Sref 코드, 설정값을 툴별로 묶기 시작했습니다.</span></li>
+      <li><strong>다음 단계: AI 프로세스 고도화 1.0 (2026.03, 설계 단계)</strong><span>브랜드가 바뀔 때마다 프롬프트를 처음부터 다시 쓰는 문제를 풀기 위해, 브랜드가 아니라 '스타일' 기준으로 잘 된 결과를 모으는 구조를 설계했습니다. 분위기, 기법, 질감별로 비주얼 키워드 20종를 정하고, 잘 나왔던 프롬프트와 Sref 코드, 설정값을 툴별로 묶기 시작했습니다.</span></li>
       <li><strong>목표: 새 프로젝트를 빈 화면에서 시작하지 않기</strong><span>새 프로젝트가 들어오면 가장 비슷한 스타일 묶음을 골라 거기서 바로 시작하는 구조입니다.</span></li>
     </ul>`,
   aiimg: `<span class="role direct">디렉팅 · AI 활용사례</span>
@@ -1047,7 +1057,7 @@ const CASES = {
     <div class="aigrid">${AI_VID.map(([n,brand,what,tools,wide])=>`<figure${wide?' class="wide"':""}><video src="img/ai-cases/video/${n}.mp4" poster="img/ai-cases/video/${n}.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="${brand} ${what}"></video><figcaption><b>${brand}</b>${what}<small>${tools}</small></figcaption></figure>`).join("")}</div>`,
   sns: `<span class="role lead">총괄 · 제작 운영</span>
     <h2 id="dlg-title">다양한 브랜드의 SNS 비주얼</h2>
-    <p>금융, 커피, F&amp;B까지 브랜드마다 분위기가 전혀 달랐습니다. 브랜드마다 맞는 비주얼 기준을 따로 세우고, 전체 제작을 디렉팅했습니다. 2026년 4월까지 실제로 올라간 브랜드별 피드를 모았습니다.</p>
+    <p>금융부터 커피, 식품까지 브랜드마다 분위기가 전혀 달랐습니다. 브랜드마다 맞는 비주얼 기준을 따로 세우고, 전체 제작을 디렉팅했습니다. 2026년 4월까지 실제로 올라간 브랜드별 피드를 모았습니다.</p>
     ${SNS.map(([dir,name,fol,n,ar])=>`<div class="feed-head"><h3>${name}</h3><span>팔로워 ${fol}</span></div>
     <div class="feed" style="--ar:${ar}">${Array.from({length:n},(_,i)=>`<img src="img/sns/${dir}/0${i+1}.jpg" alt="${name} 인스타그램 피드 ${i+1}" loading="lazy" onerror="this.remove()">`).join("")}</div>`).join("")}`,
   prop: `<span class="role lead">총괄 · 제안 비주얼</span>
@@ -1056,7 +1066,7 @@ const CASES = {
     ${PROP.map(([dir,name,what,files])=>`<div class="feed-head"><h3>${name}</h3><span>${what}</span></div>
     <div class="pwrap"><button type="button" class="pnav prev" aria-label="${name} 이전 컷" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pnav next" aria-label="${name} 다음 컷"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="pfeed">${files.map(([f,r])=>f.endsWith(".mp4")?`<video style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}?v=2" poster="img/proposal/${dir}/${f.replace(".mp4",".jpg")}?v=2" muted loop playsinline autoplay preload="metadata" aria-label="${name} 제안 영상"></video>`:`<img style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}?v=2" alt="${name} 제안 이미지" loading="lazy" draggable="false">`).join("")}</div></div>`).join("")}`
 };
-function open(html){ body.innerHTML = html; dlg.showModal(); dlg.querySelector(".dlg-inner").scrollTop = 0; setupPfeeds(body); }
+function open(html){ body.innerHTML = html; const ft=body.querySelector("h2"), fl=document.getElementById("dlg-file"); if(fl) fl.textContent=(ft?ft.textContent.trim().replace(/["'“”‘’,.!?:]/g,"").replace(/\s+/g,"_"):"untitled")+".psd @ 100% (RGB/8)"; dlg.showModal(); dlg.querySelector(".dlg-inner").scrollTop = 0; setupPfeeds(body); }
 // 제안 피드 슬라이드: 화살표(보이는 폭의 80%씩), 끝에서 흐리게, 마우스 드래그
 function setupPfeeds(root){
   const smooth = matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth";
