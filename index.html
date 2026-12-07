@@ -155,6 +155,8 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .filters .count{color:var(--muted);margin-left:4px;font-weight:500}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 20px}
 .grid .feat{grid-column:span 2}
+/* LX 카드를 세로 2줄로 잡아 에어키 아래 빈칸을 다음 카드가 채움 (원복: 아래 미디어쿼리 삭제) */
+@media (min-width:961px){.grid .feat{grid-row:span 2;display:flex;flex-direction:column}.grid .feat button{flex:1;display:flex;flex-direction:column}.grid .feat .thumb{flex:1;aspect-ratio:auto;min-height:0}.grid .feat+.work{margin-bottom:-20px}}
 .work button{all:unset;cursor:pointer;display:block;width:100%}
 .work button:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:8px}
 .thumb{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--gray);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
@@ -1022,30 +1024,30 @@ dialog.fb[open]{position:fixed;inset:0;z-index:1000;height:fit-content}
 // role: lead(총괄) / direct(디렉팅) / make(직접 제작) — 실제 역할에 맞게 수정 필요
 const WORK = [
 // 화면 3열 기준 한 줄씩 배치 (첫 줄은 LX 큰 카드 + 에어키)
-  {dir:"09-lx-hausys", cat:"sns",   feat:true, client:"LX하우시스글로벌", title:"인스타그램 디자인 표준", role:"make", desc:"제품 브랜드 7개의 폰트·컬러 규칙과 콘텐츠 유형 8종의 템플릿을 정하고, 인스타그램 원본 하나를 4개 채널로 옮기는 규칙까지 만들었습니다."},
+  {dir:"09-lx-hausys", cat:"sns",   feat:true, client:"LX하우시스글로벌", title:"인스타 · 디자인 표준", role:"make", desc:"제품 브랜드 7개의 폰트·컬러 규칙과 콘텐츠 유형 8종의 템플릿을 정하고, 인스타그램 원본 하나를 4개 채널로 옮기는 규칙까지 만들었습니다."},
   {dir:"29-airquay-bi", cat:"brand", client:"에어키(AIRQUAY)", title:"BI 로고 리뉴얼", role:"make", desc:"'A'와 'IRQUAY'가 따로 읽히던 기존 로고를, 네트워크가 연결되며 퍼지는 형태의 심볼과 간결한 워드마크로 바꿨습니다. 컬러, 베리에이션, 서식류까지 가이드로 정리했습니다."},
-  {dir:"30-hanwha-insta", cat:"sns", client:"한화손보", title:"인스타그램 콘텐츠 · 한화손보", role:"make", desc:"2024년 한화손보 브랜드 채널 '오늘의 나를 짓다' SNS 콘텐츠 작업입니다. 일러스트, 에디토리얼 티켓, 종이 콜라주, 인포그래픽 등 주제에 맞는 비주얼 포맷으로 시리즈 콘텐츠를 직접 제작했습니다."},
-  {dir:"11-koy-feed", cat:"sns",   client:"코이(Koy)", title:"인스타그램 피드", role:"make", desc:"피드를 쭉 내려 보면 한 권의 룩북처럼 보이도록 톤을 맞췄습니다."},
-  {dir:"10-koy-promo", cat:"sns",   client:"코이(Koy)", title:"시즌 프로모션", role:"make", desc:"프리미엄 스킨케어 브랜드라 계절감을 색과 레이아웃으로 차분하게 보여줬습니다."},
-  {dir:"08-kla-core", cat:"web",   client:"클라코리아", title:"캡슐세제 상세페이지 · 마스크 콘텐츠", role:"make", desc:"세제는 사용법과 향을 단계별로 정리하고, 마스크는 용도별 라인업과 판매 성과를 시리즈로 보여줬습니다."},
-  {dir:"17-mogu", cat:"sns",   client:"모구모구", title:"캐릭터 기반 인스타그램", role:"make", desc:"캐릭터를 앞세워서 브랜드를 친구처럼 편하게 느끼도록 만들었습니다."},
-  {dir:"14-frosch", cat:"sns",   client:"프로쉬", title:"인스타그램 커머스 콘텐츠", role:"make", desc:"판매 기록과 할인 소식을 독일 1위 세제다운 신뢰감 있는 톤으로 보여줬습니다."},
-  {dir:"13-skmagic", cat:"sns",   client:"SK매직", title:"인스타그램 콘텐츠", role:"make", desc:"정수기, 식기세척기, 인덕션 소식을 매번 다른 컨셉으로 풀었습니다. 책 표지, 시상식, 오행시처럼 익숙한 형식을 빌려 할인과 출시 소식이 한눈에 들어오게 했습니다."},
+  {dir:"30-hanwha-insta", cat:"sns", client:"한화손보", title:"인스타 · 오늘의 나를 짓다", role:"make", desc:"2024년 한화손보 브랜드 채널 '오늘의 나를 짓다' SNS 콘텐츠 작업입니다. 일러스트, 에디토리얼 티켓, 종이 콜라주, 인포그래픽 등 주제에 맞는 비주얼 포맷으로 시리즈 콘텐츠를 직접 제작했습니다."},
+  {dir:"11-koy-feed", cat:"sns",   client:"코이(Koy)", title:"인스타 · 브랜드 피드", role:"make", desc:"피드를 쭉 내려 보면 한 권의 룩북처럼 보이도록 톤을 맞췄습니다."},
+  {dir:"10-koy-promo", cat:"sns",   client:"코이(Koy)", title:"자사몰 · 시즌 콘텐츠", role:"make", desc:"프리미엄 스킨케어 브랜드라 계절감을 색과 레이아웃으로 차분하게 보여줬습니다."},
+  {dir:"08-kla-core", cat:"web",   client:"클라코리아", title:"스마트스토어 · 캡슐세제/마스크", role:"make", desc:"세제는 사용법과 향을 단계별로 정리하고, 마스크는 용도별 라인업과 판매 성과를 시리즈로 보여줬습니다."},
+  {dir:"17-mogu", cat:"sns",   client:"모구모구", title:"인스타 · 캐릭터 콘텐츠", role:"make", desc:"캐릭터를 앞세워서 브랜드를 친구처럼 편하게 느끼도록 만들었습니다."},
+  {dir:"14-frosch", cat:"sns",   client:"프로쉬", title:"인스타 · 커머스", role:"make", desc:"판매 기록과 할인 소식을 독일 1위 세제다운 신뢰감 있는 톤으로 보여줬습니다."},
+  {dir:"13-skmagic", cat:"sns",   client:"SK매직", title:"인스타 · 커머스", role:"make", desc:"정수기, 식기세척기, 인덕션 소식을 매번 다른 컨셉으로 풀었습니다. 책 표지, 시상식, 오행시처럼 익숙한 형식을 빌려 할인과 출시 소식이 한눈에 들어오게 했습니다."},
   {dir:"03-woori-won", cat:"web",   client:"우리은행", title:"WON기업 이벤트 시리즈", role:"make", desc:"딱딱한 금융 서비스지만, 이벤트 페이지만큼은 가볍고 참여하고 싶게 보이도록 신경 썼습니다."},
   {dir:"04-woori-newyear", cat:"web", client:"우리은행", title:"2023 소WON빌기 신년 이벤트", role:"make", desc:"계묘년 토끼와 한옥 지붕으로 신년 분위기를 만들고, 소원 남기기와 신년운세 참여를 한 페이지에 이어 붙였습니다. 아기상어 적금, 크리스마스, LCK 제휴 같은 다른 이벤트 배너도 함께 담았습니다."},
-  {dir:"21-lguplus-pettoy", cat:"sns",   client:"LG유플러스", title:"펫토이 · 메디팡팡 서비스 콘텐츠", role:"make", desc:"처음 보는 서비스라도 무엇을 해 주는지 바로 알 수 있게 그림 위주로 풀었습니다."},
-  {dir:"16-sandbag", cat:"sns",   client:"샌드백", title:"DA 콘텐츠", role:"make", desc:"고양이 모래라는 평범한 제품을 게임 레벨, 맛집 간판 같은 유머 컨셉으로 풀어, 스크롤하다 멈춰 보게 만들었습니다."},
-  {dir:"15-curble", cat:"sns",   client:"커블", title:"DA 콘텐츠", role:"make", desc:"신문 1면, 수능, 공룡 게임 같은 패러디로 할인 소식을 재미있게 풀었습니다."},
-  {dir:"18-heungkuk-info", cat:"sns",   client:"흥국생명", title:"생활 정보 SNS 콘텐츠", role:"make", desc:"보험 이야기만 하기보다 휴게소, 청약, 청년정책처럼 생활에 바로 쓰는 정보를 일러스트로 풀어, 브랜드 계정을 찾아오게 만들었습니다."},
-  {dir:"06-lguplus-s23", cat:"web",   client:"LG유플러스", title:"Galaxy S23 · 키즈폰 프로모션", role:"make", desc:"혜택이 많아서 한 화면에 정리해 보여주고, 바로 예약으로 넘어가도록 만들었습니다. 신학기 키즈폰 프로모션도 같은 흐름으로 구성했습니다."},
+  {dir:"21-lguplus-pettoy", cat:"sns",   client:"LG유플러스", title:"DA · 펫토이/메디팡팡", role:"make", desc:"펫토이·메디팡팡 서비스의 DA와 KV 작업입니다. 처음 보는 서비스라도 무엇을 해 주는지 바로 알 수 있게 그림 위주로 풀었습니다."},
+  {dir:"16-sandbag", cat:"sns",   client:"샌드백", title:"DA · 광고 소재", role:"make", desc:"고양이 모래라는 평범한 제품을 게임 레벨, 맛집 간판 같은 유머 컨셉으로 풀어, 스크롤하다 멈춰 보게 만들었습니다."},
+  {dir:"15-curble", cat:"sns",   client:"커블", title:"DA · 광고 소재", role:"make", desc:"신문 1면, 수능, 공룡 게임 같은 패러디로 할인 소식을 재미있게 풀었습니다."},
+  {dir:"18-heungkuk-info", cat:"sns",   client:"흥국생명", title:"인스타 · 생활 정보", role:"make", desc:"보험 이야기만 하기보다 휴게소, 청약, 청년정책처럼 생활에 바로 쓰는 정보를 일러스트로 풀어, 브랜드 계정을 찾아오게 만들었습니다."},
+  {dir:"06-lguplus-s23", cat:"web",   client:"LG유플러스", title:"Galaxy S23/키즈폰", role:"make", desc:"혜택이 많아서 한 화면에 정리해 보여주고, 바로 예약으로 넘어가도록 만들었습니다. 신학기 키즈폰 프로모션도 같은 흐름으로 구성했습니다."},
   {dir:"01-lguplus-iphone15", cat:"web",   client:"LG유플러스", title:"iPhone 15 Pro 사전예약", role:"make", desc:"요금 혜택이 복잡해서 정보 순서부터 다시 잡았습니다. 보는 사람이 헤매지 않고 예약 버튼까지 가도록 흐름을 짰습니다."},
-  {dir:"02-lguplus-direct", cat:"web", client:"LG유플러스", title:"유플러스닷컴 다이렉트 요금제 프로모션", role:"make", desc:"요금제마다 타깃이 달라서, 2030을 겨냥한 쪽은 스티커처럼 발랄하게, 혜택 중심 쪽은 선물 상자 그래픽으로 풀었습니다."},
-  {dir:"12-andar", cat:"sns",   client:"안다르", title:"라이프스타일 콘텐츠", role:"make", desc:"제품을 늘어놓기보다 안다르가 말하는 여유 있고 건강한 일상을 보여주는 데 집중했습니다."},
-  {dir:"19-hansot", cat:"sns",   client:"한솥도시락", title:"DA 시즌 콘텐츠", role:"make", desc:"신메뉴 출시, 블랙한솥데이 할인, 삼양 불닭 콜라보까지 메시지에 따라 톤을 달리했습니다. 같은 할인 이벤트도 화려한 골드 버전과 정갈한 한상 버전으로 나눠 풀었습니다."},
-  {dir:"20-bbq", cat:"sns",   client:"BBQ", title:"신메뉴 출시 콘텐츠", role:"make", desc:"먹고 싶게 만드는 것과 혜택을 알리는 것, 둘 다 한 화면에 담았습니다."},
+  {dir:"02-lguplus-direct", cat:"web", client:"LG유플러스", title:"다이렉트 요금제", role:"make", desc:"요금제마다 타깃이 달라서, 2030을 겨냥한 쪽은 스티커처럼 발랄하게, 혜택 중심 쪽은 선물 상자 그래픽으로 풀었습니다."},
+  {dir:"12-andar", cat:"sns",   client:"안다르", title:"인스타 · 라이프스타일", role:"make", desc:"제품을 늘어놓기보다 안다르가 말하는 여유 있고 건강한 일상을 보여주는 데 집중했습니다."},
+  {dir:"19-hansot", cat:"sns",   client:"한솥도시락", title:"DA · 시즌 콘텐츠", role:"make", desc:"신메뉴 출시, 블랙한솥데이 할인, 삼양 불닭 콜라보까지 메시지에 따라 톤을 달리했습니다. 같은 할인 이벤트도 화려한 골드 버전과 정갈한 한상 버전으로 나눠 풀었습니다."},
+  {dir:"20-bbq", cat:"sns",   client:"BBQ", title:"메뉴 소개 · 이벤트", role:"make", desc:"먹고 싶게 만드는 것과 혜택을 알리는 것, 둘 다 한 화면에 담았습니다."},
   {dir:"27-album-cover", cat:"brand", client:"봉만대 외", title:"앨범 커버 디자인", role:"make", desc:"아티스트마다 다른 음악 색깔을 커버 한 장에 담았습니다."},
   {dir:"24-dream-station", cat:"brand", client:"Dream Station", title:"음반 패키지 디자인", role:"make", desc:"재킷부터 북릿까지 한 가지 톤으로 맞춰, 앨범 전체가 하나로 보이게 했습니다."},
-  {dir:"23-mogu-ip", cat:"brand", client:"모구모구", title:"캐릭터 IP 굿즈 & 콘텐츠", role:"make", desc:"캐릭터 9종 병뚜껑을 만들고, 팬이 생기도록 다이어리와 스티커 같은 일상 굿즈를 제작했습니다."},
+  {dir:"23-mogu-ip", cat:"brand", client:"모구모구", title:"캐릭터 IP 굿즈·콘텐츠", role:"make", desc:"캐릭터 9종 병뚜껑을 만들고, 팬이 생기도록 다이어리와 스티커 같은 일상 굿즈를 제작했습니다."},
 // ── 보관: 화면에서 뺀 작업. 복원하려면 줄 앞의 "// "를 지우고 원하는 위치로 옮기세요 ──
 // {dir:"07-sejong-wallabu", cat:"web",   client:"세종텔레콤 왈라뷰", title:"왈라뷰 스탬프 미션 이벤트", role:"make", desc:"미션을 하고 스탬프를 모으는 이벤트와 함께, 향수·쿠션·선케어 같은 커머스 할인 배너까지 제작했습니다."},
 // {dir:"05-kwangdong-corn", cat:"web",   client:"광동제약", title:"옥수수수염차 SNS 참여형 캠페인", role:"make", desc:"제품 소개보다는, 이벤트에 참여하면서 브랜드를 자연스럽게 경험하도록 구성했습니다."},
@@ -1205,7 +1207,7 @@ const CASES = {
     ${PROP.map(([dir,name,what,files])=>`<div class="feed-head"><h3>${name}</h3><span>${what}</span></div>
     <div class="pwrap"><button type="button" class="pnav prev" aria-label="${name} 이전 컷" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pnav next" aria-label="${name} 다음 컷"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="pfeed">${files.map(([f,r])=>f.endsWith(".mp4")?`<video style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}?v=2" poster="img/proposal/${dir}/${f.replace(".mp4",".jpg")}?v=2" muted loop playsinline autoplay preload="metadata" aria-label="${name} 제안 영상"></video>`:`<img style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}?v=2" alt="${name} 제안 이미지" loading="lazy" draggable="false">`).join("")}</div></div>`).join("")}`
 };
-function open(html){ body.innerHTML = html; const ft=body.querySelector("h2"), fl=document.getElementById("dlg-file"); if(fl) fl.textContent=(ft?ft.textContent.trim().replace(/["'“”‘’,.!?:]/g,"").replace(/\s+/g,"_"):"untitled")+".psd @ 100% (RGB/8)"; showDlg(); const di=dlg.querySelector(".dlg-inner"); di.scrollTop = 0; try{ di.focus({preventScroll:true}); }catch(e){} setupPfeeds(body); setupVids(body); }
+function open(html){ body.innerHTML = html; const ft=body.querySelector("h2"), fl=document.getElementById("dlg-file"); if(fl) fl.textContent=(ft?ft.textContent.trim().replace(/["'“”‘’,.!?:]/g,"").replace(/·/g," ").replace(/\s+/g,"_"):"untitled")+".psd @ 100% (RGB/8)"; showDlg(); const di=dlg.querySelector(".dlg-inner"); di.scrollTop = 0; try{ di.focus({preventScroll:true}); }catch(e){} setupPfeeds(body); setupVids(body); }
 // 팝업 영상: 컨트롤 없이 자동재생, 탭하면 재생/정지 (저전력 모드·동작 줄이기 대비) (원복: rv/index.before-vidctl.html)
 function setupVids(root){ const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   root.querySelectorAll("video").forEach(v=>{ if(still){ v.removeAttribute("autoplay"); v.pause(); } else { const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }
