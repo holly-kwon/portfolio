@@ -259,6 +259,7 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .aigrid .wide{grid-column:1/-1}
 .aigrid .wide video{aspect-ratio:16/9}
 .aigrid .wide img{aspect-ratio:12/5}
+.aigrid .wide.free img{aspect-ratio:auto} /* 목업처럼 원래 비율로 보여 줄 이미지 (원복: 이 줄과 aivar 삭제) */
 @media (max-width:760px){.aigrid{grid-template-columns:1fr 1fr;gap:12px}}
 @media (max-width:860px){.aiflow > li{grid-template-columns:1fr;gap:8px}.aiflow .brands{justify-content:flex-start;margin-top:4px}}
 .timeline{list-style:none}
@@ -934,7 +935,7 @@ dialog.fb[open]{position:fixed;inset:0;z-index:1000;height:fit-content}
       <li><strong>팀 운영·보고 자동화</strong><p>일정·업무 현황 정리와 팀 운영 보고서 작성을 자동화해 관리에 드는 반복 시간을 줄입니다</p><ul class="brands" aria-label="사용 툴"><li><img src="img/tools/claude.svg" alt="" width="14" height="14">Claude Code</li></ul></li>
       <li><strong>레퍼런스·방향성 리서치</strong><p>업종별 트렌드와 레퍼런스를 분석해 브랜드 무드와 시안 방향을 빠르게 잡습니다</p><ul class="brands" aria-label="사용 툴"><li><img src="img/tools/googlegemini.svg?v=2" alt="" width="14" height="14">Gemini</li><li><img src="img/tools/claude.svg" alt="" width="14" height="14">Claude</li><li><img src="img/tools/openai.svg" alt="" width="14" height="14">ChatGPT</li></ul></li>
       <li><div class="ai-name"><strong>이미지 생성·보정</strong><button type="button" class="aithumb" data-case="aiimg" aria-label="이미지 생성·보정 활용사례 보기"><img src="img/ai-cases/thumb-img.jpg" alt="" loading="lazy"><span class="aicase">활용사례</span></button></div><p>촬영이나 스톡 대신 키비주얼과 배경을 AI로 생성하고, 리터칭과 해상도를 보정합니다</p><ul class="brands" aria-label="사용 툴"><li><img src="img/tools/midjourney.svg" alt="" width="14" height="14">Midjourney</li><li><img src="img/tools/googlegemini.svg?v=2" alt="" width="14" height="14">Gemini</li><li><img src="img/tools/adobephotoshop.svg?v=2" alt="" width="14" height="14">Photoshop AI</li></ul></li>
-      <li><strong>초안·베리에이션</strong><p>피그마 AI로 초안·목업을 만들고, 클로드 코드로 매체별 사이즈 베리에이션을 만듭니다</p><ul class="brands" aria-label="사용 툴"><li><img src="img/tools/figma.svg?v=2" alt="" width="14" height="14">Figma</li><li><img src="img/tools/claude.svg" alt="" width="14" height="14">Claude Code</li></ul></li>
+      <li><div class="ai-name"><strong>베리에이션·목업</strong><button type="button" class="aithumb" data-case="aivar" aria-label="베리에이션·목업 활용사례 보기"><img src="img/ai-cases/thumb-var.jpg" alt="" loading="lazy"><span class="aicase">활용사례</span></button></div><p>포토샵 원본을 피그마 에이전트나 클로드 코드로 매체별 사이즈에 맞게 바꾸고, 필요하면 목업도 만듭니다</p><ul class="brands" aria-label="사용 툴"><li><img src="img/tools/figma.svg?v=2" alt="" width="14" height="14">Figma</li><li><img src="img/tools/claude.svg" alt="" width="14" height="14">Claude Code</li></ul></li>
       <li><div class="ai-name"><strong>영상 제작</strong><button type="button" class="aithumb" data-case="aivid" aria-label="영상 제작 활용사례 보기"><video src="img/ai-cases/video/01.mp4" poster="img/ai-cases/video/01.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="aicase">활용사례</span></button></div><p>스틸 이미지에 움직임을 더해 SNS용 영상을 만듭니다</p><ul class="brands" aria-label="사용 툴"><li><img src="img/tools/higgsfield.png" alt="" width="14" height="14">Higgsfield</li><li><img src="img/tools/midjourney.svg" alt="" width="14" height="14">Midjourney</li></ul></li>
     </ol>
   </div>
@@ -1128,6 +1129,10 @@ const PROP = [
   ["yuhan","유한킴벌리 좋은느낌","연간 SNS 운영 제안 · 2025.11",[["01.mp4",720/900],["07.mp4",720/900],["02.jpg",960/1200],["03.mp4",720/900],["04.jpg",960/1200],["06.jpg",770/1200]]],
   ["mongo","몽고간장","연간 SNS 운영 제안 · 2025.11",[["06.jpg",1200/675],["02.jpg",960/1200],["03.jpg",960/1200],["04.jpg",1200/674],["05.jpg",960/1200]]],
 ];
+const AI_VAR = [
+  ["01","포토샵 원본과 오브젝트","처음부터 피그마에서 만들 때는 로고와 버튼을 컴포넌트로, 문구 배치를 오토레이아웃으로 잡아 두면 오브젝트를 따로 넣지 않아도 바로 베리에이션할 수 있습니다.","Photoshop","wide"],
+  ["02","사이즈 베리에이션","에이전트에 요청한 문장과 원본, 마스터안, 베리에이션 3종입니다. 피그마 에이전트로 매체 목업까지 만들 수도 있습니다.","Figma 에이전트 · 경우에 따라 Claude Code","wide free"]
+];
 const CASES = {
   ops: `<span class="role lead">총괄 · 설계</span>
     <h2 id="dlg-title">'바빠 보인다'를 숫자로 바꾼 팀 운영 시스템</h2>
@@ -1184,6 +1189,10 @@ const CASES = {
     <h2 id="dlg-title">영상 제작</h2>
     <p>스틸 이미지 한 장이나 받은 사진 몇 장으로 SNS용 영상을 만드는 작업을 디렉팅했습니다. 어떤 툴로 움직임을 만들지, 컷 편집과 텍스트 모션을 어떻게 붙일지 연출 방향을 잡고 팀 영상 디자이너들과 완성했습니다.</p>
     <div class="aigrid">${AI_VID.map(([n,brand,what,tools,wide])=>`<figure${wide?' class="wide"':""}><video src="img/ai-cases/video/${n}.mp4" poster="img/ai-cases/video/${n}.jpg" muted loop playsinline autoplay preload="metadata" aria-label="${brand} ${what}"></video><figcaption><b>${brand}</b>${what}<small>${tools}</small></figcaption></figure>`).join("")}</div>`,
+  aivar: `<span class="role make">직접 제작 · AI 활용사례</span>
+    <h2 id="dlg-title">베리에이션·목업</h2>
+    <p>LX하우시스글로벌 디스플레이 배너 작업입니다. 포토샵으로 만든 320×480 원본과 사진, 로고, 버튼 오브젝트를 피그마 에이전트에 넣어 같은 구도의 마스터안을 만들고, 160×600, 300×250, 728×90 세 사이즈로 베리에이션했습니다. 마스터안과 베리에이션 3종을 만드는 데 1분 22초가 걸렸습니다. 경우에 따라 베리에이션은 클로드 코드로 만들기도 합니다.</p>
+    <div class="aigrid">${AI_VAR.map(([n,title,what,tools,cls])=>`<figure class="${cls}"><img src="img/ai-cases/var/${n}.jpg" alt="${title}" loading="lazy"><figcaption><b>${title}</b>${what}<small>${tools}</small></figcaption></figure>`).join("")}</div>`,
   sns: `<span class="role lead">총괄 · 제작 운영</span>
     <h2 id="dlg-title">다양한 브랜드의 SNS 비주얼</h2>
     <p>금융부터 커피, 식품까지 브랜드마다 분위기가 전혀 달랐습니다. 브랜드마다 맞는 비주얼 기준을 따로 세우고, 전체 제작을 디렉팅했습니다. 2026년 4월까지 실제로 올라간 브랜드별 피드를 모았습니다.</p>
