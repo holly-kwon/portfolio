@@ -1270,7 +1270,7 @@ document.addEventListener("click", e=>{
   const w = e.target.closest("[data-work]");
   if(w){ const d = WORK[+w.dataset.work];
     const all = gallery(d), imgs = all.length > 1 ? all.slice(1) : all;
-    return open(`<span class="role ${d.role}">${ROLE[d.role]}</span><h2 id="dlg-title">${d.title}</h2><p><strong>${d.client}</strong><br>${d.desc}</p>
+    return open(`<span class="role ${d.role}">${ROLE[d.role]}</span><h2 id="dlg-title">${d.title.replace(/^인스타 · /,"인스타그램 · ")}</h2><p><strong>${d.client}</strong><br>${d.desc}</p>
       <div class="${imgs.length>1?"gal":"dlg-img"}">${imgs.map((src,i)=>`<img src="${src}" alt="${d.client} ${d.title} ${i+1}" loading="lazy">`).join("")}</div>`); }
   if(e.target.closest("[data-close]") || e.target===dlg) dlg.close();
 });
