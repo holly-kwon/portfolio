@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>권하영 포트폴리오 (PDF)</title>
+<!--
+  PDF용 페이지입니다. 내용은 직접 쓰지 않고 웹페이지에서 불러옵니다.
+  - 문장(히어로, Lead, 연락처): index.html에서 읽어 옵니다.
+  - 프로젝트 목록과 설명: data.js (웹과 같은 파일)
+  - 이미지 목록: img/work/gallery.js (build_gallery.py가 만드는 파일)
+  웹을 고친 뒤 ./make_pdf.sh 를 실행하면 portfolio.pdf가 새로 만들어집니다.
+  주소 뒤에 ?all 을 붙이면 전체 프로젝트, 없으면 샘플(SAMPLE 목록)만 만듭니다.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@page{size:1920px 1080px;margin:0}
+:root{--blue-d:#1B64DA;--bg:#fff;--gray:#F5F7FA;--gray2:#E5E8EB;--ink:#191F28;--sub:#4E5968;--muted:#8B95A1;--blue:#3182F6;--blue-l:#E8F3FF;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d9dde3}
+body{font-family:var(--sans);color:var(--ink);letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:1920px;height:1080px;background:var(--bg);overflow:hidden;margin:0 auto 40px;page-break-after:always;break-after:page}
+@media print{html,body{background:#fff}.page{margin:0}}
+/* 웹 메인과 같은 포토샵 크롬: 문서 탭, 눈금자, 하단 상태 표시줄 (웹과 같은 1:1 픽셀 규격) */
+.tab{position:absolute;left:0;right:0;top:0;height:28px;background:#EBEDF0;border-bottom:1px solid #E5E8EB;display:flex;align-items:flex-end;padding-left:18px}
+.tab span{display:flex;align-items:center;gap:14px;height:24px;padding:0 10px 0 12px;font-size:11.5px;color:#333D4B;background:#F8FAFD;border:1px solid #E5E8EB;border-bottom:0;border-radius:4px 4px 0 0;margin-bottom:-1px}
+.tab i{font-style:normal;color:#8B95A1;font-size:13px;line-height:1}
+.rt,.rl{position:absolute;overflow:hidden;font:500 9px/1 var(--sans);color:#8B95A1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.rt{left:18px;right:0;top:28px;height:16px;border-bottom:1px solid #E5E8EB;background:
+  linear-gradient(90deg,#B0B8C1 1px,transparent 1px) var(--o) 0/100px 100% repeat-x,
+  linear-gradient(90deg,#C9CED4 1px,transparent 1px) calc(var(--o) + 50px) 100%/100px 7px repeat-x,
+  linear-gradient(90deg,#D9DDE2 1px,transparent 1px) var(--o) 100%/10px 4px repeat-x,#F6F7F9}
+.rl{left:0;top:28px;bottom:26px;width:18px;border-right:1px solid #E5E8EB;background:
+  linear-gradient(180deg,#B0B8C1 1px,transparent 1px) 0 var(--o)/100% 100px repeat-y,
+  linear-gradient(180deg,#C9CED4 1px,transparent 1px) 100% calc(var(--o) + 50px)/7px 100px repeat-y,
+  linear-gradient(180deg,#D9DDE2 1px,transparent 1px) 100% var(--o)/4px 10px repeat-y,#F6F7F9}
+.rt span{position:absolute;top:2px;padding-left:3px;white-space:nowrap}
+.rl span{position:absolute;left:3px;padding-top:3px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:26px;background:#F2F4F6;border-top:1px solid #E5E8EB;display:flex;align-items:center;padding:0 14px;font-size:11px;color:#6B7684;font-variant-numeric:tabular-nums}
+.bar span{padding:0 12px;border-right:1px solid #E1E4E8;white-space:nowrap}
+.bar span:first-child{padding-left:0}
+.bar b{font-weight:600;color:#333D4B}
+.bar .dots{display:flex;gap:4px;margin-left:auto;border:0;padding:0}
+.bar .dots i{width:12px;height:12px;border-radius:2px;border:1px solid rgba(25,31,40,.12)}
+.page{--x:160px}
+.in{position:absolute;left:var(--x);right:var(--x);top:44px;bottom:26px;display:flex;align-items:center}
+.role{display:inline-block;padding:6px 14px;border-radius:6px;font-size:17px;font-weight:700;background:var(--ink);color:#fff}
+.role.lead{background:var(--blue-l);color:var(--blue)}
+.mi{display:inline-block;width:1em;height:1em;margin-right:.3em;vertical-align:-.12em}
+.mi svg{width:100%;height:100%;display:block;fill:none;stroke:#6b7684;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mi .dot{fill:#6b7684;stroke:none}.mi .ad{fill:#6b7684;stroke:none;font:800 9.5px/1 system-ui,sans-serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 표지: 다른 장과 같은 시작선(--x), 패널은 웹 CSS 그대로 */
+.cover .in{display:grid;grid-template-columns:1fr auto;gap:120px;align-items:center}
+.cover .kicker{font-size:24px;font-weight:600;color:var(--blue);margin-bottom:28px}
+.cover h1{font-size:96px;line-height:1.18;font-weight:800;letter-spacing:-.045em}
+.cover .lead{margin-top:36px;font-size:24px;line-height:1.65;color:var(--sub)}
+.cover .lead br{display:none}
+.cover .facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;background:#F7F8FA;border:1px solid #EEF0F3;border-radius:6px}
+.cover .facts div{padding:28px 30px;border-left:1px solid #E5E8EB}
+.cover .facts div:first-child{border-left:0}
+.cover .facts b{display:block;font-size:52px;font-weight:700;line-height:1.1;letter-spacing:-.04em}
+.cover .facts small{font-size:22px;margin-left:4px}
+.cover .facts span{display:block;margin-top:10px;font-size:17px;color:var(--sub)}
+.cover .web{zoom:1.35}
+.cover .web .hero{padding:0!important;background:none!important}
+.cover .web .inspector{position:static!important;display:block!important}
+
+/* Lead */
+.lead-p .in{display:grid;grid-template-columns:1fr 1fr;gap:88px}
+.lead-p .media{border-radius:8px;overflow:hidden;background:var(--gray);aspect-ratio:4/3}
+.lead-p .media img{width:100%;height:100%;object-fit:cover;display:block}
+.lead-p .media.logos{background:#F6F7FB;display:flex;align-items:center;justify-content:center}
+.lead-p .media.logos img{width:84%;height:auto;object-fit:contain}
+.lead-p h2{font-size:52px;line-height:1.3;font-weight:800;letter-spacing:-.04em;margin:24px 0 28px}
+.lead-p p{font-size:23px;line-height:1.7;color:var(--sub)}
+.lead-p dl{margin-top:40px;display:grid;grid-template-columns:90px 1fr;gap:18px 20px;font-size:21px;line-height:1.6}
+.lead-p dt{font-weight:700;color:var(--blue)}
+.lead-p dd{color:var(--ink)}
+
+/* 프로젝트 1장: 썸네일(웹 카드 16:10, 모든 프로젝트 같은 크기) + 설명 */
+.proj .in{gap:96px}
+.proj .thumb{flex:none;width:880px;aspect-ratio:16/10;border-radius:8px;overflow:hidden}
+.proj .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.proj .info{flex:1;min-width:0}
+.proj .num{font-size:18px;font-weight:600;color:var(--muted);margin-bottom:22px}
+.proj h2{font-size:48px;line-height:1.28;font-weight:800;letter-spacing:-.04em}
+.proj .client{margin-top:14px;font-size:24px;color:var(--muted)}
+.proj .role{margin-top:30px}
+.proj .info p{margin-top:32px;font-size:21px;line-height:1.7;color:var(--sub)}
+/* 프로젝트 2장: 팝업 이미지 전부 한 장에, 같은 높이, 회색 배경 없음 */
+.pop .in{flex-direction:column;align-items:stretch;padding:48px 0}
+.pop h3{flex:none;font-size:22px;font-weight:700;margin-bottom:28px}
+.pop h3 small{font-weight:500;color:var(--muted);margin-left:12px}
+
+/* 마지막 장 */
+.end .in{display:block;padding-top:240px}
+.end h2{font-size:150px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.end .name{margin-top:64px;font-size:34px;font-weight:700}
+.end ul{list-style:none;margin-top:20px;font-size:30px;color:var(--sub);line-height:1.7}
+.end .url{margin-top:44px;display:flex;align-items:center;gap:28px;font-size:22px;color:var(--blue)}
+.end .qr{width:140px;height:140px}
+.end .qr{display:block;image-rendering:pixelated}
+
+/* 팝업 공통 머리 */
+.ph{flex:none;margin-bottom:36px}
+.ph h2{font-size:40px;line-height:1.3;font-weight:800;letter-spacing:-.04em;margin-top:16px}
+.ph p{margin-top:16px;font-size:19px;line-height:1.7;color:var(--sub);max-width:1300px}
+.col .in{flex-direction:column;align-items:stretch;padding:56px 0}
+.sec{flex:none;font-size:22px;font-weight:700;margin-bottom:28px}
+/* 리드 팝업 */
+.opsa .in{display:grid;grid-template-columns:1fr 640px;gap:96px;align-items:center}
+.opsa h2{font-size:48px;line-height:1.3;font-weight:800;letter-spacing:-.04em;margin:22px 0 28px}
+.opsa p{font-size:20px;line-height:1.75;color:var(--sub)}
+.result{display:grid;grid-template-columns:1fr 1fr;border:1px solid #EEF0F3;border-radius:6px;background:#F7F8FA}
+.result div{padding:36px 36px 32px;border-top:1px solid #E5E8EB;border-left:1px solid #E5E8EB}
+.result div:nth-child(-n+2){border-top:0}.result div:nth-child(odd){border-left:0}
+.result b{display:block;font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.result span{display:block;margin-top:10px;font-size:17px;color:var(--sub)}
+.result.c3{grid-template-columns:1fr}
+.result.c3 div{border-left:0;border-top:1px solid #E5E8EB}
+.result.c3 div:first-child{border-top:0}
+.imgbl .in{display:grid;grid-template-columns:1fr 560px;gap:96px;align-items:center}
+.imgbl .im img{display:block;max-width:100%;max-height:820px;border-radius:6px;box-shadow:0 0 0 1px rgba(25,31,40,.08)}
+.steps{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:48px;align-content:center}
+.steps figure{display:flex;flex-direction:column;min-height:0}
+.steps .im{height:330px;display:flex;align-items:flex-end}
+.steps img{max-width:100%;max-height:100%;display:block;border-radius:4px;box-shadow:0 0 0 1px rgba(25,31,40,.08)}
+.steps figcaption{flex:none;margin-top:28px;font-size:18px;line-height:1.65;color:var(--sub)}
+.steps .prob{display:block;color:#F04452;font-weight:600;font-size:16px}
+.steps strong{display:block;margin:6px 0 8px;font-size:24px;color:var(--ink)}
+.opsc .in{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center}
+.spec{width:100%;border-collapse:collapse;font-size:18px}
+.spec th{text-align:left;font-weight:600;color:var(--muted);padding:14px 16px;border-bottom:1px solid var(--gray2)}
+.spec td{padding:18px 16px;border-bottom:1px solid var(--gray2);line-height:1.5}
+.spec td:first-child{font-weight:800;font-size:22px}
+.bl{list-style:none}
+.bl li+li{margin-top:40px}
+.bl strong{display:block;font-size:26px;margin-bottom:12px}
+.bl span{display:block;font-size:19px;line-height:1.75;color:var(--sub)}
+/* AI Workflow */
+.ais .in{flex-direction:column;align-items:stretch;justify-content:center}
+.ais h2{font-size:64px;font-weight:800;letter-spacing:-.04em}
+.exp .in{flex-direction:column;align-items:stretch;justify-content:center}
+.exp .in h2{font-size:64px;font-weight:800;letter-spacing:-.04em;margin-bottom:36px}
+.exp .timeline{list-style:none;max-width:1400px}
+.exp .timeline>li{display:grid;grid-template-columns:260px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--gray2)}
+.exp .timeline>li:last-child{border-bottom:1px solid var(--gray2)}
+.exp .timeline time{font-size:20px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px}
+.exp .timeline strong{display:block;font-size:24px;font-weight:700}
+.exp .timeline span{display:block;margin-top:4px;font-size:19px;color:var(--sub)}
+.exp .brands{list-style:none;margin-top:10px;font-size:18px;line-height:1.7;color:var(--muted)}
+.exp .brands li{display:inline}
+.exp .brands li:not(:last-child)::after{content:" · "}
+.ais .in>p{margin-top:16px;font-size:22px;color:var(--sub)}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:64px}
+.flow>li{border:1px solid #EEF0F3;border-radius:6px;background:#F7F8FA;padding:28px 26px 30px;display:flex;flex-direction:column}
+.flow .n{font-size:15px;font-weight:600;color:var(--muted)}
+.flow strong{display:block;margin-top:10px;font-size:23px}
+.flow p{margin-top:12px;font-size:17px;line-height:1.65;color:var(--sub);flex:1}
+.flow .th{margin-top:20px;aspect-ratio:4/3;border-radius:4px;overflow:hidden}
+.flow .th img{width:100%;height:100%;object-fit:cover;display:block}
+.flow ul{list-style:none;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;margin-top:18px;min-height:66px}
+.flow ul li{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:4px;background:#fff;border:1px solid #E5E8EB;font-size:14px;color:#333D4B}
+.flow ul img{width:14px;height:14px}
+/* 이미지 묶음 (같은 높이, 캡션 선택) */
+.imgs{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.imgs[data-cap]{align-items:flex-start}
+.imgs .grp{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g)}
+.imgs .row{display:flex;gap:var(--g)}
+.imgs .row img{display:block;height:var(--h);width:auto;border-radius:4px;box-shadow:0 0 0 1px rgba(25,31,40,.06)}
+.imgs figure{margin:0;width:min-content}
+.imgs .tw{display:flex;align-items:center;gap:40px}
+.imgs .mo{position:relative;flex:none}
+.imgs .mi{position:absolute;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px rgba(25,31,40,.06)}
+.imgs .mi img{display:block;max-width:none}
+.imgs .mi.ms{display:flex;overflow:visible;border-radius:0;box-shadow:none}
+.imgs .mi.ms>div{overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px rgba(25,31,40,.06)}
+.imgs .strip{display:flex;gap:12px}
+.imgs .strip div{overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px rgba(25,31,40,.06)}
+.imgs .strip img{display:block;max-width:none}
+.imgs figcaption{height:var(--c);padding-top:12px;font-size:14px;line-height:1.5;color:var(--sub);overflow:hidden}
+.imgs figcaption b{display:block;font-size:15px;color:var(--ink)}
+.imgs figcaption small{display:block;margin-top:2px;font-size:12.5px;color:var(--muted)}
+/* SNS 피드 */
+.feeds{flex:1;min-height:0;display:flex;flex-direction:column;gap:36px}
+.fd{flex:1;min-height:0;display:flex;flex-direction:column}
+.fd h3{flex:none;font-size:20px;font-weight:700;margin-bottom:14px}
+.fd h3 small{font-weight:500;color:var(--muted);margin-left:10px;font-size:16px}
+.fd .r{flex:1;min-height:0;display:flex;gap:12px;overflow:hidden}
+.fd .r img{height:100%;width:auto;display:block;border-radius:4px;box-shadow:0 0 0 1px rgba(25,31,40,.06)}
+</style>
+</head>
+<body>
+<div id="doc"></div>
+<script src="img/work/gallery.js"></script>
+<script src="data.js"></script>
+<script>
+// 샘플에 넣을 프로젝트 (?all 이면 WORK 전체)
+const SAMPLE = ["09-lx-hausys","30-hanwha-insta"];
+const SITE = "holly-kwon.github.io/portfolio";
+// 샘플에 넣을 팝업 (ops: Lead 팝업, aiimg: AI 활용사례, sns: Projects 앞 카드 팝업)
+const SAMPLE_POP = ["ops","aiimg","sns"];
+// PDF에서만 뺄 팝업 이미지 (마지막 줄에 한 장만 남는 것 방지)
+const PDF_SKIP = {"09-lx-hausys":["11.jpg"]};
+// 작업물 이미지 배치를 따로 정한 프로젝트
+// rows: 줄마다 개수(모두 같은 높이, h는 높이), first: 맨 위에 먼저 놓을 이미지
+// lead: 왼쪽에 줄 전체 높이로 크게 놓을 이미지
+const PDF_LAYOUT = {
+  "09-lx-hausys": {first: ["01a.jpg"]},
+  "30-hanwha-insta": {rows: [5, 4], h: 276},
+  "19-hansot": {rows: [4]},
+  "16-sandbag": {lead: "08.jpg", rows: [3, 3], h: 300}
+};
+
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const fileName = t => t.replace(/["'“”‘’,.!?:]/g,"").replace(/[·\/]/g," ").trim().replace(/\s+/g,"_") + ".psd @ 100% (RGB/8)";
+const pages = [];
+const page = (cls, file, inner, layer, raw) => pages.push({cls, file, inner, layer, raw});
+
+(async () => {
+  const html = await (await fetch("index.html?" + Date.now())).text();
+  const src = new DOMParser().parseFromString(html, "text/html");
+  const $ = sel => src.querySelector(sel);
+  const text = sel => $(sel)?.textContent.trim() || "";
+
+  // 팝업 내용은 data.js의 CASES (웹 팝업과 같은 내용)
+  const caseDoc = k => { const d = document.createElement("div"); d.innerHTML = CASES[k]; return d; };
+  const all = location.search.includes("all");
+  const usePop = k => all || SAMPLE_POP.includes(k);
+  const head = d => `${d.querySelector(".role").outerHTML}<h2>${d.querySelector("h2").innerHTML}</h2>`;
+
+  // 아이콘 묶음(Hy 로고 등)을 웹에서 가져옴
+  const sprite = [...src.querySelectorAll("svg")].find(v => v.querySelector("symbol"));
+  if (sprite) document.body.insertAdjacentHTML("afterbegin", sprite.outerHTML);
+
+  // 1. 표지: 웹 히어로 문장 + 웹의 Profile·Tools·Layers 패널
+  const css = [...src.querySelectorAll("style")].map(x => x.textContent).join("\n");
+  // 웹 CSS 중 패널(.inspector) 규칙만 1920px 기준으로 골라 .web 안에만 적용
+  const sheet = new CSSStyleSheet(); sheet.replaceSync(css.replace(/@import[^;]+;/g, ""));
+  const fits = c => !/max-width|hover|pointer|prefers/.test(c) && [...c.matchAll(/min-width:\s*(\d+)/g)].every(m => +m[1] <= 1920);
+  const pick = [];
+  const walk = rules => { for (const r of rules) {
+    if (r.media) { if (fits(r.conditionText || r.media.mediaText)) walk(r.cssRules); }
+    else if (r.selectorText && r.selectorText.includes("inspector") && !r.selectorText.includes(":hover"))
+      pick.push(r.selectorText.split(",").map(x => ".web " + x.trim()).join(",") + "{" + r.style.cssText + "}"); } };
+  walk(sheet.cssRules);
+  document.head.insertAdjacentHTML("beforeend", `<style>${pick.join("\n")}</style>`);
+  page("cover", "kwon_hayoung.psd @ 100% (RGB/8)", `
+    <div>
+      <p class="kicker">${esc(text(".hero .kicker"))}</p>
+      <h1>${$(".hero h1").innerHTML}</h1>
+      <p class="lead">${$(".hero .lead").innerHTML.replace(/\s*<br[^>]*>\s*/g, " ")}</p>
+      <div class="facts">${$(".hero .facts").innerHTML}</div>
+    </div>
+    <div class="web"><div class="hero grid-mode ps">${$(".hero .inspector").outerHTML}</div></div>`, "Hero");
+
+  // 2. Lead: 웹의 Lead 카드
+  src.querySelectorAll("#leadership .case").forEach(c => {
+    const img = c.querySelector(".case-media img");
+    page("lead-p", fileName(c.querySelector("h3").textContent), `
+      <div class="media"><img src="${img.getAttribute("src")}" alt=""></div>
+      <div>
+        ${c.querySelector(".role").outerHTML}
+        <h2>${c.querySelector("h3").innerHTML}</h2>
+        <p>${c.querySelector("p").innerHTML}</p>
+        <dl>${c.querySelector("dl").innerHTML}</dl>
+      </div>`, "Lead");
+    const k = c.querySelector("[data-case]")?.dataset.case;
+    if (k === "ops" && usePop(k)) opsPages(caseDoc(k));
+    if (k === "ai" && usePop(k)) aiLeadPages(caseDoc(k));
+  });
+
+  // 숫자 묶음: 3개면 세로 한 줄
+  function result(d) { const r = d.querySelector(".result"); return `<div class="result${r.children.length === 3 ? " c3" : ""}">${r.innerHTML}</div>`; }
+
+  // Lead 팝업(ai): 소개+숫자 / 이미지+설명 묶음마다 한 장
+  function aiLeadPages(d) {
+    const title = d.querySelector("h2").textContent, f = fileName(title);
+    page("opsa", f, `<div>${head(d)}<p>${d.querySelector("p").innerHTML}</p></div>${result(d)}`, "Lead");
+    d.querySelectorAll(".dlg-img").forEach(di => {
+      const ul = di.nextElementSibling?.matches("ul.bullets") ? di.nextElementSibling : null;
+      page("imgbl", f, `<div class="im"><img src="${di.querySelector("img").getAttribute("src")}" alt=""></div>
+        <ul class="bl">${ul ? ul.innerHTML : ""}</ul>`, "Lead");
+    });
+  }
+
+  // Lead 팝업(ops): 소개+숫자 / 3단계 / 점수 기준
+  function opsPages(d) {
+    const title = d.querySelector("h2").textContent, f = fileName(title);
+    page("opsa", f, `<div>${head(d)}<p>${d.querySelector("p").innerHTML}</p></div>
+      ${result(d)}`, "Lead");
+    page("col", f, `<p class="sec">${esc(title)}</p><div class="steps">${[...d.querySelectorAll(".steps figure")].map(fg => `
+      <figure><div class="im"><img src="${fg.querySelector("img").getAttribute("src")}" alt=""></div><figcaption>${fg.querySelector("figcaption").innerHTML}</figcaption></figure>`).join("")}</div>`, "Lead");
+    page("opsc", f, `<div><p class="sec">${esc(d.querySelector("h3.sub")?.textContent || "")}</p>${d.querySelector("table.spec").outerHTML}</div>
+      <ul class="bl">${d.querySelector("ul.bullets").innerHTML}</ul>`, "Lead");
+  }
+
+  // AI Workflow: 웹 섹션 + 활용사례 팝업
+  page("ais", "AI_Workflow.psd @ 100% (RGB/8)", `
+    <h2>${esc(text("#ai h2"))}</h2><p>${esc(text("#ai .head p"))}</p>
+    <ol class="flow">${[...src.querySelectorAll("#ai .aiflow > li")].map((li, i) => {
+      const th = li.querySelector(".aithumb img, .aithumb video");
+      const ts = th ? (th.getAttribute("poster") || th.getAttribute("src")) : "";
+      return `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><strong>${esc(li.querySelector("strong").textContent)}</strong><p>${esc(li.querySelector("p").textContent)}</p>${ts ? `<div class="th"><img src="${ts}" alt=""></div>` : ""}<ul>${li.querySelector(".brands").innerHTML}</ul></li>`; }).join("")}</ol>`, "AI Workflow");
+  ["aiimg","aivar","aivid"].filter(usePop).forEach(k => {
+    const d = caseDoc(k), items = [...d.querySelectorAll(".aigrid figure")].map(fg => {
+      const m = fg.querySelector("img, video");
+      return {src: m.getAttribute("poster") || m.getAttribute("src"), cap: fg.querySelector("figcaption").innerHTML}; });
+    page("col", fileName(d.querySelector("h2").textContent), `<div class="ph">${head(d)}<p>${d.querySelector("p").innerHTML}</p></div>
+      <div class="imgs" data-cap="104" data-src='${JSON.stringify(items).replace(/'/g, "&#39;")}'></div>`, "AI Workflow");
+  });
+
+  // Projects 앞 카드(SNS, 제안) + 팝업
+  src.querySelectorAll("#work .case").forEach(c => {
+    const k = c.querySelector("[data-case]")?.dataset.case;
+    if (!usePop(k)) return;
+    const img = c.querySelector(".case-media img");
+    page("lead-p", fileName(c.querySelector("h3").textContent), `
+      <div class="media logos"><img src="${img.getAttribute("src")}" alt=""></div>
+      <div>${c.querySelector(".role").outerHTML}<h2>${c.querySelector("h3").innerHTML}</h2><p>${c.querySelector("p").innerHTML}</p><dl>${c.querySelector("dl").innerHTML}</dl></div>`, "Projects");
+    {
+      const d = caseDoc(k), f = fileName(d.querySelector("h2").textContent);
+      const heads = [...d.querySelectorAll(".feed-head")];
+      for (let i = 0; i < heads.length; i += 3) {
+        const part = heads.slice(i, i + 3).map(h => `<div class="fd"><h3>${esc(h.querySelector("h3").textContent)}<small>${esc(h.querySelector("span").textContent)}</small></h3>
+          <div class="r">${[...h.nextElementSibling.querySelectorAll("img, video")].map(m => `<img src="${m.getAttribute("poster") || m.getAttribute("src")}" alt="" onerror="this.remove()">`).join("")}</div></div>`).join("");
+        page("col", f, `${i ? "" : `<div class="ph">${head(d)}<p>${d.querySelector("p").innerHTML}</p></div>`}<div class="feeds">${part}</div>`, "Projects");
+      }
+    }
+  });
+
+  // 3. 프로젝트: data.js의 WORK + gallery.js
+  const list = all ? WORK : WORK.filter(w => SAMPLE.includes(w.dir));
+  list.forEach(w => {
+    const skip = PDF_SKIP[w.dir] || [], imgs = gallery(w);
+    const pops = (imgs.length > 1 ? imgs.slice(1) : imgs).filter(s => !skip.includes(s.split("/").pop().split("?")[0]));
+    const n = WORK.indexOf(w) + 1;
+    const popupTitle = w.title.replace(/^인스타 · /, "인스타그램 · ").replace(/\s*[·\/]\s*/g, " · ");
+    page("proj", fileName(popupTitle), `
+      <div class="thumb"><img src="${imgs[0]}" alt=""></div>
+      <div class="info">
+        <p class="num">Project ${String(n).padStart(2,"0")} / ${WORK.length}</p>
+        <h2>${medTitle(w)}</h2>
+        <p class="client">${esc(w.client)}</p>
+        <span class="role ${w.role}">${ROLE[w.role]}</span>
+        <p>${esc(w.desc)}</p>
+      </div>`, "Projects");
+    page("pop", fileName(popupTitle), `
+      <h3>${esc(w.client)}<small>${esc(popupTitle)}</small></h3>
+      <div class="imgs" data-lay='${JSON.stringify(PDF_LAYOUT[w.dir] || {})}' data-src='${JSON.stringify(pops)}'></div>`, "Projects");
+  });
+
+  // 경력: 웹의 Experience
+  page("exp", "Experience.psd @ 100% (RGB/8)", `
+    <h2>${esc(text("#experience h2"))}</h2>
+    ${src.querySelector("#experience .timeline").outerHTML}`, "Experience");
+
+  // 4. 마지막 장: 웹의 Contact
+  page("end", "contact.psd @ 100% (RGB/8)", `
+    <div>
+      <h2>${esc(text("#contact h2"))}</h2>
+      <p class="name">${esc(text("#contact .c-name"))}</p>
+      <ul>${[...src.querySelectorAll("#contact .c-list li")].map(li => `<li>${esc(li.querySelector("a").textContent.trim())}</li>`).join("")}</ul>
+      <div class="url"><img class="qr" src="img/qr.png" alt=""><span>${SITE}</span></div>
+    </div>`, "Contact");
+
+  const total = pages.length;
+  document.getElementById("doc").innerHTML = pages.map((p, i) => `
+    <section class="page ${p.cls}">
+      <div class="tab"><span>${esc(p.file)}<i>×</i></span></div>
+      <div class="rt"></div><div class="rl"></div>
+      <div class="in">${p.inner}</div>
+      <div class="bar"><span>100%</span><span>1920px × 1080px (72 ppi)</span><span>Layer: <b>${p.layer}</b></span><span>Page <b>${i + 1}</b> / ${total}</span><span class="dots"><i style="background:#191F28"></i><i style="background:#3182F6"></i><i style="background:#F5F7FA"></i><i style="background:#FFFFFF"></i></span></div>
+    </section>`).join("");
+
+  // 눈금자: 0px을 본문 왼쪽 위에 맞춤
+  document.querySelectorAll(".page").forEach(pg => {
+    const rt = pg.querySelector(".rt"), rl = pg.querySelector(".rl"); if (!rt) return;
+    const inn = pg.querySelector(".in"), ox = inn.offsetLeft - rt.offsetLeft, oy = inn.offsetTop - rl.offsetTop;
+    rt.style.setProperty("--o", ox + "px"); rl.style.setProperty("--o", oy + "px");
+    for (let n = -Math.floor(ox / 100); ox + n * 100 < rt.clientWidth; n++) rt.insertAdjacentHTML("beforeend", `<span style="left:${ox + n * 100}px">${n * 100}px</span>`);
+    for (let n = -Math.floor(oy / 100); oy + n * 100 < rl.clientHeight; n++) rl.insertAdjacentHTML("beforeend", `<span style="top:${oy + n * 100}px">${n * 100}px</span>`);
+  });
+
+  // 제작물 이미지: 모두 같은 높이로, 영역 안에 다 들어가는 가장 큰 높이를 찾음
+  // 로컬 서버가 한 번에 하나씩만 응답해서 가끔 실패하므로 3번까지 다시 시도
+  const load1 = s => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = s; });
+  const load = async s => { for (let t = 0; t < 3; t++) { const im = await load1(t ? s + (s.includes("?") ? "&" : "?") + "r=" + t : s); if (im) return im; } console.warn("이미지 못 불러옴:", s); return null; };
+  // 정해진 개수대로 같은 높이 줄 배치 (묶음은 가운데, 줄은 왼쪽 맞춤)
+  function fixedRows(box, ims, W, H, lay) {
+    const G = 16, ar = im => im.naturalWidth / im.naturalHeight, rows = [];
+    const big = lay.lead && ims.find(im => im.src.includes("/" + lay.lead));
+    if (big) ims = ims.filter(im => im !== big);
+    let i = 0; for (const n of lay.rows) { rows.push(ims.slice(i, i + n)); i += n; }
+    if (i < ims.length) rows.at(-1).push(...ims.slice(i));
+    let h = lay.h || 300;
+    const n = rows.length, ba = big ? ar(big) : 0;
+    // 줄 폭 = 이미지들 + 사이 간격 + (큰 이미지: 높이 n*h+(n-1)G 기준 폭 + 간격)
+    for (const r of rows) { const a = r.reduce((t, im) => t + ar(im), 0) + ba * n, fix = (r.length - 1) * G + (big ? ba * (n - 1) * G + G : 0); h = Math.min(h, (W - fix) / a); }
+    h = Math.min(h, (H - (n - 1) * G) / n);
+    h = Math.floor(h);
+    box.style.setProperty("--h", h + "px"); box.style.setProperty("--g", G + "px"); box.dataset.h = h;
+    let host = box;
+    if (big) { host = document.createElement("div"); host.className = "lead"; host.style.cssText = `display:flex;gap:${G}px`; box.appendChild(host);
+      const bh = n * h + (n - 1) * G; big.style.cssText = `display:block;height:${bh}px;width:auto;border-radius:4px;box-shadow:0 0 0 1px rgba(25,31,40,.06)`; host.appendChild(big); }
+    const grp = document.createElement("div"); grp.className = "grp"; host.appendChild(grp);
+    rows.forEach(r => { const d = document.createElement("div"); d.className = "row"; r.forEach(im => d.appendChild(im)); grp.appendChild(d); });
+  }
+
+  function mosaic(box, ims, W, H, first) {
+    const G = 16, CAP = 300, ar = im => im.naturalWidth / im.naturalHeight;
+    const span = a => a >= 2.8 ? 3 : a >= 1.7 ? 2 : 1;
+    const lay = (n, cw) => {
+      const its = [];
+      for (const im of ims) { const a = ar(im);
+        if (a < 0.45) { const t = cw / a, k = t / 2 <= H ? 2 : 3;  // 상세페이지는 두 조각, 너무 길면 세 조각까지
+          if (t / k > H) return null;
+          if (k > n) return null;
+          its.push({im, s: k, w: k * cw + (k - 1) * G, h: t / k, k, cw, tall: 1}); }
+        else { const s = Math.min(span(a), n), w = s * cw + (s - 1) * G; its.push({im, s, w, h: w / a}); } }
+      // 큰 것부터 (조각 > 여러 칸 > 한 칸, 같은 종류는 높이 순)
+      const top = it => first.some(f => it.im.src.includes("/" + f)) ? 1 : 0;
+      its.sort((p, q) => top(q) - top(p) || (q.tall || 0) - (p.tall || 0) || (q.tall ? 0 : q.s - p.s || q.h - p.h));
+      const col = Array(n).fill(0), out = [];
+      for (const it of its) { let best = -1, bh = 1e9;
+        for (let j = 0; j + it.s <= n; j++) { const m = Math.max(...col.slice(j, j + it.s)); if (m < bh - 0.5) { bh = m; best = j; } }
+        it.x = best * (cw + G); it.y = bh; it.col = best;
+        for (let j = best; j < best + it.s; j++) col[j] = bh + it.h + G;
+        out.push(it); }
+      return {its: out, col: col.map(v => v - G), max: Math.max(...col) - G};
+    };
+    let pick = null;
+    for (let n = 2; n <= 12; n++) {
+      let lo = 40, hi = Math.min(CAP, (W - (n - 1) * G) / n);
+      if (hi < lo) break;
+      const ok = cw => { const L = lay(n, cw); return L && L.max <= H; };
+      if (!ok(lo)) continue;
+      if (ok(hi)) lo = hi; else { while (hi - lo > 0.5) { const m = (lo + hi) / 2; ok(m) ? lo = m : hi = m; } }
+      const L = lay(n, lo), used = L.col.filter(v => v > 0);
+      const even = used.length < n ? 0 : Math.min(...used) / L.max;  // 빈 기둥 없이 고르게 찰수록 좋음
+      const area = L.its.reduce((t, it) => t + it.w * it.h, 0);
+      const sc = area * (0.6 + 0.4 * even) * (used.length < n ? 0.5 : 1);
+      if (!pick || sc > pick.sc) pick = {n, cw: lo, L, sc};
+    }
+    const {n, cw, L} = pick, gw = n * cw + (n - 1) * G;
+    // 기둥(여러 칸 이미지는 묶음 단위)을 세로 가운데로: 기둥별 높이 차이만큼 아래로 내림
+    const colH = L.col;
+    const off = j0 => (L.max - colH[j0]) / 2;
+    const mo = document.createElement("div"); mo.className = "mo"; mo.style.cssText = `width:${gw}px;height:${L.max}px`;
+    for (const it of L.its) {
+      const dy = Math.min(...Array.from({length: it.s}, (_, k) => off(it.col + k)));
+      const d = document.createElement("div"); d.className = "mi";
+      d.style.cssText = `left:${it.x}px;top:${it.y + dy}px;width:${it.w}px;height:${it.h}px`;
+      if (it.tall) { d.className = "mi ms"; d.style.gap = G + "px";
+        d.innerHTML = Array.from({length: it.k}, (_, i) => `<div style="width:${it.cw}px;height:${it.h}px"><img src="${it.im.src}" style="width:${it.cw}px;height:auto;margin-top:${-i * it.h}px" alt=""></div>`).join(""); }
+      else d.innerHTML = `<img src="${it.im.src}" style="width:100%;height:100%" alt="">`;
+      mo.appendChild(d);
+    }
+    box.dataset.h = Math.round(cw);
+    box.appendChild(mo);
+  }
+
+  for (const box of document.querySelectorAll(".imgs")) {
+    const list = JSON.parse(box.dataset.src).map(x => typeof x === "string" ? {src: x} : x);
+    const ims = (await Promise.all(list.map(async x => { const im = await load(x.src); if (im) im.cap = x.cap; return im; }))).filter(Boolean);
+    const c = +(box.dataset.cap || 0);
+    const W = box.clientWidth, H = box.clientHeight, g = c ? 24 : ims.length > 12 ? 12 : 16;
+    // 제작물 이미지: 썸네일처럼 같은 폭의 세로 기둥에 쌓고, 기둥마다 세로 가운데 맞춤(서로 어긋나게)
+    // 긴 상세페이지는 세로로 긴 조각 2개(필요할 때만 더)로 나눠 기둥 하나씩, 배너는 2칸, 아주 긴 배너는 3칸
+    const lay = JSON.parse(box.dataset.lay || "{}");
+    if (!c && lay.rows) { fixedRows(box, ims, W, H, lay); continue; }
+    if (!c) { mosaic(box, ims, W, H, lay.first || []); continue; }
+    // 세로로 아주 긴 이미지(상세페이지)는 위아래 두 조각으로 잘라 세로로 길게 나란히 놓고, 나머지는 옆에 배치
+    const SG = 12, TG = 40, ar = im => im.naturalWidth / im.naturalHeight;
+    const tall = im => !c && ar(im) < 0.4;
+    const talls = ims.filter(tall), rest = ims.filter(im => !tall(im));
+    let Hs = H;
+    const cut = im => { let k = 2, pw = ar(im) * k * Hs; while (pw < 150 && k < 4) { k++; pw = ar(im) * k * Hs; } return {k, pw}; };
+    const tw = () => talls.reduce((s, im) => { const {k, pw} = cut(im); return s + k * pw + (k - 1) * SG; }, 0) + Math.max(0, talls.length - 1) * TG;
+    if (talls.length && tw() > W * (rest.length ? 0.6 : 1)) Hs *= W * (rest.length ? 0.6 : 1) / tw();
+    const W2 = talls.length ? W - tw() - (rest.length ? TG : 0) : W;
+    const wOf = (im, h) => h * ar(im);
+    const pack = h => { const rows = [[]]; let x = 0;
+      for (const im of rest) { const w = wOf(im, h);
+        if (x && x + g + w > W2) { rows.push([]); x = 0; }
+        if (w > W2) return null; x += (x ? g : 0) + w; rows.at(-1).push(im); }
+      return rows.length * (h + c) + (rows.length - 1) * g <= H ? rows : null; };
+    // 제작물 이미지 높이 상한 320px (이미지가 적어도 더 키우지 않음)
+    let lo = 40, hi = c ? H : Math.min(H, 321);
+    while (hi - lo > 1) { const m = (lo + hi) / 2; pack(m) ? lo = m : hi = m; }
+    const h = Math.floor(lo);
+    let rows = rest.length ? pack(h) : [];
+    // 줄마다 개수를 고르게 (마지막 줄에 몇 장만 남지 않게)
+    if (rows.length) { const per = Math.ceil(rest.length / rows.length), even = [];
+      for (let i = 0; i < rest.length; i += per) even.push(rest.slice(i, i + per));
+      if (even.length === rows.length && even.every(r => r.reduce((s, im) => s + wOf(im, h), 0) + (r.length - 1) * g <= W2)) rows = even; }
+    box.style.setProperty("--h", h + "px"); box.style.setProperty("--g", g + "px"); box.style.setProperty("--c", c + "px");
+    box.dataset.h = h;
+    // 긴 이미지 조각 + 묶음 전체는 가운데, 줄은 첫 줄 왼쪽에 맞춤
+    const wrap = document.createElement("div"); wrap.className = "tw"; box.appendChild(wrap);
+    talls.forEach(im => { const {k, pw} = cut(im), st = document.createElement("div"); st.className = "strip";
+      for (let i = 0; i < k; i++) st.insertAdjacentHTML("beforeend", `<div style="width:${pw}px;height:${Hs}px"><img src="${im.src}" style="width:${pw}px;height:auto;margin-top:${-i * Hs}px" alt=""></div>`);
+      wrap.appendChild(st); });
+    const grp = document.createElement("div"); grp.className = "grp"; if (rows.length) wrap.appendChild(grp);
+    rows.forEach(r => { const d = document.createElement("div"); d.className = "row";
+      r.forEach(im => {
+        if (!c) return d.appendChild(im);
+        const fg = document.createElement("figure"); fg.appendChild(im);
+        fg.insertAdjacentHTML("beforeend", `<figcaption>${im.cap}</figcaption>`); d.appendChild(fg); });
+      grp.appendChild(d); });
+  }
+
+  await Promise.all([...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+  // PDF 용량 줄이기: 화면에 보이는 크기의 1.3배보다 큰 이미지는 그 크기로 줄여 JPEG로 다시 넣음
+  for (const im of document.querySelectorAll("#doc img")) {
+    const w = im.getBoundingClientRect().width, nw = im.naturalWidth;
+    if (!w || nw <= w * 1.45) continue;
+    const k = w * 1.3 / nw, cv = document.createElement("canvas");
+    cv.width = Math.round(nw * k); cv.height = Math.round(im.naturalHeight * k);
+    const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+    cx.drawImage(im, 0, 0, cv.width, cv.height);
+    const url = cv.toDataURL("image/jpeg", 0.78);
+    await new Promise(r => { im.onload = im.onerror = r; im.src = url; });
+  }
+  await document.fonts.ready;
+
+  // 설명글: 마침표 뒤에서 줄을 바꿔도 줄 수가 그대로면 줄바꿈 (문장 단위로 자연스럽게)
+  const lines = el => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
+  document.querySelectorAll(".cover .lead, .lead-p p, .opsa p, .ph p, .proj .info p:last-child, .bl span, .steps .sol, .flow p").forEach(el => {
+    const n = lines(el);
+    const parts = el.innerHTML.split(/(?<=[.!?])\s+(?=\S)/);
+    if (parts.length < 2) return;
+    // 줄 수가 그대로이고, 바꾼 앞 문장의 마지막 줄이 한두 단어로 짧게 남지 않을 때만 줄바꿈
+    const S = t => `<span class="sn">${t}</span>`;
+    let keep = S(parts[0]);
+    for (let i = 1; i < parts.length; i++) {
+      el.innerHTML = keep + "<br>" + parts.slice(i).join(" ");
+      const sn = [...el.querySelectorAll(".sn")].pop(), rs = [...sn.getClientRects()];
+      const short = rs.at(-1).right - el.getBoundingClientRect().left < el.clientWidth * 0.35;
+      keep += (lines(el) === n && !short ? "<br>" : " ") + S(parts[i]);
+    }
+    el.innerHTML = keep;
+  });
+  document.body.dataset.ready = "1";
+})();
+</script>
+</body>
+</html>
