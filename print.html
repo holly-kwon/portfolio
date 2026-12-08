@@ -68,7 +68,7 @@ body{font-family:var(--sans);color:var(--ink);letter-spacing:-.02em;word-break:k
 .cover .webcta img{width:92px;height:92px;flex:none;image-rendering:pixelated}
 .cover .webcta b{display:block;white-space:nowrap;font-size:15.5px;font-weight:600;line-height:1.5;color:var(--ink)}
 .cover .webcta i{display:block;margin-top:4px;font-style:normal;font-size:13.5px;line-height:1.55;color:var(--sub)}
-.cover .webcta u{display:block;margin-top:6px;font-size:13.5px;white-space:nowrap;text-decoration:none;color:var(--blue)}
+.cover .webcta u{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:4px;background:var(--ink);font-size:12.5px;font-weight:600;line-height:1.4;white-space:nowrap;text-decoration:none;color:#fff}
 .cover .web .hero{padding:0!important;background:none!important}
 .cover .web .inspector{position:static!important;display:block!important}
 
@@ -178,6 +178,10 @@ body{font-family:var(--sans);color:var(--ink);letter-spacing:-.02em;word-break:k
 .imgs figure{margin:0;width:min-content}
 .imgs .tw{display:flex;align-items:center;gap:40px}
 .imgs .mo{position:relative;flex:none}
+.imgs .sum .row{align-items:center}
+.imgs .su{display:flex}
+.imgs .si{overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px rgba(25,31,40,.06)}
+.imgs[data-debg] .si{box-shadow:none;border-radius:0}
 .imgs .mi{position:absolute;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px rgba(25,31,40,.06)}
 .imgs .mi img{display:block;max-width:none}
 .imgs .mi.ms{display:flex;overflow:visible;border-radius:0;box-shadow:none}
@@ -209,6 +213,46 @@ const SITE = "holly-kwon.github.io/portfolio";
 const SAMPLE_POP = ["ops","aiimg","sns"];
 // PDF에서만 뺄 팝업 이미지 (마지막 줄에 한 장만 남는 것 방지)
 const PDF_SKIP = {"09-lx-hausys":["11.jpg"]};
+// PDF는 요약본: 프로젝트마다 고른 대표 이미지만 크게 (적힌 순서대로)
+// 상세페이지처럼 세로로 아주 긴 이미지는 위쪽 첫 화면만 잘라서 넣음
+const PDF_PICK = {
+  "09-lx-hausys": ["02","04","05","06"],
+  "30-hanwha-insta": ["03","07","05","04"],
+  "11-koy-feed": ["02","03","09","07"],
+  "10-koy-promo": ["02","03"],
+  "08-kla-core": ["02","03","04","07"],
+  "17-mogu": ["13","12","14","02"],
+  "14-frosch": ["03","05","06","02"],
+  "13-skmagic": ["02","05","08","09"],
+  "03-woori-won": ["02","03","04","05"],
+  "04-woori-newyear": ["02","03","04","05"],
+  "21-lguplus-pettoy": ["02","05","03","04"],
+  "16-sandbag": ["02","04","03","05"],
+  "15-curble": ["02","05","09","13"],
+  "18-heungkuk-info": ["05","09","02","07"],
+  "06-lguplus-s23": ["02","04"],
+  "01-lguplus-iphone15": ["02","03"],
+  "02-lguplus-direct": ["02","03"],
+  "12-andar": ["03","09","07","11"],
+  "19-hansot": ["02","03","04","05"],
+  "20-bbq": ["02","03","06","04"],
+  "27-album-cover": ["02","03","04","06"],
+  "24-dream-station": ["02","03","04","05"],
+  "23-mogu-ip": ["03","06","04","05"]
+};
+// 이미지 바깥의 회색 배경을 지우고 내용만 남길 프로젝트
+const PDF_DEBG = ["24-dream-station"];
+// 상세페이지 전체를 옆에 길게 놓을 때, 아래 유의사항을 빼고 남길 높이 비율
+const PDF_CUT = {
+  "10-koy-promo/03": .93, "08-kla-core/02": .78, "03-woori-won/02": .785, "04-woori-newyear/02": .685,
+  "06-lguplus-s23/02": .835, "06-lguplus-s23/04": .9, "01-lguplus-iphone15/02": .92, "01-lguplus-iphone15/03": .92,
+  "02-lguplus-direct/02": .91, "02-lguplus-direct/03": .91, "20-bbq/02": .86
+};
+// 자동으로 섹션 경계를 못 찾는 상세페이지(카드 사이 틈이 좁은 경우)는 히어로 끝 y(px, 원본 기준)를 직접 지정
+const PDF_HERO = {"10-koy-promo/03": 2312, "04-woori-newyear/02": 1930};
+// 상세페이지 맨 위에서 잘라낼 높이(px, 원본 기준): 유플러스·우리은행 '진행 이벤트' 상단바
+const PDF_TOP = {"03-woori-won/02": 108, "04-woori-newyear/02": 108, "01-lguplus-iphone15/02": 92, "01-lguplus-iphone15/03": 92, "02-lguplus-direct/02": 92, "02-lguplus-direct/03": 92};
+
 // 작업물 이미지 배치를 따로 정한 프로젝트
 // rows: 줄마다 개수(모두 같은 높이, h는 높이), first: 맨 위에 먼저 놓을 이미지
 // lead: 왼쪽에 줄 전체 높이로 크게 놓을 이미지
@@ -261,7 +305,7 @@ const page = (cls, file, inner, layer, raw) => pages.push({cls, file, inner, lay
     </div>
     <div class="side">
       <div class="web"><div class="hero grid-mode ps">${$(".hero .inspector").outerHTML}</div></div>
-      <a class="webcta" href="https://${SITE}/"><img src="img/qr.png" alt=""><span><b>웹 포트폴리오가 원본입니다.</b><i>PDF는 요약본이며, 전체 작업과<br>영상은 웹에서 보실 수 있습니다.</i><u>${SITE}</u></span></a>
+      <a class="webcta" href="https://${SITE}/"><img src="img/qr.png" alt=""><span><b>웹 포트폴리오가 원본입니다.</b><i>PDF는 요약본이며, 전체 작업과<br>영상은 웹에서 보실 수 있습니다.</i><u>클릭 시 이동합니다</u></span></a>
     </div>`, "Hayoung");
 
   // 2. Lead: 웹의 Lead 카드
@@ -343,7 +387,10 @@ const page = (cls, file, inner, layer, raw) => pages.push({cls, file, inner, lay
   const list = all ? WORK : WORK.filter(w => SAMPLE.includes(w.dir));
   list.forEach(w => {
     const skip = PDF_SKIP[w.dir] || [], imgs = gallery(w);
-    const pops = (imgs.length > 1 ? imgs.slice(1) : imgs).filter(s => !skip.includes(s.split("/").pop().split("?")[0]));
+    const base = s => s.split("/").pop().split("?")[0], stem = s => base(s).replace(/\.\w+$/, "");
+    const pops = PDF_PICK[w.dir]
+      ? PDF_PICK[w.dir].map(n => imgs.find(s => stem(s) === n)).filter(Boolean)
+      : (imgs.length > 1 ? imgs.slice(1) : imgs).filter(s => !skip.includes(base(s)));
     const n = WORK.indexOf(w) + 1;
     const popupTitle = w.title.replace(/^인스타 · /, "인스타그램 · ").replace(/\s*[·\/]\s*/g, " · ");
     page("proj", fileName(popupTitle), `
@@ -357,7 +404,7 @@ const page = (cls, file, inner, layer, raw) => pages.push({cls, file, inner, lay
       </div>`, "Projects");
     page("pop", fileName(popupTitle), `
       <h3>${esc(w.client)}<small>${esc(popupTitle)}</small></h3>
-      <div class="imgs" data-lay='${JSON.stringify(PDF_LAYOUT[w.dir] || {})}' data-src='${JSON.stringify(pops)}'></div>`, "Projects");
+      <div class="imgs"${PDF_PICK[w.dir] ? ` data-pick="1"` : ""}${PDF_DEBG.includes(w.dir) ? ` data-debg="1" data-stack="1"` : ""} data-lay='${JSON.stringify(PDF_LAYOUT[w.dir] || {})}' data-src='${JSON.stringify(pops)}'></div>`, "Projects");
   });
 
   // 경력: 웹의 Experience
@@ -371,7 +418,7 @@ const page = (cls, file, inner, layer, raw) => pages.push({cls, file, inner, lay
       <h2>${esc(text("#contact h2"))}</h2>
       <p class="name">${esc(text("#contact .c-name"))}</p>
       <ul>${[...src.querySelectorAll("#contact .c-list li")].map(li => `<li>${esc(li.querySelector("a").textContent.trim())}</li>`).join("")}</ul>
-      <a class="url" href="https://${SITE}/"><img class="qr" src="img/qr.png" alt=""><span>${SITE}</span></a>
+      <a class="url" href="https://${SITE}/"><img class="qr" src="img/qr.png" alt=""></a>
     </div>`, "Contact");
 
   const total = pages.length;
@@ -397,6 +444,106 @@ const page = (cls, file, inner, layer, raw) => pages.push({cls, file, inner, lay
   const load1 = s => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = s; });
   const load = async s => { for (let t = 0; t < 3; t++) { const im = await load1(t ? s + (s.includes("?") ? "&" : "?") + "r=" + t : s); if (im) return im; } console.warn("이미지 못 불러옴:", s); return null; };
   // 정해진 개수대로 같은 높이 줄 배치 (묶음은 가운데, 줄은 왼쪽 맞춤)
+  // 회색 배경 지우기: 가장자리에서 이어진 배경색 영역만 흰색으로 바꾸고, 내용이 있는 부분만 잘라냄
+  async function debg(im) {
+    const w = im.naturalWidth, h = im.naturalHeight, cv = document.createElement("canvas");
+    cv.width = w; cv.height = h; const cx = cv.getContext("2d"); cx.drawImage(im, 0, 0);
+    const d = cx.getImageData(0, 0, w, h), px = d.data, TOL = 10;
+    const bg = [0, 1, 2].map(k => (px[k] + px[(w - 1) * 4 + k] + px[(h - 1) * w * 4 + k] + px[(h * w - 1) * 4 + k]) / 4);
+    const isBg = i => Math.abs(px[i] - bg[0]) <= TOL && Math.abs(px[i + 1] - bg[1]) <= TOL && Math.abs(px[i + 2] - bg[2]) <= TOL;
+    const seen = new Uint8Array(w * h), st = [];
+    for (let x = 0; x < w; x++) st.push(x, (h - 1) * w + x);
+    for (let y = 0; y < h; y++) st.push(y * w, y * w + w - 1);
+    while (st.length) { const p = st.pop(); if (seen[p]) continue; if (!isBg(p * 4)) continue;
+      seen[p] = 1; px[p * 4] = px[p * 4 + 1] = px[p * 4 + 2] = 255;
+      const x = p % w; if (x > 0) st.push(p - 1); if (x < w - 1) st.push(p + 1); if (p >= w) st.push(p - w); if (p < (h - 1) * w) st.push(p + w); }
+    let x0 = w, y0 = h, x1 = 0, y1 = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!seen[y * w + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 <= x0) return im;
+    cx.putImageData(d, 0, 0);
+    const out = document.createElement("canvas"); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+    const ox = out.getContext("2d"); ox.fillStyle = "#fff"; ox.fillRect(0, 0, out.width, out.height);
+    ox.drawImage(cv, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+    const n = new Image(); await new Promise(r => { n.onload = n.onerror = r; n.src = out.toDataURL("image/jpeg", 0.92); });
+    return n;
+  }
+
+  // 이미지에서 target 가까이(lo~hi 사이) 내용이 없는 가로 띠(섹션 사이 여백)를 찾아 그 y(원본 px)를 돌려줌
+  // 띠 판정: 살짝 흐리게 한 뒤 가로·세로 이웃 픽셀 차이가 거의 없는 줄(그라데이션·질감 배경도 통과)이 일정 높이 이상 이어질 때
+  function calm(im, target, lo, hi) {
+    const S = 240, k = S / im.naturalWidth, ch = Math.round(im.naturalHeight * k), cv = document.createElement("canvas");
+    cv.width = S; cv.height = ch; const cx = cv.getContext("2d"); cx.filter = "blur(1px)"; cx.drawImage(im, 0, 0, S, ch);
+    const y0 = Math.max(1, Math.floor(lo * k)), y1 = Math.min(ch - 1, Math.ceil(hi * k));
+    const d = cx.getImageData(0, y0 - 1, S, y1 - y0 + 2).data, flat = [], RUN = Math.max(6, Math.round(S * 0.03));
+    const px = (x, y) => (y * S + x) * 4;
+    for (let y = 1; y <= y1 - y0 + 1; y++) { let e = 0, m = 0;
+      for (let x = 3; x < S - 3; x++) { const i = px(x, y), l = px(x - 1, y), u = px(x, y - 1); let dh = 0, dv = 0;
+        for (let c = 0; c < 3; c++) { dh += Math.abs(d[i + c] - d[l + c]); dv += Math.abs(d[i + c] - d[u + c]); }
+        e += dh + dv; m = Math.max(m, dh); }
+      flat.push(e / (S - 6) < 4 && m < 40); }
+    let best = null, bs = Infinity;
+    for (let y = 0; y < flat.length; ) { if (!flat[y]) { y++; continue; }
+      let e = y; while (e < flat.length && flat[e]) e++;
+      if (e - y >= RUN) { const c = (y0 + y + Math.min(4, (e - y) >> 2)) / k, dist = c - target;
+        // 섹션 사이 큰 여백일수록 우선(제목 아래 작은 틈에서 자르지 않게), 목표에서 멀어질수록 감점
+        const sc = -(e - y) / S * 100 + Math.abs(dist) / im.naturalWidth * 4 * (dist > 0 ? 1.5 : 1);
+        if (sc < bs) { bs = sc; best = c; } }
+      y = e; }
+    return best == null ? target : Math.round(best);
+  }
+
+  // 요약본: 고른 이미지를 한 줄로. 상세페이지는 썸네일처럼 윗부분(히어로)을 크게, 옆에 유의사항 뺀 전체를 작고 길게
+  // 상세페이지가 배너와 섞이면 히어로를 BIG배 크게. 아주 넓은 이미지가 섞여 한 줄이면 너무 작아질 때만 두 줄
+  async function summary(box, ims, W, H) {
+    const G = 24, SG = 10, CROP = 0.48, BIG = 1.35;
+    if (box.dataset.debg) ims = await Promise.all(ims.map(debg));
+    const tall = im => im.naturalWidth / im.naturalHeight < 0.45;
+    const key = im => (im.src.match(/work\/([^/]+)\/(\w+)\./) || []).slice(1).join("/");
+    const cut = im => PDF_CUT[key(im)] || 1;
+    const top = im => PDF_TOP[key(im)] || 0;
+    // 자르는 선은 섹션 사이 여백 줄(한 가지 색으로 고른 가로줄)에 맞춰, 다음 내용이 살짝 보이지 않게
+    for (const im of ims.filter(tall)) {
+      const nw = im.naturalWidth, nh = im.naturalHeight, t = top(im), end = nh * cut(im);
+      im._hero = PDF_HERO[key(im)] || calm(im, t + nw / CROP, t + nw / 0.75, t + nw / 0.38);
+      im._end = calm(im, end, end - nh * 0.08, end + nw * 0.05);
+    }
+    const sar = im => im.naturalWidth / (im._end - top(im));   // 길게 놓을 전체 이미지 비율
+    const har = im => im.naturalWidth / (im._hero - top(im));  // 히어로 비율
+    const ar = im => tall(im) ? har(im) : im.naturalWidth / im.naturalHeight;
+    const uar = im => tall(im) ? har(im) + sar(im) : ar(im);                // 히어로+전체 한 묶음 비율(간격 제외)
+    const k = im => tall(im) && !ims.every(tall) ? BIG : 1;
+    const gaps = (ims.length - 1) * G + ims.filter(tall).length * SG;
+    let h = (W - gaps) / ims.reduce((t, im) => t + uar(im) * k(im), 0);
+    h = Math.floor(Math.min(h, H / Math.max(...ims.map(k))));
+    // 음반패키지: 표지와 CD는 왼쪽에 2줄로 쌓고, 남는 폭만큼 나머지 2장을 키움(높이는 왼쪽 묶음과 같게)
+    if (box.dataset.stack) {
+      const [a, b, ...rest] = ims, s = 1 / ar(a) + 1 / ar(b), A = rest.reduce((t, im) => t + ar(im), 0);
+      let lw = (W - 2 * G - G * A) / (1 + s * A), rh = lw * s + G;
+      if (rh > H) { lw = (H - G) / s; rh = H; }
+      lw = Math.floor(lw); rh = Math.floor(rh);
+      box.dataset.h = rh; box.style.setProperty("--g", G + "px");
+      const grp = document.createElement("div"); grp.className = "grp sum"; box.appendChild(grp);
+      const d = document.createElement("div"); d.className = "row"; grp.appendChild(d);
+      const col = document.createElement("div"); col.style.cssText = `display:flex;flex-direction:column;gap:${G}px`; d.appendChild(col);
+      const put = (to, im, w, hh) => { const c = document.createElement("div"); c.className = "si"; c.style.cssText = `width:${w}px;height:${hh}px`;
+        im.style.cssText = "display:block;width:100%;height:auto"; c.appendChild(im); to.appendChild(c); };
+      put(col, a, lw, Math.round(lw / ar(a))); put(col, b, lw, Math.round(lw / ar(b)));
+      rest.forEach(im => put(d, im, Math.round(rh * ar(im)), rh));
+      return;
+    }
+    let rows = [ims], hs = [h];
+    box.dataset.h = Math.min(...hs); box.style.setProperty("--g", G + "px");
+    const grp = document.createElement("div"); grp.className = "grp sum"; box.appendChild(grp);
+    const cell = (im, a, ih, t = 0) => { const c = document.createElement("div"), cw = Math.round(a * ih); c.className = "si";
+      c.style.cssText = `width:${cw}px;height:${ih}px`;
+      im.style.cssText = `display:block;width:100%;height:auto;margin-top:${-Math.round(t * cw / im.naturalWidth)}px`; c.appendChild(im); return c; };
+    rows.forEach((r, j) => { const d = document.createElement("div"); d.className = "row"; grp.appendChild(d);
+      r.forEach(im => { const ih = Math.round(hs[j] * (rows.length > 1 ? 1 : k(im)));
+        if (!tall(im)) { d.appendChild(cell(im, ar(im), ih)); return; }
+        const u = document.createElement("div"); u.className = "su"; u.style.gap = SG + "px";
+        const full = im.cloneNode(); const t = top(im); u.appendChild(cell(im, har(im), ih, t)); u.appendChild(cell(full, sar(im), ih, t)); d.appendChild(u); }); });
+  }
+
   function fixedRows(box, ims, W, H, lay) {
     const G = 16, ar = im => im.naturalWidth / im.naturalHeight, rows = [];
     const big = lay.lead && ims.find(im => im.src.includes("/" + lay.lead));
@@ -478,6 +625,7 @@ const page = (cls, file, inner, layer, raw) => pages.push({cls, file, inner, lay
     // 제작물 이미지: 썸네일처럼 같은 폭의 세로 기둥에 쌓고, 기둥마다 세로 가운데 맞춤(서로 어긋나게)
     // 긴 상세페이지는 세로로 긴 조각 2개(필요할 때만 더)로 나눠 기둥 하나씩, 배너는 2칸, 아주 긴 배너는 3칸
     const lay = JSON.parse(box.dataset.lay || "{}");
+    if (box.dataset.pick) { await summary(box, ims, W, H); continue; }
     if (!c && lay.rows) { fixedRows(box, ims, W, H, lay); continue; }
     if (!c) { mosaic(box, ims, W, H, lay.first || []); continue; }
     // 세로로 아주 긴 이미지(상세페이지)는 위아래 두 조각으로 잘라 세로로 길게 나란히 놓고, 나머지는 옆에 배치
