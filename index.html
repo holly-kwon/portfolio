@@ -147,6 +147,25 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .case-media.logos{background:none;border-radius:0} /* 원복: 이 규칙 삭제 + img/sns·proposal thumb 백업본 복구 */
 @media (max-width:860px){.case-media.logos{aspect-ratio:2/1}}
 @media (max-width:860px){.case{grid-template-columns:1fr}.case:nth-of-type(even) .case-media{order:0}.case > div:last-child{padding:4px}}
+/* 단일 프로필 아이콘 카드: 아이콘 + 뱃지/브랜드명 2줄 헤더, 텍스트 넓게, 모바일 상하 여백 축소 */
+.case.single-logo{grid-template-columns:1fr;padding:clamp(22px,3vw,36px) clamp(20px,3vw,40px)}
+.case.single-logo > div:last-child{padding:0}
+.case.single-logo .hw-head{display:flex;align-items:center;gap:16px}
+.case.single-logo .hw-ico{flex:none;width:clamp(68px,6.2vw,76px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(25,31,40,.08)}
+.case.single-logo .hw-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.case.single-logo .hw-meta{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.case.single-logo .hw-sub{font-size:14.5px;font-weight:500;color:var(--muted);line-height:1.3;padding-left:3px}
+.case.single-logo p{max-width:none}
+.case.single-logo h3{margin:16px 0 10px}
+.case.single-logo dl{margin:16px 0 22px}
+@media (max-width:860px){
+  .case.single-logo{padding:20px}
+  .case.single-logo .hw-head{gap:14px}
+  .case.single-logo .hw-ico{width:clamp(60px,16vw,74px)}
+  .case.single-logo .hw-meta{gap:5px}
+  .case.single-logo .hw-sub{font-size:13.5px;padding-left:3px}
+  .case.single-logo h3{margin:14px 0 10px}
+}
 
 /* work */
 .filters{display:inline-flex;gap:4px;flex-wrap:wrap;margin-bottom:36px;background:var(--gray);padding:4px;border-radius:6px}
@@ -269,7 +288,14 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .aigrid .wide video{aspect-ratio:16/9}
 .aigrid .wide img{aspect-ratio:12/5}
 .aigrid .wide.free img{aspect-ratio:auto} /* 목업처럼 원래 비율로 보여 줄 이미지 (원복: 이 줄과 aivar 삭제) */
-@media (max-width:760px){.aigrid{grid-template-columns:1fr 1fr;gap:12px}}
+.aigrid video.vfit{object-fit:contain;background:#111}
+.hwvids{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.hwvids figure{margin:0}
+.hwvids video,.hwvids img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--gray)}
+.hwvids video{background:#111;cursor:pointer}
+.hwvids figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--sub)}
+.hwvids figcaption b{display:block;color:var(--ink);font-weight:600}
+@media (max-width:760px){.aigrid{grid-template-columns:1fr 1fr;gap:12px}.hwvids{grid-template-columns:1fr}}
 @media (max-width:860px){.aiflow > li{grid-template-columns:1fr;gap:8px}.aiflow .brands{justify-content:flex-start;margin-top:4px}}
 .timeline{list-style:none}
 .timeline > li{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:24px 0;border-top:1px solid var(--gray2)}
@@ -281,6 +307,7 @@ section.block.tint + section.block{padding-top:clamp(80px,11vw,140px)}
 .timeline time{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
 .timeline strong{display:block;font-weight:600}
 .timeline span{display:block;margin-top:2px;color:var(--sub);font-size:15px}
+.timeline .award{margin-top:6px;color:var(--blue-d);font-weight:600}
 .clients h3,.timeline-h{font-size:15px;font-weight:600;color:var(--muted);margin-bottom:12px}
 .clients ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .clients li{font-size:15px;font-weight:600;background:var(--gray);border-radius:4px;padding:8px 14px}
@@ -327,7 +354,11 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
 .result b{font-size:30px;display:block;line-height:1.2;letter-spacing:-.04em;color:var(--blue)}
 .result span{font-size:14px;color:var(--sub)}
 .dlg-img{margin-top:24px;border-radius:8px;overflow:hidden;background:var(--gray)}
-.bullets{margin-top:28px;display:grid;gap:18px;max-width:44em}
+.ref-circles{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin-top:24px}
+.ref-circles img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;opacity:.76;box-shadow:0 0 0 1px rgba(25,31,40,.08)}
+.ref-circles img.pick{opacity:1;box-shadow:0 0 0 3px var(--blue)}
+@media (max-width:760px){.ref-circles{grid-template-columns:repeat(5,1fr);gap:10px}}
+.bullets{margin-top:28px;display:grid;gap:18px;max-width:52em}
 .bullets li{list-style:none;padding-left:20px;position:relative}
 .bullets li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
 .bullets strong{display:block}
@@ -985,6 +1016,24 @@ dialog.fb[open]{position:fixed;inset:0;z-index:1000;height:fit-content}
         <button class="btn" data-case="prop">자세히 보기</button>
       </div>
     </article>
+    <article class="case work-lead single-logo">
+      <div>
+        <div class="hw-head">
+          <div class="hw-ico"><img src="img/hanwha-strategy/icon.jpg" alt="한화손보 인스타그램 프로필" loading="lazy"></div>
+          <div class="hw-meta">
+            <span class="role lead">총괄 · 비주얼 전략</span>
+            <span class="hw-sub">한화손보 · 2026 SNS 채널 전략 제안</span>
+          </div>
+        </div>
+        <h3>10개 레퍼런스 분석으로 방향을 잡고, 시안·영상까지 설계한 한화손보 비주얼 전략</h3>
+        <p>2026년 한화손보 SNS 채널 전략 제안에서 인스타그램과 유튜브의 비주얼 기준을 직접 설계했습니다. 금융부터 라이프스타일·웰니스까지 10개 레퍼런스를 비교해 한화 고유의 오렌지 컬러와 여성 웰니스 메시지에 가장 자연스럽게 어울리는 톤을 도출했고, 제안 시안과 영상까지 디렉팅했습니다.</p>
+        <dl>
+          <dt>범위</dt><dd>비주얼 전략 수립, 인스타·유튜브 제안 디렉팅</dd>
+          <dt>결과</dt><dd>도출한 비주얼 전략 방향이 채택되어 제안 시안·영상 전반에 일관되게 적용됐습니다</dd>
+        </dl>
+        <button class="btn" data-case="hanwha">자세히 보기</button>
+      </div>
+    </article>
     <div class="filters" role="group" aria-label="작업 분야 필터" id="filters"></div>
     <div class="grid" id="grid"></div>
   </div>
@@ -999,7 +1048,7 @@ dialog.fb[open]{position:fixed;inset:0;z-index:1000;height:fit-content}
           <li><time>2022.02 – 2023.05</time><div><strong>콕스인터랙티브</strong><span>디자인팀장</span><ul class="brands"><li>LG유플러스</li><li>SK매직</li><li>프로쉬</li><li>커블</li><li>샌드백</li><li>광동제약</li></ul></div></li>
           <li><time>2020.12 – 2021.12</time><div><strong>비헤이브글로벌</strong><span>글로벌사업본부 팀장</span><ul class="brands"><li>하이트진로글로벌</li><li>휠라코리아</li><li>안다르</li><li>모구모구</li></ul></div></li>
           <li><time>2019.07 – 2020.07</time><div><strong>빅픽처팀</strong><span>광고사업본부 팀장</span><ul class="brands"><li>한솥도시락</li><li>흥국생명</li><li>한국관광공사</li><li>영월군청</li><li>CJ OCN</li><li>빗썸</li><li>VSYS</li></ul></div></li>
-          <li><time>2009.12 – 2018.01</time><div><strong>디트라이브</strong><span>IMC크리에이티브실 차장</span><ul class="brands"><li>현대자동차</li><li>삼성전자</li><li>삼성카드</li><li>현대카드</li><li>호텔스닷컴</li><li>대한항공</li><li>싱가포르항공</li><li>오리온</li><li>뚜레쥬르</li><li>마몽드</li><li>로레알</li><li>매일유업</li><li>맥심</li><li>SC은행</li><li>SBI저축은행</li><li>국민카드</li><li>보건복지부</li></ul></div></li>
+          <li><time>2009.12 – 2018.01</time><div><strong>디트라이브</strong><span>IMC크리에이티브실 차장</span><span class="award">2015 칸 라이언즈 브론즈 3개 부문 수상 · 현대자동차 'A Message to Space' 글로벌 캠페인</span><ul class="brands"><li>현대자동차</li><li>삼성전자</li><li>삼성카드</li><li>현대카드</li><li>호텔스닷컴</li><li>대한항공</li><li>싱가포르항공</li><li>오리온</li><li>뚜레쥬르</li><li>마몽드</li><li>로레알</li><li>매일유업</li><li>맥심</li><li>SC은행</li><li>SBI저축은행</li><li>국민카드</li><li>보건복지부</li></ul></div></li>
       </ol>
     </div>
   </div>

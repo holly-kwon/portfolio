@@ -131,7 +131,7 @@ const CASES = {
     </table>
     <ul class="bullets">
       <li><strong>이럴 때는 점수를 더 줍니다</strong><span>당일 요청에 당일 마감인 급한 일은 1.5배, 기획 없이 "알아서 예쁘게" 해 달라는 요청은 1.2~1.5배로 계산합니다. 수정이 2번을 넘어가면 한 번마다 0.5점을 더합니다. 대신 세트 작업의 후속 디자인이나 베리에이션은 S로 계산해서 점수가 부풀려지지 않게 했습니다.</span></li>
-      <li><strong>감이 아니라 숫자로 인력을 판단하게 됐습니다</strong><span>2025년 12월에 계산해 보니 이미지파트 평균 가동률은 1.53(적정량 1.0 기준)이었고, 7명 중 6명이 적정량을 넘겼습니다(가장 높은 사람은 1.96). 영상파트는 0.85였습니다. 이 숫자를 근거로 업무를 다시 나누고, 이미지파트에는 바로 외주를 붙여 달라고 요청했습니다. 영상파트는 대형 브랜드가 들어오면 1.20까지 찰 것으로 보여, 새로 수주하면 외주를 쓰기로 계획했습니다.</span></li>
+      <li><strong>감이 아니라 숫자로 인력을 판단하게 됐습니다</strong><span>2025년 12월에 계산해 보니 이미지파트 평균 가동률은 1.53(적정량 1.0 기준)이었고, 팀장 포함 7명 중 6명이 적정량을 넘겼습니다(가장 높은 사람은 1.96). 영상파트는 0.85였습니다. 이 숫자를 근거로 업무를 다시 나누고, 이미지파트에는 바로 외주를 붙여 달라고 요청했습니다. 영상파트는 대형 브랜드가 들어오면 1.20까지 찰 것으로 보여, 새로 수주하면 외주를 쓰기로 계획했습니다.</span></li>
       <li><strong>물량이 많아도 품질이 흔들리지 않게 검수 단계를 나눴습니다</strong><span>새 브랜드나 템플릿이 안정화될 때까지는 팀장이 직접 기준을 잡고 주니어 작업물을 피드백했습니다. 톤앤매너가 자리 잡은 뒤에는 파트장이 직접 컨펌하고 출고하도록 권한을 넘겨, 팀장 혼자 병목이 되지 않으면서도 20개 브랜드의 품질을 유지하고 파트 리드가 스스로 판단할 수 있게 키웠습니다.</span></li>
     </ul>
     <div class="result">
@@ -180,5 +180,35 @@ const CASES = {
     <h2 id="dlg-title">브랜드별 제안 비주얼</h2>
     <p>제안마다 브랜드 톤과 제안 컨셉에 맞춰 비주얼 방향을 잡고, 키비주얼부터 숏폼 영상까지 제작을 이끌었습니다. 옆으로 넘기면 더 볼 수 있습니다.</p>
     ${PROP.map(([dir,name,what,files])=>`<div class="feed-head"><h3>${name}</h3><span>${what}</span></div>
-    <div class="pwrap"><button type="button" class="pnav prev" aria-label="${name} 이전 컷" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pnav next" aria-label="${name} 다음 컷"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="pfeed">${files.map(([f,r])=>f.endsWith(".mp4")?`<video style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}?v=2" poster="img/proposal/${dir}/${f.replace(".mp4",".jpg")}?v=2" muted loop playsinline autoplay preload="metadata" aria-label="${name} 제안 영상"></video>`:`<img style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}?v=2" alt="${name} 제안 이미지" loading="lazy" draggable="false">`).join("")}</div></div>`).join("")}`
+    <div class="pwrap"><button type="button" class="pnav prev" aria-label="${name} 이전 컷" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pnav next" aria-label="${name} 다음 컷"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="pfeed">${files.map(([f,r])=>f.endsWith(".mp4")?`<video style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}?v=2" poster="img/proposal/${dir}/${f.replace(".mp4",".jpg")}?v=2" muted loop playsinline autoplay preload="metadata" aria-label="${name} 제안 영상"></video>`:`<img style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}?v=2" alt="${name} 제안 이미지" loading="lazy" draggable="false">`).join("")}</div></div>`).join("")}`,
+  hanwha: `<span class="role lead">총괄 · 비주얼 전략</span>
+    <h2 id="dlg-title">한화손보 2026 SNS 비주얼 전략</h2>
+    <p>4개 플랫폼·11개 채널로 흩어져 있던 구조를 정리하고, 공식 인스타그램과 유튜브를 '여성 웰니스 파트너'로 재정의하는 제안이었습니다. <br class="pc-br">시안을 바로 그리기 전에, 브랜드가 어떤 톤으로 말해야 하는지 비주얼 전략부터 세웠습니다.</p>
+    <div class="result">
+      <div><b>10개</b><span>금융·라이프스타일 레퍼런스 분석</span></div>
+      <div><b>2개 채널</b><span>인스타그램 · 유튜브 통합 디렉팅</span></div>
+      <div><b>채택</b><span>제안 비주얼 방향 확정 · 시안 전개</span></div>
+    </div>
+    <div class="ref-circles" aria-label="10개 레퍼런스 피드 비교">${Array.from({length:10},(_,i)=>`<img${i===6?' class="pick"':''} src="img/hanwha-strategy/ref-${String(i+1).padStart(2,'0')}.jpg" alt="레퍼런스 ${i+1}${i===6?' (채택 방향)':''}" loading="lazy">`).join("")}</div>
+    <ul class="bullets">
+      <li><strong>10개 레퍼런스 비교에서 출발했습니다</strong><span>보수적인 보험 피드에서 벗어나기 위해 금융·테크형, 에디토리얼 매거진형, 웰니스 라이프스타일형 등 <br class="pc-br">10개 채널의 비주얼 전략을 비교해 한화손보에 적용할 기준을 추렸습니다.</span></li>
+      <li><strong>베이지·오렌지 기반의 심플 감성 톤을 선택했습니다</strong><span>한화 고유의 오렌지를 억지스럽게 쓰지 않고 베이지·오렌지·옐로우 계열로 자연스럽게 녹였습니다. <br class="pc-br">표지는 여성향 감성 사진과 여백으로 시선을 잡고, 내지와 영상에서 정보를 전달하도록 역할을 나눴습니다.</span></li>
+      <li><strong>피드 전체가 하나의 매거진처럼 보이도록 시안·영상을 통합했습니다</strong><span>정보성·이벤트 콘텐츠도 과한 장식을 덜어내 피드 전체가 하나의 웰니스 매거진처럼 보이게 잡았습니다. <br class="pc-br">도출한 비주얼 전략 방향이 채택되어 인스타그램 피드부터 유튜브 캠페인·숏폼 영상까지 일관되게 전개했습니다.</span></li>
+    </ul>
+    <div class="feed-head"><h3>인스타그램 · 숏폼 제안 시안</h3><span>베이지·오렌지 키컬러와 감성 톤으로 맞춘 시리즈 포맷</span></div>
+    <div class="aigrid">
+      <figure><img src="img/hanwha-strategy/ig-04.jpg" alt="힐링우먼나잇 제안 시안" loading="lazy"><figcaption><b>힐링우먼나잇</b>딥 톤 배경에 오렌지 포인트 타이포로 야간 토크 무드 연출</figcaption></figure>
+      <figure><img src="img/hanwha-strategy/ig-03.jpg" alt="MY너리티 리포트 제안 시안" loading="lazy"><figcaption><b>MY너리티 리포트</b>감성 스냅과 스크랩북 에디토리얼로 공감형 콘텐츠 구성</figcaption></figure>
+      <figure><img src="img/hanwha-strategy/ig-02.jpg" alt="MINED SET 제안 시안" loading="lazy"><figcaption><b>MINED SET</b>베이지·오렌지 톤의 따뜻한 감성 일러스트로 리커버리 웰니스 전개</figcaption></figure>
+      <figure><img src="img/hanwha-strategy/ig-05.jpg" alt="ME적 기준 제안 시안" loading="lazy"><figcaption><b>ME적 기준</b>따뜻한 베이지 감성 사진에 오렌지 핸드타이포로 웰니스 루틴 전달</figcaption></figure>
+      <figure><img src="img/hanwha-strategy/ig-01.jpg" alt="일상의 발견 제안 시안" loading="lazy"><figcaption><b>일상의 발견</b>오렌지 키컬러와 종이·오브제 콜라주로 일상 속 순간을 포착</figcaption></figure>
+      <figure><video class="vfit" src="img/hanwha-strategy/vid-03.mp4" poster="img/hanwha-strategy/vid-03.jpg" muted loop playsinline autoplay preload="metadata" aria-label="괜찮지 않아도 괜찮은 삶 AI 버추얼 인플루언서 숏폼 영상"></video><figcaption><b>괜찮지 않아도 괜찮은 삶</b>AI 버추얼 인플루언서의 일상 브이로그 숏폼 제안 영상</figcaption></figure>
+    </div>
+    <div class="feed-head"><h3>유튜브 캠페인 · 오리지널 시리즈 제안</h3><span>캠페인 영상과 오리지널 시리즈 썸네일</span></div>
+    <div class="hwvids">
+      <figure><img src="img/hanwha-strategy/vid-01.jpg" alt="다시, 봄날 고객 참여 캠페인 모집 썸네일" loading="lazy"><figcaption><b>다시, 봄날 · 참여 모집</b>중년 여성의 인생 2막을 응원하는 리부트 캠페인 모집 키비주얼</figcaption></figure>
+      <figure><video src="img/hanwha-strategy/vid-01.mp4" poster="img/hanwha-strategy/vid-01-frame.jpg" muted loop playsinline autoplay preload="metadata" aria-label="다시, 봄날 캠페인 제안 영상"></video><figcaption><b>다시, 봄날 (ME Re: Blossom)</b>중년 여성의 재도전을 응원하는 고객 참여형 리부트 캠페인 영상</figcaption></figure>
+      <figure><img src="img/hanwha-strategy/yt-01.jpg" alt="My Vision Board 유튜브 썸네일 시안" loading="lazy"><figcaption><b>My Vision Board</b>출연자의 비전보드로 삶의 방향과 선택을 풀어내는 인터뷰 시리즈</figcaption></figure>
+      <figure><video src="img/hanwha-strategy/vid-02.mp4" poster="img/hanwha-strategy/vid-02.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Behind the Tale 제안 영상"></video><figcaption><b>Behind the Tale</b>동화·과거 여성의 이야기를 현대 라이프 리스크로 재해석한 AI 스토리텔링 영상</figcaption></figure>
+    </div>`
 };
