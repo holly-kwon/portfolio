@@ -66,7 +66,7 @@ body{font-family:var(--sans);color:var(--ink);letter-spacing:-.02em;word-break:k
 .cover .side{display:grid;gap:24px}
 .cover .webcta{width:0;min-width:100%;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:16px;border:1px solid #E5E8EB;border-radius:6px;text-decoration:none;color:inherit}
 .cover .webcta img{width:92px;height:92px;flex:none;image-rendering:pixelated}
-.cover .webcta b{display:block;white-space:nowrap;font-size:15.5px;font-weight:600;line-height:1.5;color:var(--ink)}
+.cover .webcta b{display:block;white-space:nowrap;font-size:15.5px;font-weight:600;line-height:1.2;color:var(--ink)}
 .cover .webcta i{display:block;margin-top:4px;font-style:normal;font-size:13.5px;line-height:1.55;color:var(--sub)}
 .cover .webcta u{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:4px;background:var(--ink);font-size:12.5px;font-weight:600;line-height:1.4;white-space:nowrap;text-decoration:none;color:#fff}
 .cover .web .hero{padding:0!important;background:none!important}
@@ -685,6 +685,9 @@ const page = (cls, file, inner, layer, raw) => pages.push({cls, file, inner, lay
   { const f = document.querySelector(".cover .facts"), cta = document.querySelector(".cover .webcta"), side = document.querySelector(".cover .side");
     // 흰 박스는 회색 박스보다 작아 보여서 위아래로 3px씩 키워 시각 보정
     const OPT = 3;
+    // QR 크기를 글+버튼 묶음 높이와 같게(QR 위·아래 = 제목 위·버튼 아래)
+    const qr = cta && cta.querySelector("img"), tx = cta && cta.querySelector("span");
+    if (qr && tx) { const th = Math.round(tx.getBoundingClientRect().height); qr.style.width = qr.style.height = th + 4 + "px"; }  // +4: 제목 글자 윗선·버튼 아랫선에 눈으로 맞춤
     if (f && cta) { const fr = f.getBoundingClientRect(); cta.style.height = fr.height + OPT * 2 + "px";
       side.style.alignSelf = "start"; side.style.marginTop = "0px";
       const d = fr.bottom + OPT - cta.getBoundingClientRect().bottom; side.style.marginTop = d + "px"; } }
