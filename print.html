@@ -56,7 +56,6 @@ body{font-family:var(--sans);color:var(--ink);letter-spacing:-.02em;word-break:k
 .cover .kicker{font-size:24px;font-weight:600;color:var(--blue);margin-bottom:28px}
 .cover h1{font-size:96px;line-height:1.18;font-weight:800;letter-spacing:-.045em}
 .cover .lead{margin-top:36px;font-size:24px;line-height:1.65;color:var(--sub)}
-.cover .lead br{display:none}
 .cover .facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;background:#F7F8FA;border:1px solid #EEF0F3;border-radius:6px}
 .cover .facts div{padding:28px 30px;border-left:1px solid #E5E8EB}
 .cover .facts div:first-child{border-left:0}
@@ -64,6 +63,12 @@ body{font-family:var(--sans);color:var(--ink);letter-spacing:-.02em;word-break:k
 .cover .facts small{font-size:22px;margin-left:4px}
 .cover .facts span{display:block;margin-top:10px;font-size:17px;color:var(--sub)}
 .cover .web{zoom:1.35}
+.cover .side{display:grid;gap:24px}
+.cover .webcta{width:0;min-width:100%;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:16px;border:1px solid #E5E8EB;border-radius:6px;text-decoration:none;color:inherit}
+.cover .webcta img{width:92px;height:92px;flex:none;image-rendering:pixelated}
+.cover .webcta b{display:block;white-space:nowrap;font-size:15.5px;font-weight:600;line-height:1.5;color:var(--ink)}
+.cover .webcta i{display:block;margin-top:4px;font-style:normal;font-size:13.5px;line-height:1.55;color:var(--sub)}
+.cover .webcta u{display:block;margin-top:6px;font-size:13.5px;white-space:nowrap;text-decoration:none;color:var(--blue)}
 .cover .web .hero{padding:0!important;background:none!important}
 .cover .web .inspector{position:static!important;display:block!important}
 
@@ -99,7 +104,7 @@ body{font-family:var(--sans);color:var(--ink);letter-spacing:-.02em;word-break:k
 .end h2{font-size:150px;font-weight:800;letter-spacing:-.05em;line-height:1}
 .end .name{margin-top:64px;font-size:34px;font-weight:700}
 .end ul{list-style:none;margin-top:20px;font-size:30px;color:var(--sub);line-height:1.7}
-.end .url{margin-top:44px;display:flex;align-items:center;gap:28px;font-size:22px;color:var(--blue)}
+.end .url{margin-top:44px;text-decoration:none;display:flex;align-items:center;gap:28px;font-size:22px;color:var(--blue)}
 .end .qr{width:140px;height:140px}
 .end .qr{display:block;image-rendering:pixelated}
 
@@ -254,7 +259,10 @@ const page = (cls, file, inner, layer, raw) => pages.push({cls, file, inner, lay
       <p class="lead">${$(".hero .lead").innerHTML.replace(/\s*<br[^>]*>\s*/g, " ")}</p>
       <div class="facts">${$(".hero .facts").innerHTML}</div>
     </div>
-    <div class="web"><div class="hero grid-mode ps">${$(".hero .inspector").outerHTML}</div></div>`, "Hero");
+    <div class="side">
+      <div class="web"><div class="hero grid-mode ps">${$(".hero .inspector").outerHTML}</div></div>
+      <a class="webcta" href="https://${SITE}/"><img src="img/qr.png" alt=""><span><b>웹 포트폴리오가 원본입니다.</b><i>PDF는 요약본이며, 전체 작업과<br>영상은 웹에서 보실 수 있습니다.</i><u>${SITE}</u></span></a>
+    </div>`, "Hayoung");
 
   // 2. Lead: 웹의 Lead 카드
   src.querySelectorAll("#leadership .case").forEach(c => {
@@ -363,7 +371,7 @@ const page = (cls, file, inner, layer, raw) => pages.push({cls, file, inner, lay
       <h2>${esc(text("#contact h2"))}</h2>
       <p class="name">${esc(text("#contact .c-name"))}</p>
       <ul>${[...src.querySelectorAll("#contact .c-list li")].map(li => `<li>${esc(li.querySelector("a").textContent.trim())}</li>`).join("")}</ul>
-      <div class="url"><img class="qr" src="img/qr.png" alt=""><span>${SITE}</span></div>
+      <a class="url" href="https://${SITE}/"><img class="qr" src="img/qr.png" alt=""><span>${SITE}</span></a>
     </div>`, "Contact");
 
   const total = pages.length;
@@ -525,6 +533,13 @@ const page = (cls, file, inner, layer, raw) => pages.push({cls, file, inner, lay
     await new Promise(r => { im.onload = im.onerror = r; im.src = url; });
   }
   await document.fonts.ready;
+  // 표지: 웹 안내 박스를 15년 박스(facts)와 같은 높이, 같은 위아래 선에 맞춤
+  { const f = document.querySelector(".cover .facts"), cta = document.querySelector(".cover .webcta"), side = document.querySelector(".cover .side");
+    // 흰 박스는 회색 박스보다 작아 보여서 위아래로 3px씩 키워 시각 보정
+    const OPT = 3;
+    if (f && cta) { const fr = f.getBoundingClientRect(); cta.style.height = fr.height + OPT * 2 + "px";
+      side.style.alignSelf = "start"; side.style.marginTop = "0px";
+      const d = fr.bottom + OPT - cta.getBoundingClientRect().bottom; side.style.marginTop = d + "px"; } }
 
   // 설명글: 마침표 뒤에서 줄을 바꿔도 줄 수가 그대로면 줄바꿈 (문장 단위로 자연스럽게)
   const lines = el => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
