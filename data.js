@@ -8,7 +8,7 @@ const WORK = [
   {dir:"30-hanwha-insta", cat:"sns", client:"한화손보", title:"인스타 · 오늘의 나를 짓다", role:"make", desc:"2024년 한화손보 브랜드 채널 '오늘의 나를 짓다' SNS 콘텐츠 작업입니다. 일러스트, 에디토리얼 티켓, 종이 콜라주, 인포그래픽 등 주제에 맞는 비주얼 포맷으로 시리즈 콘텐츠를 직접 제작했습니다."},
   {dir:"11-koy-feed", cat:"sns",   client:"코이(Koy)", title:"인스타 · 룩북형 브랜드 피드", role:"make", desc:"피드를 쭉 내려 보면 한 권의 룩북처럼 보이도록 톤을 맞췄습니다."},
   {dir:"10-koy-promo", cat:"sns",   client:"코이(Koy)", title:"자사몰 · 스킨케어 시즌 콘텐츠", role:"make", desc:"프리미엄 스킨케어 브랜드라 계절감을 색과 레이아웃으로 차분하게 보여줬습니다."},
-  {dir:"08-kla-core", cat:"web",   client:"클라코리아", title:"스마트스토어 · 캡슐세제/마스크 상세", role:"make", desc:"세제는 사용법과 향을 단계별로 정리하고, 마스크는 용도별 라인업과 판매 성과를 시리즈로 보여줬습니다."},
+  {dir:"08-kla-core", cat:"web",   client:"클라코리아", title:"캡슐세제 상세 · 마스크 배너", role:"make", desc:"세제는 사용법과 향을 단계별로 정리하고, 마스크는 용도별 라인업과 판매 성과를 시리즈로 보여줬습니다."},
   {dir:"17-mogu", cat:"sns",   client:"모구모구", title:"인스타 · 캐릭터 브랜드 피드", role:"make", desc:"캐릭터를 앞세워서 브랜드를 친구처럼 편하게 느끼도록 만들었습니다."},
   {dir:"14-frosch", cat:"sns",   client:"프로쉬", title:"인스타 · 독일 1위 세제 콘텐츠", role:"make", desc:"판매 기록과 할인 소식을 독일 1위 세제다운 신뢰감 있는 톤으로 보여줬습니다."},
   {dir:"13-skmagic", cat:"sns",   client:"SK매직", title:"인스타 · 컨셉형 가전 콘텐츠", role:"make", desc:"정수기, 식기세척기, 인덕션 소식을 매번 다른 컨셉으로 풀었습니다. 책 표지, 시상식, 오행시처럼 익숙한 형식을 빌려 할인과 출시 소식이 한눈에 들어오게 했습니다."},
