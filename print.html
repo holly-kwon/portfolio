@@ -129,7 +129,7 @@ body{font-family:var(--sans);color:var(--ink);letter-spacing:-.02em;word-break:k
 .result.c3 div:first-child{border-top:0}
 .imgbl .in{display:grid;grid-template-columns:1fr 560px;gap:96px;align-items:center}
 .imgbl .im img{display:block;max-width:100%;max-height:820px;border-radius:6px;box-shadow:0 0 0 1px rgba(25,31,40,.08)}
-.imgbl .ref-circles{display:grid;grid-template-columns:repeat(7,1fr);gap:18px;align-content:center}
+.imgbl .ref-circles{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-content:center;width:80%;justify-self:center}
 .imgbl .ref-circles img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;opacity:.76;box-shadow:0 0 0 1px rgba(25,31,40,.08)}
 .imgbl .ref-circles img.pick{opacity:1;box-shadow:0 0 0 4px var(--blue)}
 .steps{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:48px;align-content:center}
@@ -400,7 +400,7 @@ const page = (cls, file, inner, layer, raw) => pages.push({cls, file, inner, lay
       for (let i = 0; i < heads.length; i += 3) {
         const part = heads.slice(i, i + 3).map(h => `<div class="fd"><h3>${esc(h.querySelector("h3").textContent)}<small>${esc(h.querySelector("span").textContent)}</small></h3>
           <div class="r">${[...h.nextElementSibling.querySelectorAll("img, video")].map(m => `<img src="${m.getAttribute("poster") || m.getAttribute("src")}" alt="" onerror="this.remove()">`).join("")}</div></div>`).join("");
-        page("col", f, `${i ? "" : `<div class="ph">${head(d)}<p>${d.querySelector("p").innerHTML}</p></div>`}<div class="feeds">${part}</div>`, "Projects");
+        page("col", f, `${i ? "" : `<div class="ph">${head(d)}<p>${d.querySelector("p").innerHTML.replace(/\s*옆으로 넘기면 더 볼 수 있습니다\./, "")}</p></div>`}<div class="feeds">${part}</div>`, "Projects");
       }
     }
   });

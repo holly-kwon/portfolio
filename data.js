@@ -183,17 +183,17 @@ const CASES = {
     <div class="pwrap"><button type="button" class="pnav prev" aria-label="${name} 이전 컷" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pnav next" aria-label="${name} 다음 컷"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="pfeed">${files.map(([f,r])=>f.endsWith(".mp4")?`<video style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}?v=2" poster="img/proposal/${dir}/${f.replace(".mp4",".jpg")}?v=2" muted loop playsinline autoplay preload="metadata" aria-label="${name} 제안 영상"></video>`:`<img style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}?v=2" alt="${name} 제안 이미지" loading="lazy" draggable="false">`).join("")}</div></div>`).join("")}`,
   hanwha: `<span class="role lead">총괄 · 비주얼 전략</span>
     <h2 id="dlg-title">한화손보 2026 SNS 비주얼 전략</h2>
-    <p>모든 제안은 시안을 그리기 전에 브랜드가 어떤 톤으로 말해야 하는지 비주얼 전략부터 세웁니다. 그중 한화손보 2026 SNS 채널 제안의 진행 과정을 정리했습니다. <br class="pc-br">4개 플랫폼·11개 채널로 흩어져 있던 구조를 정리하고, 공식 인스타그램과 유튜브를 '여성 웰니스 파트너'로 재정의하는 과제였습니다.</p>
+    <p>제안마다 시안을 그리기 전에, 브랜드가 어떤 톤으로 말할지부터 정합니다. 한화손보 2026 SNS 제안에서는 4개 플랫폼·11개 채널로 흩어져 있던 계정을 정리하고, 공식 인스타그램과 유튜브를 '여성 웰니스 파트너'로 다시 잡는 게 과제였습니다.</p>
     <div class="result">
-      <div><b>10개</b><span>금융·라이프스타일 레퍼런스 분석</span></div>
-      <div><b>2개 채널</b><span>인스타그램 · 유튜브 통합 디렉팅</span></div>
-      <div><b>채택</b><span>제안 비주얼 방향 확정 · 시안 전개</span></div>
+      <div><b>10개</b><span>비교한 레퍼런스 계정</span></div>
+      <div><b>2개 채널</b><span>인스타그램 · 유튜브 디렉팅</span></div>
+      <div><b>내부 채택</b><span>이 방향으로 시안·영상 제작</span></div>
     </div>
     <div class="ref-circles" aria-label="10개 레퍼런스 피드 비교">${Array.from({length:10},(_,i)=>`<img${i===6?' class="pick"':''} src="img/hanwha-strategy/ref-${String(i+1).padStart(2,'0')}.jpg" alt="레퍼런스 ${i+1}${i===6?' (채택 방향)':''}" loading="lazy">`).join("")}</div>
     <ul class="bullets">
-      <li><strong>10개 레퍼런스 비교에서 출발했습니다</strong><span>보수적인 보험 피드에서 벗어나기 위해 금융·테크형, 에디토리얼 매거진형, 웰니스 라이프스타일형 등 <br class="pc-br">10개 채널의 비주얼 전략을 비교해 한화손보에 적용할 기준을 추렸습니다.</span></li>
-      <li><strong>베이지·오렌지 기반의 심플 감성 톤을 선택했습니다</strong><span>한화 고유의 오렌지를 억지스럽게 쓰지 않고 베이지·오렌지·옐로우 계열로 자연스럽게 녹였습니다. <br class="pc-br">표지는 여성향 감성 사진과 여백으로 시선을 잡고, 내지와 영상에서 정보를 전달하도록 역할을 나눴습니다.</span></li>
-      <li><strong>피드 전체가 하나의 매거진처럼 보이도록 시안·영상을 통합했습니다</strong><span>정보성·이벤트 콘텐츠도 과한 장식을 덜어내 피드 전체가 하나의 웰니스 매거진처럼 보이게 잡았습니다. <br class="pc-br">도출한 비주얼 전략 방향이 채택되어 인스타그램 피드부터 유튜브 캠페인·숏폼 영상까지 일관되게 전개했습니다.</span></li>
+      <li><strong>보수적인 보험 피드에서 벗어날 기준부터 찾았습니다</strong><span>금융·테크, 에디토리얼 매거진, 웰니스 라이프스타일 계정을 나란히 놓고 비교해, 한화손보에 가져올 수 있는 것만 추렸습니다.</span></li>
+      <li><strong>베이지·오렌지의 심플한 감성 톤으로 정했습니다</strong><span>한화의 오렌지를 크게 밀어붙이지 않고 베이지·옐로우와 섞어 자연스럽게 녹였습니다. 표지는 감성 사진과 여백으로 눈길을 잡고, 정보는 내지와 영상에서 전하도록 나눴습니다.</span></li>
+      <li><strong>피드 전체가 한 권의 매거진처럼 보이게 맞췄습니다</strong><span>정보·이벤트 콘텐츠도 장식을 덜어냈습니다. 내부 검토에서 이 방향이 채택돼, 인스타 피드부터 유튜브 캠페인과 숏폼 영상까지 같은 톤으로 만들었습니다.</span></li>
     </ul>
     <div class="feed-head"><h3>인스타그램 · 숏폼 제안 시안</h3><span>베이지·오렌지 키컬러와 감성 톤으로 맞춘 시리즈 포맷</span></div>
     <div class="aigrid">
@@ -202,7 +202,7 @@ const CASES = {
       <figure><img src="img/hanwha-strategy/ig-02.jpg" alt="MINED SET 제안 시안" loading="lazy"><figcaption><b>MINED SET</b>베이지·오렌지 톤의 따뜻한 감성 일러스트로 리커버리 웰니스 전개</figcaption></figure>
       <figure><img src="img/hanwha-strategy/ig-05.jpg" alt="ME적 기준 제안 시안" loading="lazy"><figcaption><b>ME적 기준</b>따뜻한 베이지 감성 사진에 오렌지 핸드타이포로 웰니스 루틴 전달</figcaption></figure>
       <figure><img src="img/hanwha-strategy/ig-01.jpg" alt="일상의 발견 제안 시안" loading="lazy"><figcaption><b>일상의 발견</b>오렌지 키컬러와 종이·오브제 콜라주로 일상 속 순간을 포착</figcaption></figure>
-      <figure><video class="vfit" src="img/hanwha-strategy/vid-03.mp4" poster="img/hanwha-strategy/vid-03.jpg" muted loop playsinline autoplay preload="metadata" aria-label="괜찮지 않아도 괜찮은 삶 AI 버추얼 인플루언서 숏폼 영상"></video><figcaption><b>괜찮지 않아도 괜찮은 삶</b>AI 버추얼 인플루언서의 일상 브이로그 숏폼 제안 영상</figcaption></figure>
+      <figure><video class="vfit" src="img/hanwha-strategy/vid-03.mp4" poster="img/hanwha-strategy/vid-03.jpg?v=2" muted loop playsinline autoplay preload="metadata" aria-label="괜찮지 않아도 괜찮은 삶 AI 버추얼 인플루언서 숏폼 영상"></video><figcaption><b>괜찮지 않아도 괜찮은 삶</b>AI 버추얼 인플루언서의 일상 브이로그 숏폼 제안 영상</figcaption></figure>
     </div>
     <div class="feed-head"><h3>유튜브 캠페인 · 오리지널 시리즈 제안</h3><span>캠페인 영상과 오리지널 시리즈 썸네일</span></div>
     <div class="hwvids">
