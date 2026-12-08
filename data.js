@@ -183,7 +183,7 @@ const CASES = {
     <div class="pwrap"><button type="button" class="pnav prev" aria-label="${name} 이전 컷" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pnav next" aria-label="${name} 다음 컷"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="pfeed">${files.map(([f,r])=>f.endsWith(".mp4")?`<video style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}?v=2" poster="img/proposal/${dir}/${f.replace(".mp4",".jpg")}?v=2" muted loop playsinline autoplay preload="metadata" aria-label="${name} 제안 영상"></video>`:`<img style="aspect-ratio:${r}" src="img/proposal/${dir}/${f}?v=2" alt="${name} 제안 이미지" loading="lazy" draggable="false">`).join("")}</div></div>`).join("")}`,
   hanwha: `<span class="role lead">총괄 · 비주얼 전략</span>
     <h2 id="dlg-title">한화손보 2026 SNS 비주얼 전략</h2>
-    <p>4개 플랫폼·11개 채널로 흩어져 있던 구조를 정리하고, 공식 인스타그램과 유튜브를 '여성 웰니스 파트너'로 재정의하는 제안이었습니다. <br class="pc-br">시안을 바로 그리기 전에, 브랜드가 어떤 톤으로 말해야 하는지 비주얼 전략부터 세웠습니다.</p>
+    <p>모든 제안은 시안을 그리기 전에 브랜드가 어떤 톤으로 말해야 하는지 비주얼 전략부터 세웁니다. 그중 한화손보 2026 SNS 채널 제안의 진행 과정을 정리했습니다. <br class="pc-br">4개 플랫폼·11개 채널로 흩어져 있던 구조를 정리하고, 공식 인스타그램과 유튜브를 '여성 웰니스 파트너'로 재정의하는 과제였습니다.</p>
     <div class="result">
       <div><b>10개</b><span>금융·라이프스타일 레퍼런스 분석</span></div>
       <div><b>2개 채널</b><span>인스타그램 · 유튜브 통합 디렉팅</span></div>
